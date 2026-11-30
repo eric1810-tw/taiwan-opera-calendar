@@ -1122,5 +1122,36 @@
         "time": "14:30"
       }
     ]
+  },
+  {
+    "id": "auto-20261206-cbb93e34",
+    "date": "2026-12-06",
+    "dateFormatted": "2026/12/06",
+    "daysAway": 5,
+    "time": "12/6 19:00 正戲",
+    "troupe": "繡花園戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "《姜子牙下山》",
+    "category": "預定演出",
+    "badgeType": "plan",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "臺灣歌仔戲中心・陽光草坪（高雄市左營區軍校路51號）",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-11-30 公告：「演出團隊｜繡花園戲劇團 演出劇目｜《姜子牙下山》 演出日期｜2026年12月6日（日） 演出時間｜晚上19:00 演出地點｜臺灣歌仔戲中心・陽光草坪（高雄市左營區軍校路51號）」",
+    "link": "https://www.threads.com/@jing__1017/post/DgXTrIYk9WA",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/DgXTrIYk9WA",
+    "tags": [
+      "繡花園戲劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-06",
+        "kind": "正戲",
+        "time": "19:00"
+      }
+    ]
   }
 ]
