@@ -1,7 +1,347 @@
 {
-  "fetchedAt": "2026-11-28T12:27:22+08:00",
-  "total": 509,
+  "fetchedAt": "2026-12-01T19:26:00+08:00",
+  "total": 1192,
   "records": [
+    {
+      "version": "1.4",
+      "UID": "6a5125ff26b32427d0604199",
+      "title": "義興閣掌中劇團《四靈國：天祥書之謎》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/06 14:30:00",
+          "location": "嘉義縣民雄鄉建國路二段265號",
+          "locationName": "嘉義縣表演藝術中心演藝廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "23.5441881",
+          "longitude": "120.4320497",
+          "endTime": "2026/12/06 15:30:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2074023397003329537",
+      "sourceWebPromote": "https://www.opentix.life/program/2074023397003329537",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/06",
+      "endDate": "2026/12/06",
+      "hitRate": 13
+    },
+    {
+      "version": "1.4",
+      "UID": "6a07580f26b3243414ccc92f",
+      "title": "長義閣掌中劇團「銳劇場」系列 -《我,哪吒》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/05 15:00:00",
+          "location": "臺北市中正區八德路一段1號",
+          "locationName": "華山1914文創園區東3B館 烏梅劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.0432788",
+          "longitude": "121.5293005",
+          "endTime": "2026/12/05 16:00:00"
+        },
+        {
+          "time": "2026/12/06 15:00:00",
+          "location": "臺北市中正區八德路一段1號",
+          "locationName": "華山1914文創園區東3B館 烏梅劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.0432788",
+          "longitude": "121.5293005",
+          "endTime": "2026/12/06 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2054095506013016065",
+      "sourceWebPromote": "https://www.opentix.life/program/2054095506013016065",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/05",
+      "endDate": "2026/12/06",
+      "hitRate": 7
+    },
+    {
+      "version": "1.4",
+      "UID": "6a8f1c1526b32434f4358068",
+      "title": "偶偶偶劇團《小狐狸買手套》",
+      "category": "4",
+      "showInfo": [
+        {
+          "time": "2026/12/04 19:30:00",
+          "location": "臺北市文山區景文街32號，捷運景美站1號出口",
+          "locationName": "文山劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9920754",
+          "longitude": "121.5411678",
+          "endTime": "2026/12/04 21:00:00"
+        },
+        {
+          "time": "2026/12/05 14:30:00",
+          "location": "臺北市文山區景文街32號，捷運景美站1號出口",
+          "locationName": "文山劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9920754",
+          "longitude": "121.5411678",
+          "endTime": "2026/12/05 16:00:00"
+        },
+        {
+          "time": "2026/12/06 10:30:00",
+          "location": "臺北市文山區景文街32號，捷運景美站1號出口",
+          "locationName": "文山劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9920754",
+          "longitude": "121.5411678",
+          "endTime": "2026/12/06 12:00:00"
+        },
+        {
+          "time": "2026/12/06 14:30:00",
+          "location": "臺北市文山區景文街32號，捷運景美站1號出口",
+          "locationName": "文山劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9920754",
+          "longitude": "121.5411678",
+          "endTime": "2026/12/06 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2088104133013299200",
+      "sourceWebPromote": "https://www.opentix.life/program/2088104133013299200",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/04",
+      "endDate": "2026/12/06",
+      "hitRate": 12
+    },
+    {
+      "version": "1.4",
+      "UID": "6b07a149eb435b8d5058a7a4",
+      "title": "陳麗香歌仔戲團115年傳統戲曲下鄉巡演活動",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/07 15:00:00",
+          "location": "溪州鄉西畔村溪下路250-2號",
+          "locationName": "溪州鄉三聖宮",
+          "onSales": "N",
+          "price": "戶外演出,自由入座,適合親子共賞。",
+          "latitude": null,
+          "longitude": null,
+          "endTime": "2026/12/07 21:00:00"
+        }
+      ],
+      "showUnit": "陳麗香歌仔戲團",
+      "discountInfo": "戶外演出,自由入座,適合闔家親子共賞。",
+      "descriptionFilterHtml": "感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～\r\n\r\n※扮仙時間：下午3:00~5:00\r\n※演出時間：晚上7:00~9:00\r\n\r\n#溪州鄉三聖宮\r\n#恭祝丙午年鄔府千歲聖誕千秋\r\n#彰化縣傑出演藝團隊\r\n#陳麗香歌仔戲團 \r\n#歡迎各大企業公司行號邀演\r\n#歡迎宮廟委員請主爐主來請戲\r\n#歡迎學校社區邀請歌仔戲推廣體驗",
+      "imageUrl": "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-26/a7da453b-6f29-47d6-aa18-9459d4174b39/AAD5D517-A33F-488C-84B7-A75B7CCEDD24.jpg",
+      "masterUnit": [
+        "彰化縣文化局"
+      ],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [
+        "指導單位：彰化縣政府"
+      ],
+      "webSales": "",
+      "sourceWebPromote": "",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "benshih",
+      "startDate": "2026/12/07",
+      "endDate": "2026/12/07",
+      "hitRate": 1
+    },
+    {
+      "version": "1.4",
+      "UID": "6b07a149eb435b8d5058a7a4",
+      "title": "陳麗香歌仔戲團115年傳統戲曲下鄉巡演活動",
+      "category": "4",
+      "showInfo": [
+        {
+          "time": "2026/12/07 15:00:00",
+          "location": "溪州鄉西畔村溪下路250-2號",
+          "locationName": "溪州鄉三聖宮",
+          "onSales": "N",
+          "price": "戶外演出,自由入座,適合親子共賞。",
+          "latitude": null,
+          "longitude": null,
+          "endTime": "2026/12/07 21:00:00"
+        }
+      ],
+      "showUnit": "陳麗香歌仔戲團",
+      "discountInfo": "戶外演出,自由入座,適合闔家親子共賞。",
+      "descriptionFilterHtml": "感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～\r\n\r\n※扮仙時間：下午3:00~5:00\r\n※演出時間：晚上7:00~9:00\r\n\r\n#溪州鄉三聖宮\r\n#恭祝丙午年鄔府千歲聖誕千秋\r\n#彰化縣傑出演藝團隊\r\n#陳麗香歌仔戲團 \r\n#歡迎各大企業公司行號邀演\r\n#歡迎宮廟委員請主爐主來請戲\r\n#歡迎學校社區邀請歌仔戲推廣體驗",
+      "imageUrl": "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-26/a7da453b-6f29-47d6-aa18-9459d4174b39/AAD5D517-A33F-488C-84B7-A75B7CCEDD24.jpg",
+      "masterUnit": [
+        "彰化縣文化局"
+      ],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [
+        "指導單位：彰化縣政府"
+      ],
+      "webSales": "",
+      "sourceWebPromote": "",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "benshih",
+      "startDate": "2026/12/07",
+      "endDate": "2026/12/07",
+      "hitRate": 1
+    },
+    {
+      "version": "1.4",
+      "UID": "6ad7a1c426b3245efc7536c8",
+      "title": "「戲來就演！」－布袋戲演師們的大挑戰",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/11 19:00:00",
+          "location": "新北市新莊區營盤里中正路510號 舒德樓1樓",
+          "locationName": "輔仁大學外語學院華觀劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.033970533638726",
+          "longitude": "121.4340767686022",
+          "endTime": "2026/12/11 21:00:00"
+        },
+        {
+          "time": "2026/12/12 14:00:00",
+          "location": "新北市新莊區營盤里中正路510號 舒德樓1樓",
+          "locationName": "輔仁大學外語學院華觀劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.033970533638726",
+          "longitude": "121.4340767686022",
+          "endTime": "2026/12/12 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2109890724705943553",
+      "sourceWebPromote": "https://www.opentix.life/program/2109890724705943553",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/11",
+      "endDate": "2026/12/12",
+      "hitRate": 0
+    },
+    {
+      "version": "1.4",
+      "UID": "6ae8c3f926b3245efc753771",
+      "title": "2026偶樂迴響布袋戲音樂劇音樂會",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/13 14:00:00",
+          "location": "嘉義縣民雄鄉建國路二段265號",
+          "locationName": "嘉義縣表演藝術中心實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "23.5441881",
+          "longitude": "120.4320497",
+          "endTime": "2026/12/13 15:40:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2110252942473105409",
+      "sourceWebPromote": "https://www.opentix.life/program/2110252942473105409",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/13",
+      "endDate": "2026/12/13",
+      "hitRate": 2
+    },
+    {
+      "version": "1.4",
+      "UID": "6a7761f926b32427d0604390",
+      "title": "2026唐美雲歌仔戲團《南都幽靈夜譚》高雄場",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/12 14:30:00",
+          "location": "高雄市鳳山區三多一路1號",
+          "locationName": "衛武營國家藝術文化中心歌劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "22.6230179238508",
+          "longitude": "120.342434118507",
+          "endTime": "2026/12/12 17:20:00"
+        },
+        {
+          "time": "2026/12/13 14:30:00",
+          "location": "高雄市鳳山區三多一路1號",
+          "locationName": "衛武營國家藝術文化中心歌劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "22.6230179238508",
+          "longitude": "120.342434118507",
+          "endTime": "2026/12/13 17:20:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2085264572835840001",
+      "sourceWebPromote": "https://www.opentix.life/program/2085264572835840001",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/12",
+      "endDate": "2026/12/13",
+      "hitRate": 0
+    },
     {
       "version": "1.4",
       "UID": "69fa478a26b3243414ccc5c1",
@@ -38,7 +378,223 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
+      "hitRate": 67
+    },
+    {
+      "version": "1.4",
+      "UID": "6a5125ff26b32427d0604198",
+      "title": "義興閣掌中劇團《豆花公劇場版－拍斷手骨顛倒勇》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/05 10:30:00",
+          "location": "嘉義縣民雄鄉建國路二段265號",
+          "locationName": "嘉義縣表演藝術中心演藝廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "23.5441881",
+          "longitude": "120.4320497",
+          "endTime": "2026/12/05 11:50:00"
+        },
+        {
+          "time": "2026/12/19 10:30:00",
+          "location": "新北市樹林區樹新路40-8號",
+          "locationName": "樹林藝文中心演藝廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9958085",
+          "longitude": "121.4283305",
+          "endTime": "2026/12/19 11:50:00"
+        },
+        {
+          "time": "2026/12/19 14:30:00",
+          "location": "新北市樹林區樹新路40-8號",
+          "locationName": "樹林藝文中心演藝廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.9958085",
+          "longitude": "121.4283305",
+          "endTime": "2026/12/19 15:50:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2072965831309205504",
+      "sourceWebPromote": "https://www.opentix.life/program/2072965831309205504",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/05",
+      "endDate": "2026/12/19",
+      "hitRate": 10
+    },
+    {
+      "version": "1.4",
+      "UID": "6a76106d26b32427d060437f",
+      "title": "山宛然劇團兒童布袋戲《鷂婆在哪裡？》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/19 10:00:00",
+          "location": "新竹縣竹北市縣政九路146號",
+          "locationName": "新竹縣政府文化局實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.8301478",
+          "longitude": "121.0121201",
+          "endTime": "2026/12/19 11:00:00"
+        },
+        {
+          "time": "2026/12/19 14:00:00",
+          "location": "新竹縣竹北市縣政九路146號",
+          "locationName": "新竹縣政府文化局實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.8301478",
+          "longitude": "121.0121201",
+          "endTime": "2026/12/19 15:00:00"
+        },
+        {
+          "time": "2026/12/20 10:00:00",
+          "location": "新竹縣竹北市縣政九路146號",
+          "locationName": "新竹縣政府文化局實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.8301478",
+          "longitude": "121.0121201",
+          "endTime": "2026/12/20 11:00:00"
+        },
+        {
+          "time": "2026/12/20 14:00:00",
+          "location": "新竹縣竹北市縣政九路146號",
+          "locationName": "新竹縣政府文化局實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.8301478",
+          "longitude": "121.0121201",
+          "endTime": "2026/12/20 15:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2081990762330185729",
+      "sourceWebPromote": "https://www.opentix.life/program/2081990762330185729",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/19",
+      "endDate": "2026/12/20",
       "hitRate": 66
+    },
+    {
+      "version": "1.4",
+      "UID": "6adb94ba26b3245efc75371d",
+      "title": "《吟遊詩人的新唸歌——桃園米倉》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/18 19:30:00",
+          "location": "桃園市桃園區新生路169號",
+          "locationName": "米倉劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.995975621133713",
+          "longitude": "121.3075297183001",
+          "endTime": "2026/12/18 20:40:00"
+        },
+        {
+          "time": "2026/12/19 14:30:00",
+          "location": "桃園市桃園區新生路169號",
+          "locationName": "米倉劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.995975621133713",
+          "longitude": "121.3075297183001",
+          "endTime": "2026/12/19 15:40:00"
+        },
+        {
+          "time": "2026/12/20 14:30:00",
+          "location": "桃園市桃園區新生路169號",
+          "locationName": "米倉劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.995975621133713",
+          "longitude": "121.3075297183001",
+          "endTime": "2026/12/20 15:40:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2110369335028596737",
+      "sourceWebPromote": "https://www.opentix.life/program/2110369335028596737",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/18",
+      "endDate": "2026/12/20",
+      "hitRate": 14
+    },
+    {
+      "version": "1.4",
+      "UID": "6a68e16026b32427d06042d9",
+      "title": "2026 NTT遇見巨人—唐美雲歌仔戲團《南都幽靈夜譚》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2026/12/26 14:30:00",
+          "location": "臺中市西屯區惠來路二段101號",
+          "locationName": "臺中國家歌劇院大劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.1626492",
+          "longitude": "120.6403028",
+          "endTime": "2026/12/26 17:20:00"
+        },
+        {
+          "time": "2026/12/27 14:30:00",
+          "location": "臺中市西屯區惠來路二段101號",
+          "locationName": "臺中國家歌劇院大劇院",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "24.1626492",
+          "longitude": "120.6403028",
+          "endTime": "2026/12/27 17:20:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2081542988953264129",
+      "sourceWebPromote": "https://www.opentix.life/program/2081542988953264129",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2026/12/26",
+      "endDate": "2026/12/27",
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -77,7 +633,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 49
+      "hitRate": 52
     },
     {
       "version": "1.4",
@@ -113,7 +669,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 21
+      "hitRate": 23
     },
     {
       "version": "1.4",
@@ -149,7 +705,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 108
+      "hitRate": 117
     },
     {
       "version": "1.4",
@@ -185,7 +741,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 6
+      "hitRate": 7
     },
     {
       "version": "1.4",
@@ -221,7 +777,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 4
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -257,7 +813,109 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 15
+      "hitRate": 16
+    },
+    {
+      "version": "1.4",
+      "UID": "6afc8a4a26b3245efc753819",
+      "title": "三王京彩會名伶 安捷盛會-京、豫、歌仔戲之公益匯演",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/01/09 14:00:00",
+          "location": "臺北市大同區迪化街一段21號9樓",
+          "locationName": "大稻埕戲苑",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.0552408",
+          "longitude": "121.5103053",
+          "endTime": "2027/01/09 16:30:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2118224839110914049",
+      "sourceWebPromote": "https://www.opentix.life/program/2118224839110914049",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/01/09",
+      "endDate": "2027/01/09",
+      "hitRate": 2
+    },
+    {
+      "version": "1.4",
+      "UID": "6af3500526b3245efc7537be",
+      "title": "重生 布袋戲音樂劇",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/01/10 14:00:00",
+          "location": "嘉義縣民雄鄉建國路二段265號",
+          "locationName": "嘉義縣表演藝術中心實驗劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "23.5441881",
+          "longitude": "120.4320497",
+          "endTime": "2027/01/10 16:30:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2117448495120871425",
+      "sourceWebPromote": "https://www.opentix.life/program/2117448495120871425",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/01/10",
+      "endDate": "2027/01/10",
+      "hitRate": 3
+    },
+    {
+      "version": "1.4",
+      "UID": "6aff2d4926b3245efc753841",
+      "title": "【掌中戲】臺北木偶劇團《天寶圖》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/01/16 14:00:00",
+          "location": "臺北市大同區迪化街一段21號8樓",
+          "locationName": "大稻埕戲苑曲藝場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.0552408",
+          "longitude": "121.5103053",
+          "endTime": "2027/01/16 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2122158147577700353",
+      "sourceWebPromote": "https://www.opentix.life/program/2122158147577700353",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/01/16",
+      "endDate": "2027/01/16",
+      "hitRate": 1
     },
     {
       "version": "1.4",
@@ -294,6 +952,50 @@
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
       "hitRate": 13
+    },
+    {
+      "version": "1.4",
+      "UID": "6afb38c726b3245efc7537e7",
+      "title": "【2027戲曲新秀專場舞臺】薪傳歌仔戲劇團《封神榜．文王食子》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/04/24 14:30:00",
+          "location": "高雄市左營區實踐路71號",
+          "locationName": "高雄中山堂劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "22.68992611536493",
+          "longitude": "120.29194599106509",
+          "endTime": "2027/04/24 16:30:00"
+        },
+        {
+          "time": "2027/04/25 14:30:00",
+          "location": "高雄市左營區實踐路71號",
+          "locationName": "高雄中山堂劇場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "22.68992611536493",
+          "longitude": "120.29194599106509",
+          "endTime": "2027/04/25 16:30:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2113566343072129025",
+      "sourceWebPromote": "https://www.opentix.life/program/2113566343072129025",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/04/24",
+      "endDate": "2027/04/25",
+      "hitRate": 1
     }
   ]
 }
