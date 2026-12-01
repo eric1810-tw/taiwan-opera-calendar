@@ -1038,5 +1038,100 @@
       "badgeType-not-free"
     ],
     "rejectedAt": "2026-11-29T03:28:45+08:00"
+  },
+  {
+    "postKey": "threads:jing__1017:DgabqIkE_dc",
+    "postUrl": "https://www.threads.com/@jing__1017/post/DgabqIkE_dc",
+    "proposal": {
+      "source": "threads:jing__1017",
+      "postKey": "threads:jing__1017:DgabqIkE_dc",
+      "postUrl": "https://www.threads.com/@jing__1017/post/DgabqIkE_dc",
+      "quote": "好戲 18:00；DATE 12.5~12.6；地點：池上玉清宮（臺東縣池上鄉福文村文化路20號）演出團隊 烏貓戲出 演出戲碼 12/5 劉廷英賣身 12/6 白賊七",
+      "troupe": "烏貓戲出",
+      "title": "白賊七",
+      "location": "池上玉清宮（臺東縣池上鄉福文村文化路20號）",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-06",
+          "kind": "正戲",
+          "time": "18:00"
+        }
+      ],
+      "date": "2026-12-06",
+      "time": "12/6 18:00 正戲",
+      "dateFormatted": "2026/12/06"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-02T03:32:05+08:00"
+  },
+  {
+    "postKey": "facebook:sunhope.fans:pfbid027cSdFRooTUJKwaKr45xhF6m8KpfceUSUxHxZNvjjUFoUbUCjZgDpmvBP7mK56e64l",
+    "postUrl": "https://www.facebook.com/didnon.li/posts/pfbid027cSdFRooTUJKwaKr45xhF6m8KpfceUSUxHxZNvjjUFoUbUCjZgDpmvBP7mK56e64l",
+    "proposal": {
+      "source": "facebook:sunhope.fans",
+      "postKey": "facebook:sunhope.fans:pfbid027cSdFRooTUJKwaKr45xhF6m8KpfceUSUxHxZNvjjUFoUbUCjZgDpmvBP7mK56e64l",
+      "postUrl": "https://www.facebook.com/didnon.li/posts/pfbid027cSdFRooTUJKwaKr45xhF6m8KpfceUSUxHxZNvjjUFoUbUCjZgDpmvBP7mK56e64l",
+      "quote": "演出團隊｜尚和歌仔戲劇團 12/6(日) 14:00 活動地點 隱樵山房",
+      "troupe": "尚和歌仔戲劇團",
+      "title": "茶戲之旅 讀唱劇場",
+      "location": "隱樵山房",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "plan",
+      "sessions": [
+        {
+          "date": "2026-12-06",
+          "kind": "正戲",
+          "time": "14:00"
+        }
+      ],
+      "date": "2026-12-06",
+      "time": "12/6 14:00 正戲",
+      "dateFormatted": "2026/12/06"
+    },
+    "reasons": [
+      "title-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-02T03:32:05+08:00"
+  },
+  {
+    "postKey": "verify:553ee3ea6579",
+    "postUrl": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b07a149eb435b8d5058a7a4",
+    "proposal": {
+      "source": "verify",
+      "postKey": "verify:553ee3ea6579",
+      "postUrl": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b07a149eb435b8d5058a7a4",
+      "quote": "感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～ ※扮仙時間：下午3:00~5:00 ※演出時間：晚上7:00~9:00 #溪州鄉三聖宮 #恭祝丙午年鄔府千歲聖誕千秋 #彰化縣傑出演藝團隊 #陳麗香歌仔戲團",
+      "troupe": "陳麗香歌仔戲團",
+      "title": "陳麗香歌仔戲團115年傳統戲曲下鄉巡演活動",
+      "location": "溪州鄉三聖宮（溪州鄉西畔村溪下路250-2號）",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-07",
+          "kind": "扮仙",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-07",
+          "kind": "正戲",
+          "time": "19:00"
+        }
+      ],
+      "date": "2026-12-07",
+      "time": "12/7 15:00 扮仙、12/7 19:00 正戲",
+      "dateFormatted": "2026/12/07"
+    },
+    "reasons": [
+      "title-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-02T03:32:05+08:00"
   }
 ]

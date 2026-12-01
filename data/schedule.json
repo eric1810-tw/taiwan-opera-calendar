@@ -1122,5 +1122,55 @@
         "time": "19:00"
       }
     ]
+  },
+  {
+    "id": "moc-2117448495120871425-d932ca",
+    "date": "2027-01-10",
+    "dateFormatted": "2027/01/10",
+    "daysAway": 39,
+    "time": "14:00",
+    "troupe": "文化部演出團隊",
+    "genre": "布袋戲",
+    "artist": "文化部演出團隊",
+    "title": "重生 布袋戲音樂劇",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "verified",
+    "verifyLabel": "🛡️ 文化部開放資料",
+    "location": "嘉義縣表演藝術中心實驗劇場（嘉義縣民雄鄉建國路二段265號）",
+    "region": "南部",
+    "status": "文化部開放資料",
+    "description": "文化部開放資料：重生 布袋戲音樂劇；嘉義縣表演藝術中心實驗劇場；2027/01/10 14:00:00",
+    "link": "https://www.opentix.life/program/2117448495120871425",
+    "sourceUrl": "https://www.opentix.life/program/2117448495120871425",
+    "tags": [
+      "文化部演出團隊",
+      "布袋戲"
+    ]
+  },
+  {
+    "id": "moc-2122158147577700353-f0388a",
+    "date": "2027-01-16",
+    "dateFormatted": "2027/01/16",
+    "daysAway": 45,
+    "time": "14:00",
+    "troupe": "文化部演出團隊",
+    "genre": "布袋戲",
+    "artist": "文化部演出團隊",
+    "title": "【掌中戲】臺北木偶劇團《天寶圖》",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "verified",
+    "verifyLabel": "🛡️ 文化部開放資料",
+    "location": "大稻埕戲苑曲藝場（臺北市大同區迪化街一段21號8樓）",
+    "region": "北部",
+    "status": "文化部開放資料",
+    "description": "文化部開放資料：【掌中戲】臺北木偶劇團《天寶圖》；大稻埕戲苑曲藝場；2027/01/16 14:00:00",
+    "link": "https://www.opentix.life/program/2122158147577700353",
+    "sourceUrl": "https://www.opentix.life/program/2122158147577700353",
+    "tags": [
+      "文化部演出團隊",
+      "布袋戲"
+    ]
   }
 ]
