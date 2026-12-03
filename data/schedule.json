@@ -1110,5 +1110,41 @@
       "文化部演出團隊",
       "布袋戲"
     ]
+  },
+  {
+    "id": "auto-20261207-789c7970",
+    "date": "2026-12-07",
+    "dateFormatted": "2026/12/07",
+    "daysAway": 3,
+    "time": "12/7 15:00 扮仙、12/7 19:00 正戲",
+    "troupe": "陳麗香歌仔戲團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "三聖宮外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "溪州鄉三聖宮（溪州鄉西畔村溪下路250-2號）",
+    "region": "未分類",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 verify 近期 公告：「感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～ ※扮仙時間：下午3:00~5:00 ※演出時間：晚上7:00~9:00 #溪州鄉三聖宮 #恭祝丙午年鄔府千歲聖誕千秋 #彰化縣傑出演藝團隊 #陳麗香歌仔戲團」",
+    "link": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b07a149eb435b8d5058a7a4",
+    "sourceUrl": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b07a149eb435b8d5058a7a4",
+    "tags": [
+      "陳麗香歌仔戲團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-07",
+        "kind": "扮仙",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-07",
+        "kind": "正戲",
+        "time": "19:00"
+      }
+    ]
   }
 ]
