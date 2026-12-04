@@ -384,7 +384,24 @@
   },
   "finalizedAt": "2026-12-05T03:27:19+08:00",
   "publication": {
-    "state": "pending"
+    "state": "verified",
+    "sha": "ea94c8b3428d06b0b7db7ada31105b8eabf1ff5e",
+    "actionsRun": "47408475695",
+    "actionsUrl": "https://github.com/eric1810-tw/taiwan-opera-calendar/actions/runs/47408475695",
+    "publicUrl": "https://eric1810-tw.github.io/taiwan-opera-calendar/data/patrol_status.json",
+    "verifiedAt": "2026-12-05T03:27:53+08:00",
+    "publicStatus": {
+      "startedAt": "2026-12-05T03:11:38+08:00",
+      "lastAttemptAt": "2026-12-05T03:22:57+08:00",
+      "status": "partial",
+      "counts": {
+        "complete": 7,
+        "partial": 14,
+        "failed": 0,
+        "pending": 0,
+        "total": 21
+      }
+    }
   },
   "engine": "patrol-v2",
   "activeTargets": [
