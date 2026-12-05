@@ -1133,5 +1133,76 @@
       "title-not-in-quote"
     ],
     "rejectedAt": "2026-12-03T03:30:13+08:00"
+  },
+  {
+    "postKey": "threads:taiwaneseopera168:DgkSeoTESDn",
+    "postUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkSeoTESDn",
+    "proposal": {
+      "source": "threads:taiwaneseopera168",
+      "postKey": "threads:taiwaneseopera168:DgkSeoTESDn",
+      "postUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkSeoTESDn",
+      "quote": "明華園戲劇總團 2026/12月演出行事曆 🎭明華園總團年度新作 #貓阿修羅 🗓️12/11(五) 晚上7:30 🗓️12/13(日) 下午2:30 📌臺南文化中心 演藝廳",
+      "troupe": "明華園戲劇總團",
+      "title": "貓阿修羅",
+      "location": "臺南文化中心 演藝廳",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "ticket",
+      "sessions": [
+        {
+          "date": "2026-12-11",
+          "kind": "正戲",
+          "time": "19:30"
+        },
+        {
+          "date": "2026-12-13",
+          "kind": "正戲",
+          "time": "14:30"
+        }
+      ],
+      "date": "2026-12-11",
+      "endDate": "2026-12-13",
+      "time": "12/11 19:30 正戲、12/13 14:30 正戲",
+      "dateFormatted": "2026/12/11、2026/12/13"
+    },
+    "reasons": [
+      "badgeType-not-ticket"
+    ],
+    "rejectedAt": "2026-12-06T03:28:45+08:00"
+  },
+  {
+    "postKey": "threads:taiwaneseopera168:DgkSepCETe1",
+    "postUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkSepCETe1",
+    "proposal": {
+      "source": "threads:taiwaneseopera168",
+      "postKey": "threads:taiwaneseopera168:DgkSepCETe1",
+      "postUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkSepCETe1",
+      "quote": "明華園戲劇總團 2026/12月演出行事曆 🎭明華園總團旗艦展演 #烏龍天下 🗓️12/19(六)下午2:30 🗓️12/20(日)下午2:30 📌衛武營國家藝術文化中心 🔗購票連結 opentix.life/event… 🗓️12/19(六) 晚上7:00 🎭扮仙＋《真命天子》 📌臺南市南區 鹽埕天后宮（鹽埕路291巷15號）",
+      "troupe": "明華園戲劇總團",
+      "title": "《真命天子》",
+      "location": "臺南市南區 鹽埕天后宮（鹽埕路291巷15號）",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-19",
+          "kind": "扮仙",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-19",
+          "kind": "正戲",
+          "time": "未公布"
+        }
+      ],
+      "date": "2026-12-19",
+      "time": "12/19 19:00 扮仙、12/19 時間未公布 正戲",
+      "dateFormatted": "2026/12/19"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-06T03:28:45+08:00"
   }
 ]

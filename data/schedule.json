@@ -964,5 +964,72 @@
         "time": "19:00"
       }
     ]
+  },
+  {
+    "id": "auto-20261206-f52c23c1",
+    "date": "2026-12-06",
+    "dateFormatted": "2026/12/06",
+    "daysAway": 0,
+    "time": "12/6 15:00",
+    "troupe": "外臺歌仔戲2.0交流匯演",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "粉墨登場・歌仔戲妝容與服裝體驗",
+    "category": "講座／體驗",
+    "badgeType": "lecture",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "傳藝高雄園區戶外陽光草坪",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @taiwaneseopera168 2026-12-05 公告：「外臺歌仔戲2.0交流匯演🪭 傳藝高雄園區戶外陽光草坪 👘 第二週-主題體驗活動 💄 12/5(六)、12/6(日)15:00-18:30 粉墨登場・歌仔戲妝容與服裝體驗」",
+    "link": "https://www.threads.com/@taiwaneseopera168/post/DgkktlIEaV-",
+    "sourceUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkktlIEaV-",
+    "tags": [
+      "外臺歌仔戲2.0交流匯演"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-06",
+        "kind": "其他",
+        "time": "15:00"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261223-fa722620",
+    "date": "2026-12-23",
+    "dateFormatted": "2026/12/23",
+    "daysAway": 17,
+    "time": "12/23 19:00 扮仙、12/23 時間未公布 正戲",
+    "troupe": "大地華園劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "《蓬萊女神何仙姑傳奇》",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "臺南市仁德區 上崙仔崑崙宮",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @taiwaneseopera168 2026-12-05 公告：「#大地華園劇團 🗓️12/23(三) 晚上7:00 🎭扮仙＋《蓬萊女神何仙姑傳奇》 📌臺南市仁德區 上崙仔崑崙宮」",
+    "link": "https://www.threads.com/@taiwaneseopera168/post/DgkSepCETe1",
+    "sourceUrl": "https://www.threads.com/@taiwaneseopera168/post/DgkSepCETe1",
+    "tags": [
+      "大地華園劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-23",
+        "kind": "扮仙",
+        "time": "19:00"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "正戲",
+        "time": "未公布"
+      }
+    ]
   }
 ]
