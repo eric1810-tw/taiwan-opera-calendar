@@ -27,6 +27,33 @@
     "matchedIn": "title/unit"
   },
   {
+    "id": "moc-20270109-97c8bf274d",
+    "date": "2027-01-09",
+    "dateFormatted": "2027/01/09",
+    "daysAway": 0,
+    "time": "2027/01/09 14:30:00",
+    "troupe": "文化部開放資料候選",
+    "genre": "布袋戲",
+    "artist": "待查官方公告",
+    "title": "上西園掌中劇團《古城會》",
+    "category": "文化部 Open Data 候選（待人工核實）",
+    "badgeType": "plan",
+    "verifyStatus": "pending",
+    "verifyLabel": "⏳ 自動發現・待人工核實",
+    "location": "恆春文化中心劇場館表演廳",
+    "region": "南部",
+    "status": "待人工核實",
+    "description": "由文化部公開資料關鍵字找到；發布前請人工核對劇種、主辦單位、日期與場地。",
+    "link": "https://www.opentix.life/program/2127728757512794112",
+    "linkLabel": "來源資訊（待核實）",
+    "sourceUrl": "https://www.opentix.life/program/2127728757512794112",
+    "tags": [
+      "自動發現候選",
+      "布袋戲"
+    ],
+    "matchedIn": "title/unit"
+  },
+  {
     "id": "moc-20270109-b97a9d9301",
     "date": "2027-01-09",
     "dateFormatted": "2027/01/09",
