@@ -1,83 +1,7 @@
 {
-  "fetchedAt": "2026-12-07T11:57:17+08:00",
-  "total": 1168,
+  "fetchedAt": "2026-12-08T15:59:07+08:00",
+  "total": 1176,
   "records": [
-    {
-      "version": "1.4",
-      "UID": "6b07a149eb435b8d5058a7a4",
-      "title": "陳麗香歌仔戲團115年傳統戲曲下鄉巡演活動",
-      "category": "2",
-      "showInfo": [
-        {
-          "time": "2026/12/07 15:00:00",
-          "location": "溪州鄉西畔村溪下路250-2號",
-          "locationName": "溪州鄉三聖宮",
-          "onSales": "N",
-          "price": "戶外演出,自由入座,適合親子共賞。",
-          "latitude": null,
-          "longitude": null,
-          "endTime": "2026/12/07 21:00:00"
-        }
-      ],
-      "showUnit": "陳麗香歌仔戲團",
-      "discountInfo": "戶外演出,自由入座,適合闔家親子共賞。",
-      "descriptionFilterHtml": "感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～\r\n\r\n※扮仙時間：下午3:00~5:00\r\n※演出時間：晚上7:00~9:00\r\n\r\n#溪州鄉三聖宮\r\n#恭祝丙午年鄔府千歲聖誕千秋\r\n#彰化縣傑出演藝團隊\r\n#陳麗香歌仔戲團 \r\n#歡迎各大企業公司行號邀演\r\n#歡迎宮廟委員請主爐主來請戲\r\n#歡迎學校社區邀請歌仔戲推廣體驗",
-      "imageUrl": "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-26/a7da453b-6f29-47d6-aa18-9459d4174b39/AAD5D517-A33F-488C-84B7-A75B7CCEDD24.jpg",
-      "masterUnit": [
-        "彰化縣文化局"
-      ],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [
-        "指導單位：彰化縣政府"
-      ],
-      "webSales": "",
-      "sourceWebPromote": "",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "benshih",
-      "startDate": "2026/12/07",
-      "endDate": "2026/12/07",
-      "hitRate": 29
-    },
-    {
-      "version": "1.4",
-      "UID": "6b07a149eb435b8d5058a7a4",
-      "title": "陳麗香歌仔戲團115年傳統戲曲下鄉巡演活動",
-      "category": "4",
-      "showInfo": [
-        {
-          "time": "2026/12/07 15:00:00",
-          "location": "溪州鄉西畔村溪下路250-2號",
-          "locationName": "溪州鄉三聖宮",
-          "onSales": "N",
-          "price": "戶外演出,自由入座,適合親子共賞。",
-          "latitude": null,
-          "longitude": null,
-          "endTime": "2026/12/07 21:00:00"
-        }
-      ],
-      "showUnit": "陳麗香歌仔戲團",
-      "discountInfo": "戶外演出,自由入座,適合闔家親子共賞。",
-      "descriptionFilterHtml": "感謝邀請本劇團於國曆12/07（農曆10/29)週一，在彰化縣溪州鄉西畔村溪下路250-2號「三聖宮」廟前空地演出， 為恭祝丙午年鄔府千歲暨眾神尊聖誕千秋酬神演出，敬請諸位愛看戲的親朋好友，前往欣賞精彩演出，感恩～\r\n\r\n※扮仙時間：下午3:00~5:00\r\n※演出時間：晚上7:00~9:00\r\n\r\n#溪州鄉三聖宮\r\n#恭祝丙午年鄔府千歲聖誕千秋\r\n#彰化縣傑出演藝團隊\r\n#陳麗香歌仔戲團 \r\n#歡迎各大企業公司行號邀演\r\n#歡迎宮廟委員請主爐主來請戲\r\n#歡迎學校社區邀請歌仔戲推廣體驗",
-      "imageUrl": "https://cloud.culture.twhttps://cloud.culture.tw/e_new_upload/signinImage/2026-11-26/a7da453b-6f29-47d6-aa18-9459d4174b39/AAD5D517-A33F-488C-84B7-A75B7CCEDD24.jpg",
-      "masterUnit": [
-        "彰化縣文化局"
-      ],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [
-        "指導單位：彰化縣政府"
-      ],
-      "webSales": "",
-      "sourceWebPromote": "",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "benshih",
-      "startDate": "2026/12/07",
-      "endDate": "2026/12/07",
-      "hitRate": 29
-    },
     {
       "version": "1.4",
       "UID": "6ad7a1c426b3245efc7536c8",
@@ -236,7 +160,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
-      "hitRate": 94
+      "hitRate": 97
     },
     {
       "version": "1.4",
@@ -344,7 +268,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 78
+      "hitRate": 81
     },
     {
       "version": "1.4",
@@ -398,7 +322,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/18",
       "endDate": "2026/12/20",
-      "hitRate": 17
+      "hitRate": 18
     },
     {
       "version": "1.4",
@@ -481,7 +405,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 61
+      "hitRate": 62
     },
     {
       "version": "1.4",
@@ -553,7 +477,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 141
+      "hitRate": 147
     },
     {
       "version": "1.4",
@@ -589,7 +513,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 11
+      "hitRate": 13
     },
     {
       "version": "1.4",
@@ -625,7 +549,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 5
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -661,7 +585,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 16
+      "hitRate": 17
     },
     {
       "version": "1.4",
@@ -711,7 +635,7 @@
           "price": "",
           "latitude": "25.0552408",
           "longitude": "121.5103053",
-          "endTime": "2027/01/09 16:30:00"
+          "endTime": "2027/01/09 17:00:00"
         }
       ],
       "showUnit": "",
@@ -833,7 +757,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 16
+      "hitRate": 17
     },
     {
       "version": "1.4",
