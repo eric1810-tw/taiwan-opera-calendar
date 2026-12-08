@@ -1285,5 +1285,35 @@
       "duplicate"
     ],
     "rejectedAt": "2026-12-08T03:30:05+08:00"
+  },
+  {
+    "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid0SnKFy8RMBBpv1Nv6YFYxZyVRd2pb3gs6oLWXEtr6UihFbzbrrr53LSn6YFTGfVKcl",
+    "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SnKFy8RMBBpv1Nv6YFYxZyVRd2pb3gs6oLWXEtr6UihFbzbrrr53LSn6YFTGfVKcl",
+    "proposal": {
+      "source": "facebook:MingHuaYuanTianTaiwaneseOpera",
+      "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid0SnKFy8RMBBpv1Nv6YFYxZyVRd2pb3gs6oLWXEtr6UihFbzbrrr53LSn6YFTGfVKcl",
+      "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SnKFy8RMBBpv1Nv6YFYxZyVRd2pb3gs6oLWXEtr6UihFbzbrrr53LSn6YFTGfVKcl",
+      "quote": "明華園天字戲劇團115年農曆11月【國曆12月~116/1月】戲路表。欄位：農曆／國曆／星期／演出地點。11/01 12/09（三）高雄市鳳山區林森路60巷49號【東隆宮】農10/30-11/02；澎湖縣湖西鄉尖山村29-6號【尖山顯濟殿】農10/23-11/05。11/02 12/10（四）東隆宮；尖山顯濟殿。11/03 12/11（五）尖山顯濟殿。11/04 12/12（六）尖山顯濟殿；台南市南區金華路一段358號《天后宮普渡場》。11/05 12/13（日）尖山顯濟殿；天后宮普渡場。11/06 12/14（一）天后宮普渡場；澎湖縣湖西鄉南寮村15-2號【南寮保安宮】。11/07 12/15（二）天后宮普渡場；南寮保安宮。11/08 12/16（三）同。11/09 12/17（四）同。11/10 12/18（五）同。11/14 12/22（二）台南市後壁區下茄苳4號【後壁泰安宮】",
+      "troupe": "明華園天字戲劇團",
+      "title": "後壁泰安宮外台演出",
+      "location": "台南市後壁區下茄苳4號【後壁泰安宮】",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-22",
+          "kind": "正戲",
+          "time": "未公布"
+        }
+      ],
+      "date": "2026-12-22",
+      "time": "12/22 時間未公布 正戲",
+      "dateFormatted": "2026/12/22"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-09T03:27:59+08:00"
   }
 ]
