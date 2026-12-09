@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-08T15:59:07+08:00",
-  "total": 1176,
+  "fetchedAt": "2026-12-09T15:25:27+08:00",
+  "total": 1185,
   "records": [
     {
       "version": "1.4",
@@ -160,7 +160,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
-      "hitRate": 97
+      "hitRate": 99
     },
     {
       "version": "1.4",
@@ -268,7 +268,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 81
+      "hitRate": 83
     },
     {
       "version": "1.4",
@@ -322,7 +322,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/18",
       "endDate": "2026/12/20",
-      "hitRate": 18
+      "hitRate": 19
     },
     {
       "version": "1.4",
@@ -405,7 +405,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 62
+      "hitRate": 63
     },
     {
       "version": "1.4",
@@ -477,7 +477,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 147
+      "hitRate": 150
     },
     {
       "version": "1.4",
@@ -757,7 +757,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 17
+      "hitRate": 19
     },
     {
       "version": "1.4",
