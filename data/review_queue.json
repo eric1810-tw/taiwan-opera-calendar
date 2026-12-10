@@ -1315,5 +1315,35 @@
       "duplicate"
     ],
     "rejectedAt": "2026-12-09T03:27:59+08:00"
+  },
+  {
+    "postKey": "threads:jing__1017:DgxHpA8E7qQ",
+    "postUrl": "https://www.threads.com/@jing__1017/post/DgxHpA8E7qQ",
+    "proposal": {
+      "source": "threads:jing__1017",
+      "postKey": "threads:jing__1017:DgxHpA8E7qQ",
+      "postUrl": "https://www.threads.com/@jing__1017/post/DgxHpA8E7qQ",
+      "quote": "12月19日｜普度當天最強壓軸！ 🚨 🏆 明華園戲劇總團 🏆 秀琴歌劇團 🏆 春美歌劇團 🔥 三大歌仔戲天團，同日公演！ 🔥 重量級陣容齊聚，精彩絕對不容錯過！ 這不只是一場歌仔戲，更是十二年一科的信仰傳承，是屬於台南塩埕的文化盛宴！ 🙏 白天參拜全網熱議的「開運媽祖」 🎭 欣賞台灣最道地的歌仔戲藝術 🏮 感受傳統建醮的熱鬧與感動 📍 活動地點｜台南塩埕天后宮建醮普度場",
+      "troupe": "春美歌劇團",
+      "title": "塩埕天后宮建醮普度場外台演出",
+      "location": "台南塩埕天后宮建醮普度場",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-19",
+          "kind": "正戲",
+          "time": "未公布"
+        }
+      ],
+      "date": "2026-12-19",
+      "time": "12/19 時間未公布 正戲",
+      "dateFormatted": "2026/12/19"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-11T03:26:43+08:00"
   }
 ]
