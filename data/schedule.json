@@ -1007,5 +1007,42 @@
         "time": "未公布"
       }
     ]
+  },
+  {
+    "id": "auto-20261212-bef13e2c",
+    "date": "2026-12-12",
+    "dateFormatted": "2026/12/12–2026/12/13",
+    "daysAway": 0,
+    "time": "12/12 18:30 扮仙、12/13 18:00 扮仙",
+    "troupe": "秀琴歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "林園鳳聖宮外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "高雄市林園區漁港路100 號旁邊",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-12-12 公告：「秀琴歌劇團 1小时 戲路演出行程 ⛩️ 林園鳳聖宮 日期：國曆12/12～12/13 （農曆11/4～11/5） ⏰ 12/12晚上 6:30 扮仙 ⏰ 12/13晚上 6:00 扮仙 地址：高雄市林園區漁港路100 號旁邊」",
+    "link": "https://www.threads.com/@jing__1017/post/Dg0QNHtE75Q",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/Dg0QNHtE75Q",
+    "tags": [
+      "秀琴歌劇團"
+    ],
+    "endDate": "2026-12-13",
+    "sessions": [
+      {
+        "date": "2026-12-12",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2026-12-13",
+        "kind": "扮仙",
+        "time": "18:00"
+      }
+    ]
   }
 ]

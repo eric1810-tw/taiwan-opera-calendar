@@ -1,10 +1,10 @@
 {
-  "startedAt": "2026-12-11T03:11:26+08:00",
-  "lastAttemptAt": "2026-12-11T03:22:07+08:00",
+  "startedAt": "2026-12-12T03:10:52+08:00",
+  "lastAttemptAt": "2026-12-12T03:22:14+08:00",
   "status": "partial",
   "counts": {
-    "complete": 7,
-    "partial": 14,
+    "complete": 8,
+    "partial": 13,
     "failed": 0,
     "pending": 0,
     "total": 21
