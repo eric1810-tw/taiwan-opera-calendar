@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-09T15:25:27+08:00",
-  "total": 1185,
+  "fetchedAt": "2026-12-11T19:53:23+08:00",
+  "total": 1173,
   "records": [
     {
       "version": "1.4",
@@ -160,7 +160,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
-      "hitRate": 99
+      "hitRate": 107
     },
     {
       "version": "1.4",
@@ -268,7 +268,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 83
+      "hitRate": 84
     },
     {
       "version": "1.4",
@@ -322,7 +322,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/18",
       "endDate": "2026/12/20",
-      "hitRate": 19
+      "hitRate": 20
     },
     {
       "version": "1.4",
@@ -405,7 +405,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 63
+      "hitRate": 69
     },
     {
       "version": "1.4",
@@ -441,7 +441,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 28
+      "hitRate": 32
     },
     {
       "version": "1.4",
@@ -477,7 +477,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 150
+      "hitRate": 160
     },
     {
       "version": "1.4",
@@ -513,7 +513,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 13
+      "hitRate": 19
     },
     {
       "version": "1.4",
@@ -549,7 +549,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 6
+      "hitRate": 8
     },
     {
       "version": "1.4",
@@ -757,7 +757,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 19
+      "hitRate": 22
     },
     {
       "version": "1.4",
