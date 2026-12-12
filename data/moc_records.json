@@ -1,51 +1,7 @@
 {
-  "fetchedAt": "2026-12-11T19:53:23+08:00",
-  "total": 1173,
+  "fetchedAt": "2026-12-12T20:04:45+08:00",
+  "total": 1144,
   "records": [
-    {
-      "version": "1.4",
-      "UID": "6ad7a1c426b3245efc7536c8",
-      "title": "「戲來就演！」－布袋戲演師們的大挑戰",
-      "category": "2",
-      "showInfo": [
-        {
-          "time": "2026/12/11 19:00:00",
-          "location": "新北市新莊區營盤里中正路510號 舒德樓1樓",
-          "locationName": "輔仁大學外語學院華觀劇場",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "25.033970533638726",
-          "longitude": "121.4340767686022",
-          "endTime": "2026/12/11 21:00:00"
-        },
-        {
-          "time": "2026/12/12 14:00:00",
-          "location": "新北市新莊區營盤里中正路510號 舒德樓1樓",
-          "locationName": "輔仁大學外語學院華觀劇場",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "25.033970533638726",
-          "longitude": "121.4340767686022",
-          "endTime": "2026/12/12 16:00:00"
-        }
-      ],
-      "showUnit": "",
-      "discountInfo": "",
-      "descriptionFilterHtml": "",
-      "imageUrl": "",
-      "masterUnit": [],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [],
-      "webSales": "https://www.opentix.life/program/2109890724705943553",
-      "sourceWebPromote": "https://www.opentix.life/program/2109890724705943553",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "OPENTIX兩廳院文化生活",
-      "startDate": "2026/12/11",
-      "endDate": "2026/12/12",
-      "hitRate": 2
-    },
     {
       "version": "1.4",
       "UID": "6ae8c3f926b3245efc753771",
@@ -78,7 +34,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/13",
       "endDate": "2026/12/13",
-      "hitRate": 3
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -86,16 +42,6 @@
       "title": "2026唐美雲歌仔戲團《南都幽靈夜譚》高雄場",
       "category": "2",
       "showInfo": [
-        {
-          "time": "2026/12/12 14:30:00",
-          "location": "高雄市鳳山區三多一路1號",
-          "locationName": "衛武營國家藝術文化中心歌劇院",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "22.6230179238508",
-          "longitude": "120.342434118507",
-          "endTime": "2026/12/12 17:20:00"
-        },
         {
           "time": "2026/12/13 14:30:00",
           "location": "高雄市鳳山區三多一路1號",
@@ -120,7 +66,7 @@
       "comment": "",
       "editModifyDate": "",
       "sourceWebName": "OPENTIX兩廳院文化生活",
-      "startDate": "2026/12/12",
+      "startDate": "2026/12/13",
       "endDate": "2026/12/13",
       "hitRate": 1
     },
@@ -160,7 +106,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
-      "hitRate": 107
+      "hitRate": 113
     },
     {
       "version": "1.4",
@@ -405,7 +351,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 69
+      "hitRate": 73
     },
     {
       "version": "1.4",
@@ -441,7 +387,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 32
+      "hitRate": 34
     },
     {
       "version": "1.4",
@@ -477,7 +423,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 160
+      "hitRate": 163
     },
     {
       "version": "1.4",
@@ -513,7 +459,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 19
+      "hitRate": 22
     },
     {
       "version": "1.4",
@@ -757,7 +703,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 22
+      "hitRate": 23
     },
     {
       "version": "1.4",
