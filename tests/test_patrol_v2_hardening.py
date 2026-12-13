@@ -2,7 +2,10 @@
 import io
 import os
 import sys
+import json
 import tempfile
+from types import SimpleNamespace
+from datetime import datetime, timedelta, timezone
 import threading
 import time
 import tokenize
@@ -14,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import patrol  # noqa: E402
-from patrol_v2 import preflight, publish  # noqa: E402
+from patrol_v2 import preflight, publish, state  # noqa: E402
 from patrol_v2.common import read_json, write_json  # noqa: E402
 from patrol_v2.state import RunState  # noqa: E402
 
@@ -254,7 +257,20 @@ class PublishSelfHeal(unittest.TestCase):
         publish.redeploy = bad
         patrol.step_publish(self.st)
         self.assertEqual(self.st.data["steps"]["publish"]["status"], "failed")
-        self.assertIn("重新部署 Actions 2", self.st.data["forEric"][0])
+        self.assertEqual(self.st.data["forEric"], [], "單次失敗由下一輪補發")
+        self.assertIn("重新部署 Actions 2", self.st.data["willRetry"][0])
+
+    def test_two_failed_rounds_tell_eric(self):
+        publish.wait_for_actions = self.fail_actions
+
+        def bad(sha, **kw):
+            raise publish.PublishError("重新部署 Actions 2 結論 failure")
+        publish.redeploy = bad
+        earlier = self.st.dir.parent / "0000-00-00_0000" / "state.json"
+        earlier.parent.mkdir(parents=True)
+        earlier.write_text(json.dumps({"mode": self.st.mode, "publication": {"state": "blocked"}}))
+        patrol.step_publish(self.st)
+        self.assertIn("連續兩輪", self.st.data["forEric"][0])
 
 
 def py311_violations(source):
@@ -298,9 +314,6 @@ class Python311Compat(unittest.TestCase):
         self.assertEqual(problems, [], "這些 f-string 在 GitHub Actions 的 Python 3.11 會語法錯誤")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class DivergedMain(unittest.TestCase):
     """10/30：commit 在 main 以外 rebase 後推上去，本機 main 留舊版，ff-only 連 4 天失敗"""
@@ -311,6 +324,8 @@ class DivergedMain(unittest.TestCase):
         self.origin, self.local, self.other = base / "origin.git", base / "local", base / "other"
         preflight.git(["init", "-q", "--bare", "-b", "main", str(self.origin)], cwd=base)
         preflight.git(["clone", "-q", str(self.origin), str(self.local)], cwd=base)
+        preflight.git(["config", "user.email", "t@t"], cwd=self.local)
+        preflight.git(["config", "user.name", "t"], cwd=self.local)
         self.commit(self.local, "data.txt", "1", "base")
         preflight.git(["push", "-q", "origin", "HEAD:main"], cwd=self.local)
         preflight.git(["clone", "-q", str(self.origin), str(self.other)], cwd=base)
@@ -351,13 +366,132 @@ class DivergedMain(unittest.TestCase):
         self.assertEqual(preflight.git(["rev-parse", "--short", f"backup/main-{old}-261103"], cwd=self.local), old)
         self.assertEqual(Path(self.local, "notes.md").read_text(), "未提交")
 
-    def test_unique_local_commit_stops(self):
+    def test_unique_local_commit_is_merged(self):
         self.commit(self.local, "only-here.txt", "y", "local only")
+        self.remote_moves_on()
+        preflight.git(["fetch", "-q", "origin"], cwd=self.local)
+        note = preflight.sync_main(self.local, today="261213")
+        self.assertIn("已和 origin/main 合併", note)
+        self.assertEqual(Path(self.local, "data.txt").read_text(), "2")
+        self.assertEqual(Path(self.local, "only-here.txt").read_text(), "y")
+
+    def test_code_conflict_still_stops_and_leaves_tree_clean(self):
+        self.commit(self.local, "data.txt", "local", "local edit")
         head = preflight.git(["rev-parse", "HEAD"], cwd=self.local)
         self.remote_moves_on()
         preflight.git(["fetch", "-q", "origin"], cwd=self.local)
         with self.assertRaises(preflight.PreflightError) as ctx:
             preflight.sync_main(self.local)
-        self.assertIn("遠端沒有的 commit", str(ctx.exception))
+        self.assertIn("互相衝突", str(ctx.exception))
         self.assertEqual(preflight.git(["rev-parse", "HEAD"], cwd=self.local), head)
-        self.assertEqual(preflight.git(["branch", "--list", "backup/*"], cwd=self.local), "")
+        self.assertEqual(preflight.git(["status", "--porcelain"], cwd=self.local), "")
+
+    def test_schedule_conflict_is_merged_by_card(self):
+        def cards(*rows):
+            return json.dumps([{"id": i, "date": "2026-12-20", "n": n} for i, n in rows], indent=2)
+        (Path(self.local, "data")).mkdir()
+        self.commit(self.local, "data/schedule.json", cards(("a", 1), ("old", 1)), "cards")
+        preflight.git(["push", "-q", "origin", "HEAD:main"], cwd=self.local)
+        preflight.git(["pull", "-q", "origin", "main"], cwd=self.other)
+        self.commit(self.other, "data/schedule.json", cards(("a", 2)), "updater removes old")
+        preflight.git(["push", "-q", "origin", "HEAD:main"], cwd=self.other)
+        self.commit(self.local, "data/schedule.json", cards(("a", 1), ("old", 1), ("new", 1)), "patrol adds")
+        preflight.git(["fetch", "-q", "origin"], cwd=self.local)
+        self.assertIn("資料檔衝突已自動處理", preflight.sync_main(self.local, today="261213"))
+        merged = {c["id"]: c["n"] for c in json.loads(Path(self.local, "data/schedule.json").read_text())}
+        self.assertEqual(merged, {"a": 2, "new": 1})
+
+
+
+class SelfHandling(unittest.TestCase):
+    def test_transient_error_is_retried(self):
+        calls, waits = [], []
+
+        def flaky():
+            calls.append(1)
+            if len(calls) < 3:
+                raise publish.PublishError("error connecting to api.github.com")
+            return "ok"
+        self.assertEqual(publish.retry(flaky, sleep=waits.append), "ok")
+        self.assertEqual(waits, [30, 90])
+
+    def test_real_failure_is_not_retried(self):
+        def bad():
+            raise publish.PublishError("Actions 1 結論 failure")
+        with self.assertRaises(publish.PublishError):
+            publish.retry(bad, sleep=lambda s: self.fail("不該等待"))
+
+    def test_open_gap_stops_at_last_finished_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            days = Path(tmp) / "days"
+            days.mkdir()
+            for day, done in (("2026-12-08", True), ("2026-12-09", False), ("2026-12-10", True), ("2026-12-12", False)):
+                (days / f"{day}_shadow.json").write_text(json.dumps({"runId": day, "finished": done}))
+            gap = state.open_gap("shadow", tmp, at=datetime(2026, 12, 13, 3, 0, tzinfo=timezone(timedelta(hours=8))))
+            self.assertEqual(gap, ["2026-12-12", "2026-12-11"])
+
+    def test_expired_cards_are_pruned_and_counted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            cards = [{"id": "gone", "date": "2026-12-12"}, {"id": "stay", "date": "2026-12-12", "endDate": "2026-12-20"}]
+            (root / "data/schedule.json").write_text(json.dumps(cards))
+            st = SimpleNamespace(data={"stats": {}, "day": "2026-12-13", "startedAt": "2026-12-13T03:00:00+08:00"})
+            patrol.prune_expired(st, root)
+            self.assertEqual([c["id"] for c in json.loads((root / "data/schedule.json").read_text())], ["stay"])
+            self.assertEqual(st.data["stats"]["expiredRemoved"], 1)
+
+
+class RetryAndRequeue(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.st = RunState.create("dry-run", state_dir=self.tmp.name)
+        self.saved = (patrol.ev_mod.EvidenceStore, patrol.FAR_FUTURE, patrol.REQUEUE, patrol.upgrade_coverage)
+        patrol.upgrade_coverage = lambda *a: None
+
+        class Store:
+            images = {}
+            def image_done(self, sha): return True
+            def remember_image(self, *a): pass
+            def remember_judgment(self, *a): pass
+            def save(self): pass
+        patrol.ev_mod.EvidenceStore = Store
+        patrol.FAR_FUTURE = Path(self.tmp.name) / "far.json"
+        patrol.REQUEUE = Path(self.tmp.name) / "requeue.json"
+
+    def tearDown(self):
+        patrol.ev_mod.EvidenceStore, patrol.FAR_FUTURE, patrol.REQUEUE, patrol.upgrade_coverage = self.saved
+        self.tmp.cleanup()
+
+    def test_missing_post_is_resent_once_then_left_for_next_run(self):
+        write_json(patrol.work_root(self.st) / "data/schedule.json", [])
+        item = {"postKey": "threads:x:1", "revision": "r", "url": "u", "text": "心得", "datetime": None, "images": []}
+        pack, out = self.st.dir / "judge/batch_01.json", self.st.dir / "judge/proposals_01.json"
+        write_json(pack, {"batch": 1, "round": 1, "items": [item]})
+        write_json(out, {"dispositions": []})
+        write_json(self.st.dir / "selected.json", [item])
+        write_json(self.st.dir / "items.json", [item])
+        self.st.data["judgeBatches"] = [{"batch": 1, "round": 1, "pack": str(pack), "output": str(out)}]
+        self.st.data["stats"]["pack"] = {}
+        self.assertIsNone(patrol.step_check(self.st))
+        batches = self.st.data["judgeBatches"]
+        self.assertEqual(len(batches), 2)
+        self.assertEqual([i["postKey"] for i in read_json(batches[1]["pack"])["items"]], ["threads:x:1"])
+        write_json(batches[1]["output"], {"dispositions": []})
+        patrol.step_check(self.st)
+        self.assertEqual(len(self.st.data["judgeBatches"]), 2, "只重送一次")
+        self.assertEqual(len(read_json(self.st.dir / "check.json")["missing"]), 1)
+        self.assertEqual(self.st.data["forEric"], [])
+        self.assertTrue(self.st.data["willRetry"])
+
+    def test_requeued_post_joins_the_round_until_expiry(self):
+        row = {"source": "threads:x", "postKey": "threads:x:9", "url": "u", "datetime": None, "text": "12/20 保安宮"}
+        write_json(patrol.REQUEUE, [{**row, "until": "9999-01-01"}, {**row, "postKey": "threads:x:8", "until": "2000-01-01"}])
+        edir = Path(self.tmp.name) / "ev"
+        write_json(edir / "threads_x.json", {"posts": [{"postKey": "threads:x:1"}]})
+        added = patrol.load_requeue(self.st, edir, set())
+        self.assertEqual([i["postKey"] for i in added], ["threads:x:9"])
+        self.assertEqual([p["postKey"] for p in read_json(edir / "threads_x.json")["posts"]], ["threads:x:1", "threads:x:9"])
+
+if __name__ == "__main__":
+    unittest.main()

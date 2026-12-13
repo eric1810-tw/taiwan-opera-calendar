@@ -35,6 +35,14 @@
 - `needs-check`：資訊不足、海報看不清、來源互相矛盾（已過期的不要用這個，用 `expired`）
 - `needs-images`：只限第一輪，要看圖才能判讀
 
+## 社群貼文直接收（2026-12-13 Eric 決定，優先於下面的規則）
+
+Threads／Facebook 貼文（`postKey` 以 `threads:`、`facebook:` 開頭）：只要正文或海報看得出**演出日期和地點**，就回 `decision: "new"` 並寫 `events`（action=add），**不要回 `needs-check`**。
+- 劇目、時間、主演沒寫：`title` 用「外台演出」，其他填「未公布」。
+- `location` 照抄貼文裡的寫法。
+- 劇種可由劇團名推定：歌仔戲團、歌劇團→歌仔戲；掌中、布袋→布袋戲。
+- 日期和地點缺任何一個、或農曆沒有辦法換算成國曆，才用 `needs-check`。不收其他劇種的規則不變。
+
 ## events 欄位
 
 ```json

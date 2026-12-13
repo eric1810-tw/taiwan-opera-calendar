@@ -157,6 +157,19 @@ class RunState:
             self.data["forEric"].append(text)
             self.save()
 
+    def self_handled(self, text):
+        """系統自己處理掉的故障：寫進報告，不列「需要 Eric 決定」"""
+        self._note("autoRecovered", text)
+
+    def will_retry(self, text):
+        """還沒處理完、下一輪自動再做"""
+        self._note("willRetry", text)
+
+    def _note(self, key, text):
+        if text not in self.data.setdefault(key, []):
+            self.data[key].append(text)
+            self.save()
+
     def resolve_eric(self, prefix, how):
         """已自動補救的問題：從「需要 Eric 決定」移到 autoRecovered，報告另列"""
         solved = [x for x in self.data["forEric"] if x.startswith(prefix)]
@@ -194,6 +207,20 @@ def missed_days(mode, state_dir=STATE_DIR, at=None, lookback=3):
         elif not index.get("finished"):
             missed.append(f"{day}：輪次 {index.get('runId')} 沒有跑完")
     return missed
+
+
+def open_gap(mode, state_dir=STATE_DIR, at=None):
+    """從昨天往回數，連續沒跑完的日期（遇到跑完的那天就停；第一次執行之前不算）"""
+    at = at or now_dt()
+    days_dir = Path(state_dir) / "days"
+    known = sorted(p.name.split("_")[0] for p in days_dir.glob(f"*_{mode}.json")) if days_dir.exists() else []
+    gap = []
+    for i in range(1, 15):
+        day = (at - timedelta(days=i)).date().isoformat()
+        if not known or day < known[0] or (read_json(day_index_path(day, mode, state_dir)) or {}).get("finished"):
+            break
+        gap.append(day)
+    return gap
 
 
 def find_today(mode, state_dir=STATE_DIR, at=None):

@@ -39,6 +39,8 @@ def to_add_card_proposal(change, item_source):
         "quote": ev.get("quote", ""),
     }
     action = change["action"]
+    if ev.get("socialDirect"):
+        proposal["social"] = True
     if action == "add":
         proposal.update({
             "troupe": ev.get("troupe", ""),

@@ -33,15 +33,17 @@ from patrol_v2 import apply as apply_mod  # noqa: E402
 from patrol_v2 import evidence as ev_mod  # noqa: E402
 from patrol_v2 import preflight, publish, report, sources  # noqa: E402
 from patrol_v2 import verify as verify_mod  # noqa: E402
+import add_card  # noqa: E402
 from patrol_v2.common import (EVIDENCE_DIR, ROOT, STATE_DIR, in_agy_window, now, now_dt,  # noqa: E402
-                              read_json, write_json)
-from patrol_v2.state import LockBusy, RunState, acquire_lock, find_today, heartbeat, missed_days  # noqa: E402
+                              read_json, text_revision, write_json)
+from patrol_v2.state import LockBusy, RunState, acquire_lock, find_today, heartbeat, open_gap  # noqa: E402
 from patrol_v2.validate import validate_batch  # noqa: E402
 
 FAR_FUTURE = STATE_DIR / "far_future.json"
 
 CAPTURE = ROOT / "scripts" / "patrol_v2" / "social_capture.mjs"
 WATCH = ROOT / "scripts" / "patrol_v2" / "watch.json"
+REQUEUE = ROOT / "scripts" / "patrol_v2" / "requeue.json"
 JUDGE_PROMPT = "docs/patrol-v2/JUDGE_PROMPT.md"
 REVIEW_PROMPT = "docs/patrol-v2/REVIEW_PROMPT.md"
 VERIFY_PROMPT = "docs/patrol-v2/VERIFY_PROMPT.md"
@@ -102,7 +104,7 @@ def step_preflight(st):
         st.log(info["indexLock"])
     if info.get("syncNote"):
         st.log(info["syncNote"])
-        st.ask_eric(f"（已自動處理，通知用）{info['syncNote']}")
+        st.self_handled(info["syncNote"])
     st.save()
     st.set_step("preflight", "done")
     return None
@@ -197,6 +199,23 @@ def write_items_evidence(edir, name, items):
     write_json(edir / f"{name}.json", {"posts": [{k: v for k, v in it.items() if k != "changedThisRun"} for it in items]})
 
 
+def load_requeue(st, edir, have):
+    """requeue.json：舊規則漏收的貼文，到期日前併回本輪重判（原文併入該來源的證據檔，add_card 才比對得到）"""
+    added = []
+    for row in read_json(REQUEUE, []) or []:
+        if today(st) > row["until"] or row["postKey"] in have:
+            continue
+        item = {k: row.get(k) for k in ("source", "postKey", "url", "datetime", "text")}
+        item.update(images=[], revision=text_revision(item["text"], []))
+        path = Path(edir) / f"{item['source'].replace(':', '_')}.json"
+        data = read_json(path, {}) or {}
+        data.setdefault("posts", []).append(item)
+        write_json(path, data)
+        added.append(dict(item))
+    st.data["stats"]["requeue"] = len(added)
+    return added
+
+
 def step_collect(st):
     root = work_root(st)
     targets = progress.targets(root)
@@ -230,6 +249,8 @@ def step_collect(st):
         for post in data.get("posts", []):
             post["source"] = key
             items.append(post)
+
+    items.extend(load_requeue(st, edir, {i["postKey"] for i in items}))
 
     # 2. OPENTIX（含兩廳院節目）
     try:
@@ -283,6 +304,7 @@ def step_pack(st):
     force = set()
     for key, posts in (read_json(WATCH, {}) or {}).items():
         force.update(p["postKey"] for p in posts if p.get("forceJudge"))
+    force.update(r["postKey"] for r in read_json(REQUEUE, []) or [] if today(st) <= r["until"])
     selected, skipped = ev_mod.select_for_judgment(items, store, now_dt(), st.run_id, force)
     store.save()
     write_json(st.dir / "selected.json", selected)
@@ -324,12 +346,14 @@ def step_check(st):
     batches = st.data.get("judgeBatches", [])
     round2_keys = {i["postKey"] for b in batches if b.get("round") == 2 for i in read_json(b["pack"])["items"]}
     image_requests = []
-    for b in batches:
-        pack = read_json(b["pack"])
+    packs_by_batch = [read_json(b["pack"]) for b in batches]
+    for n, b in enumerate(batches):
+        pack = packs_by_batch[n]
         proposals = read_json(b["output"], {}) or {}
-        if b.get("round", 1) == 1 and round2_keys:
-            # 第二輪看過圖的貼文，以第二輪的處置為準
-            pack = {**pack, "items": [i for i in pack["items"] if i["postKey"] not in round2_keys]}
+        # 同一篇有後面的批次（看圖、漏處置重送）就以後面的為準
+        later = {i["postKey"] for p in packs_by_batch[n + 1:] for i in p["items"]}
+        if later:
+            pack = {**pack, "items": [i for i in pack["items"] if i["postKey"] not in later]}
         res = validate_batch(pack, proposals, schedule, day, st.data["startedAt"][11:16])
         image_requests.extend(res["imageRequests"])
         items = {i["postKey"]: i for i in pack["items"]}
@@ -366,6 +390,23 @@ def step_check(st):
         st.set_step("judge", "pending", "第二輪：看圖")
         st.set_step("check", "pending", "等第二輪看圖結果")
         return None
+    if merged["missing"] and not st.data.get("missingRetried"):
+        wanted = {m["postKey"] for m in merged["missing"]}
+        selected = [i for i in read_json(st.dir / "selected.json", []) if i["postKey"] in wanted]
+        for it in selected:
+            it["pendingImages"] = [m["sha256"] for m in ev_mod.unique_media(it) if not store.image_done(m["sha256"])]
+        for pack in ev_mod.build_batches(selected, schedule, store, with_images=True, start=len(batches) + 1, round_no=2):
+            path = st.dir / "judge" / f"batch_{pack['batch']:02d}.json"
+            write_json(path, pack)
+            batches.append({"batch": pack["batch"], "round": 2, "retry": True, "pack": str(path),
+                            "output": str(st.dir / "judge" / f"proposals_{pack['batch']:02d}.json"),
+                            "posts": len(pack["items"]), "images": sum(len(i["images"]) for i in pack["items"])})
+        st.data["judgeBatches"] = batches
+        st.data["missingRetried"] = True
+        st.save()
+        st.set_step("judge", "pending", "重送沒有處置的貼文")
+        st.set_step("check", "pending", "等重送結果")
+        return None
     far_future_pass(st, merged, schedule, day)
     for n, change in enumerate(merged["accepted"], 1):
         change["changeId"] = f"chg-{n:03d}"
@@ -377,7 +418,7 @@ def step_check(st):
     write_json(st.dir / "check.json", merged)
     st.data["stats"]["check"] = {k: len(v) for k, v in merged.items()}
     if merged["missing"]:
-        st.ask_eric(f"判讀有 {len(merged['missing'])} 篇沒有逐篇處置，已列待查（見報告）")
+        st.will_retry(f"重送後仍有 {len(merged['missing'])} 篇沒有處置，下一輪再送")
     upgrade_coverage(st, items, store)
     st.save()
     st.set_step("check", "done")
@@ -526,6 +567,17 @@ def step_review(st):
             "changes": len(pack["changes"])}
 
 
+def prune_expired(st, root):
+    """最後一場已過的卡片當天就下架（不等 GitHub 每日更新）"""
+    import updater
+    from datetime import date as _date
+    path = root / "data/schedule.json"
+    cards = read_json(path, [])
+    kept = updater.update_days_away(cards, _date.fromisoformat(today(st)))
+    add_card.atomic_save_json(path, kept)
+    st.data["stats"]["expiredRemoved"] = len(cards) - len(kept)
+
+
 def step_apply(st):
     root = work_root(st)
     if st.mode == "production":
@@ -544,6 +596,7 @@ def step_apply(st):
     sources_by_key = {i["postKey"]: i.get("source", "") for i in items}
     results = apply_mod.apply_changes(check.get("accepted", []), verdicts, root, evidence_dir(st), today(st), sources_by_key)
     write_json(st.dir / "apply.json", results)
+    prune_expired(st, root)
     st.data["stats"]["apply"] = {"written": sum(1 for r in results if r.get("exit") == 0),
                                  "rejectedByAddCard": sum(1 for r in results if r.get("exit") not in (0, None)),
                                  "held": sum(1 for r in results if r.get("result") == "held")}
@@ -568,26 +621,42 @@ def step_publish(st):
         if not sha:
             raise publish.PublishError("沒有可提交的變更")
         try:
-            verify_publication(st, sha, publish.wait_for_actions(sha))
+            run_done = publish.wait_for_actions(sha)
+            publish.retry(lambda: verify_publication(st, sha, run_done))
         except (publish.PublishError, ValueError) as first:
             # 自動補救一次：用 main 最新重新部署（不重跑舊 run），成功就不打擾 Eric
             st.log("發布失敗，自動重新部署一次", error=str(first))
             st.data["publication"]["firstAttempt"] = str(first)
             st.save()
             action, sha = publish.redeploy(sha)
-            verify_publication(st, sha, action)
+            publish.retry(lambda: verify_publication(st, sha, action))
             st.data["publication"]["autoRecovered"] = str(first)
             st.resolve_eric("發布未完成", "已自動重新部署並驗證")
         st.data["publication"]["state"] = "verified"
     except (publish.PublishError, ValueError, OSError) as error:
         st.data.setdefault("publication", {}).update({"state": "blocked", "reason": str(error)})
-        st.ask_eric(f"發布未完成：{error}")
+        if previous_publish_blocked(st):
+            st.ask_eric(f"發布未完成：{error}（連續兩輪）")
+        else:
+            st.will_retry(f"今天的資料還沒上線，下一輪自動補發：{error}")
         st.save()
         st.set_step("publish", "failed", str(error))
         return None
     st.save()
     st.set_step("publish", "done")
     return None
+
+
+def previous_publish_blocked(st):
+    """上一個有走到發布的正式輪次是否也沒上線"""
+    for path in sorted(st.dir.parent.glob("*/state.json"), reverse=True):
+        if path.parent.name >= st.run_id:
+            continue
+        data = read_json(path, {}) or {}
+        state = (data.get("publication") or {}).get("state")
+        if data.get("mode") == st.mode and state:
+            return state == "blocked"
+    return False
 
 
 def verify_publication(st, sha, action):
@@ -624,7 +693,8 @@ def step_report(st):
         except publish.PublishError as error:
             st.ask_eric(f"報告提交失敗：{error}")
     st.set_step("report", "done")
-    outcome = "ok" if not st.data["forEric"] else "needs-eric"
+    blocked = (st.data.get("publication") or {}).get("state") == "blocked"
+    outcome = "needs-eric" if st.data["forEric"] else "publish-pending" if blocked else "ok"
     st.finish(outcome)
     return {"action": "done", "runId": st.run_id, "outcome": outcome, "report": str(path), "forEric": st.data["forEric"],
             "shadowCompare": st.data.get("shadowCompare")}
@@ -812,10 +882,12 @@ def cmd_start(args):
     if existing and not existing.data.get("finished"):
         st = existing
     else:
-        missed = missed_days(args.mode)
+        gap = open_gap(args.mode)
         st = RunState.create(args.mode)
-        for text in missed:
-            st.ask_eric(f"前幾天的巡檢沒有完成：{text}")
+        if len(gap) >= 6:
+            st.ask_eric(f"巡檢已中斷 {len(gap)} 天（{gap[-1]} 起），超過 7 天的社群貼文可能漏收")
+        elif gap:
+            st.self_handled(f"前 {len(gap)} 天沒有跑完，本輪讀 7 天範圍已補讀：{'、'.join(gap)}")
     try:
         previous = acquire_lock(st.run_id)
     except LockBusy as error:

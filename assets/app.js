@@ -380,7 +380,9 @@ async function loadPatrolStatus() {
       const failed = c.failed ?? 0;
       const pending = c.pending ?? 0;
       const pendingPart = pending > 0 ? `・${pending} 未嘗試` : '';
-      label.textContent = `社群資訊最近巡檢：${formatted}（${total} 個來源：${complete} 完整・${partial} 部分・${failed} 失敗${pendingPart}${modelSuffix}）`;
+      const changePart = Number.isInteger(patrol.cardsAdded) && Number.isInteger(patrol.cardsRemoved)
+        ? `，新增${patrol.cardsAdded}，移除${patrol.cardsRemoved}` : '';
+      label.textContent = `社群資訊最近巡檢：${formatted}（${total} 個來源：${complete} 完整・${partial} 部分・${failed} 失敗${pendingPart}${changePart}${modelSuffix}）`;
     } else {
       let statusText = '巡檢未完成';
       if (patrol.status === 'complete') {

@@ -1,4 +1,5 @@
 """前置檢查：正式模式必須在 main 且 fetch＋ff-only 成功；其他模式建立沙盒資料。"""
+import json
 import subprocess
 import time
 from pathlib import Path
@@ -27,7 +28,7 @@ def git(args, cwd=ROOT, check=True):
     return result.stdout.strip()
 
 
-def fetch_with_retry(cwd=ROOT, runner=git, attempts=3, wait=10):
+def fetch_with_retry(cwd=ROOT, runner=git, attempts=3, wait=20):
     errors = []
     for i in range(attempts):
         try:
@@ -36,7 +37,7 @@ def fetch_with_retry(cwd=ROOT, runner=git, attempts=3, wait=10):
         except PreflightError as error:
             errors.append(str(error))
             if i < attempts - 1:
-                time.sleep(wait)
+                time.sleep(wait * (i + 1) ** 2)
     raise PreflightError("fetch 連續失敗：" + "；".join(errors))
 
 
@@ -67,7 +68,8 @@ def _git_running():
 
 
 def sync_main(root=ROOT, runner=git, today=None):
-    """ff-only 對齊 origin/main。10/30：commit 在 main 以外 rebase 後推上去，本機 main 留著內容相同的舊版，
+    """ff-only 對齊 origin/main。本機有遠端沒有的 commit（上一輪推送失敗）就自動合併，見 merge_unique。
+    10/30：commit 在 main 以外 rebase 後推上去，本機 main 留著內容相同的舊版，
     之後每天 ff-only 失敗、連停 4 天。本機多出來的 commit 若都已在遠端（git cherry 全為 -），
     留備份分支後 reset --keep 對齊；只要有一筆本機獨有就照舊停止。回傳說明文字或 None。"""
     try:
@@ -77,10 +79,9 @@ def sync_main(root=ROOT, runner=git, today=None):
         ff_error = error
     lines = [line.split() for line in runner(["cherry", "origin/main", "HEAD"], cwd=root).splitlines() if line.strip()]
     unique = [sha for mark, sha in lines if mark == "+"]
-    if not lines or unique:
-        if unique:
-            raise PreflightError(f"本機 main 有 {len(unique)} 筆遠端沒有的 commit（{', '.join(s[:7] for s in unique)}），"
-                                 f"不能自動對齊，請人工處理：{ff_error}")
+    if unique:
+        return merge_unique(root, runner, unique, today)
+    if not lines:
         raise ff_error
     head = runner(["rev-parse", "--short", "HEAD"], cwd=root)
     backup = f"backup/main-{head}-{(today or time.strftime('%y%m%d'))}"
@@ -89,6 +90,54 @@ def sync_main(root=ROOT, runner=git, today=None):
     runner(["reset", "--keep", "origin/main"], cwd=root)
     return (f"本機 main 與 origin/main 分岔，但本機多出的 {len(lines)} 筆 commit 內容遠端都已有，"
             f"已自動對齊 origin/main（舊版備份在分支 {backup}）")
+
+
+# 合併衝突時可以由程式決定取哪邊的資料檔
+THEIRS_WINS = ("data/metadata.json", "data/moc_records.json", "data/moc_candidates.json", "data/threads_candidates.json")
+OURS_WINS = ("data/patrol_status.json",)
+
+
+def merge_cards(base, ours, theirs):
+    """schedule.json 三方合併（以卡片 id）：任一邊刪掉的就刪；同一張卡，本機有改就取本機，否則取遠端。"""
+    b, o, t = ({c["id"]: c for c in cards} for cards in (base, ours, theirs))
+    merged = []
+    for cid in {**o, **t}:
+        if cid in b and (cid not in o or cid not in t):
+            continue
+        merged.append(o[cid] if cid in o and o[cid] != b.get(cid) else t.get(cid, o.get(cid)))
+    return sorted(merged, key=lambda c: (str(c.get("date", "")), c["id"]))
+
+
+def merge_unique(root, runner, unique, today=None):
+    """本機多出的 commit（多半是上一輪推送失敗）與遠端合併；資料檔衝突由程式解，其他衝突才停。"""
+    head = runner(["rev-parse", "--short", "HEAD"], cwd=root)
+    backup = f"backup/main-{head}-{(today or time.strftime('%y%m%d'))}"
+    if not runner(["branch", "--list", backup], cwd=root):
+        runner(["branch", backup, "HEAD"], cwd=root)
+    note = f"本機有 {len(unique)} 筆沒推出去的 commit，已和 origin/main 合併（合併前備份在分支 {backup}）"
+    try:
+        runner(["merge", "--no-edit", "origin/main"], cwd=root)
+        return note
+    except PreflightError as error:
+        conflicted = runner(["diff", "--name-only", "--diff-filter=U"], cwd=root, check=False).splitlines()
+        solvable = {"data/schedule.json", *THEIRS_WINS, *OURS_WINS}
+        if not conflicted or not set(conflicted) <= solvable:
+            runner(["merge", "--abort"], cwd=root, check=False)
+            raise PreflightError(f"本機與遠端的 commit 互相衝突，不能自動合併（{', '.join(conflicted) or '原因見訊息'}）：{error}")
+    try:
+        for rel in conflicted:
+            if rel == "data/schedule.json":
+                base, ours, theirs = (json.loads(runner(["show", f":{n}:{rel}"], cwd=root)) for n in (1, 2, 3))
+                text = json.dumps(merge_cards(base, ours, theirs), ensure_ascii=False, indent=2)
+                (Path(root) / rel).write_text(text + "\n", encoding="utf-8")
+            else:
+                runner(["checkout", "--ours" if rel in OURS_WINS else "--theirs", "--", rel], cwd=root)
+            runner(["add", "--", rel], cwd=root)
+        runner(["commit", "--no-edit"], cwd=root)
+    except (PreflightError, ValueError, KeyError) as error:
+        runner(["merge", "--abort"], cwd=root, check=False)
+        raise PreflightError(f"資料檔自動合併失敗：{error}")
+    return note + f"；資料檔衝突已自動處理：{', '.join(conflicted)}"
 
 
 def check_production(root=ROOT, runner=git):

@@ -203,6 +203,26 @@ def read_git_file(sha, relative_path, root=ROOT):
     return json.loads(res.stdout)
 
 
+def card_changes(run, schedule_path, root=ROOT):
+    """今天新增／移除的卡片數：現在的 schedule.json 對照「巡檢當天 00:00 之前最後一次提交」的版本。
+    含 GitHub 每日更新剔除的過期卡；同一天跑多輪也是累計當天。取不到基準就回傳 None。"""
+    def ids(text):
+        return {c["id"] for c in json.loads(text)}
+
+    day = str(run["startedAt"])[:10]
+    try:
+        base = subprocess.run(["git", "rev-list", "-1", f"--before={day}T00:00:00+08:00", "HEAD"],
+                              cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+        if not base:
+            return None
+        old = ids(subprocess.run(["git", "show", f"{base}:data/schedule.json"],
+                                 cwd=root, capture_output=True, text=True, check=True).stdout)
+        new = ids(Path(schedule_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
+        return None
+    return {"cardsAdded": len(new - old), "cardsRemoved": len(old - new)}
+
+
 def finalize(run, status_path=None, model=None, model_evidence=None, refinalize_reason=None, current=None):
     if status_path is None:
         status_path = ROOT / "data/patrol_status.json"
@@ -229,6 +249,11 @@ def finalize(run, status_path=None, model=None, model_evidence=None, refinalize_
         "status": status,
         "counts": counts
     }
+    changes = card_changes(run, Path(status_path).parent / "schedule.json")
+    run.pop("cardChanges", None)
+    if changes:
+        run["cardChanges"] = changes
+        status_data.update(changes)
 
     if model and model_evidence and str(model_evidence).strip():
         model_str = str(model).strip()
@@ -262,7 +287,8 @@ def verify(run, sha, actions_run, status_path, fetcher=fetch, git_reader=read_gi
         "startedAt": run["startedAt"],
         "lastAttemptAt": get_last_attempt_at(run),
         "status": coverage(run, current),
-        "counts": get_counts(run, current)
+        "counts": get_counts(run, current),
+        **run.get("cardChanges", {})
     }
     if "model" in run and "modelEvidence" in run:
         expected["model"] = run["model"]

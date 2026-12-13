@@ -15,6 +15,7 @@ from .common import ROOT, normalize_text
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import add_card  # noqa: E402
+from add_card import strip_pager  # noqa: E402
 
 DECISIONS = {"new", "update", "change", "cancel", "already-listed", "out-of-scope", "not-event", "needs-check", "needs-images", "expired"}
 ACTIONS = {"add", "update", "change", "cancel", "confirm"}
@@ -22,13 +23,7 @@ FAR_DAYS = 120
 GENRES = {"歌仔戲", "布袋戲"}
 EVENT_TYPES = {"演出", "講座", "體驗"}
 KINDS = {"扮仙", "正戲", "其他"}
-PAGER = re.compile(r"(?<![\d/])(?<!/ )(\d{1,2})\s+/\s+(\d{1,2})(?![\d/])(?!\s*/)")
 TIME_RE = re.compile(r"^(?:[01]?\d|2[0-3]):[0-5]\d$")
-
-
-def strip_pager(text):
-    """Threads 圖片輪播的「1 / 2」「2 / 2」不是日期（頁碼一定是前數 ≤ 後數 ≤ 20）"""
-    return PAGER.sub(lambda m: " " if int(m.group(1)) <= int(m.group(2)) <= 20 else m.group(0), text)
 
 
 def corpus_for(item, readings):
@@ -165,6 +160,36 @@ def check_sessions(event, quote, today, action, now_hm=None):
     return reasons
 
 
+def relax_social(event, item, corpus):
+    """社群直接收：原文沒寫的時間、劇目、主演改成「未公布」，不因此退回。日期和地點仍必須在貼文裡。"""
+    ev = {**event, "socialDirect": True, "quote": corpus, "evidence": []}
+    ev["sessions"] = [s if not TIME_RE.match(s.get("time", "")) or add_card.match_time_in_quote(s["time"], corpus)
+                      else {**s, "time": "未公布"} for s in event.get("sessions") or []]
+    titles = re.findall(r"《(.*?)》", ev.get("title") or "")
+    title = ev.get("title") or ""
+    if not title or any(t not in corpus for t in titles) or not (title in corpus or "演出" in title or "公演" in title):
+        ev["title"] = "外台演出"
+    artist = ev.get("artist") or "未公布"
+    if artist not in corpus and artist != ev.get("troupe"):
+        ev["artist"] = "未公布"
+    badge = ev.get("badgeType")
+    if (badge == "free" and "免費" not in corpus) or (badge == "ticket" and not any(k in corpus for k in ("售票", "購票", "票價", "元"))):
+        ev["badgeType"] = "plan"
+    return ev
+
+
+def check_social(event, item, corpus, today, now_hm):
+    reasons = check_sessions(event, corpus, today, "add", now_hm)
+    if "date-not-in-quote" in reasons and all(
+            add_card.social_date_ok(add_card.parse_date(s["date"]), corpus, item.get("datetime")) for s in event["sessions"]):
+        reasons = [r for r in reasons if r != "date-not-in-quote"]
+    loc = main_location(event.get("location"))
+    specified = loc and not any(k in loc for k in add_card.UNSPECIFIED_KEYWORDS)
+    if specified and loc not in corpus:
+        reasons.append("location-not-in-post")
+    return reasons
+
+
 def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
     """now_hm：本輪讀取時間（HH:MM），當天已演完的場次不新建"""
     today = today or date.today()
@@ -222,6 +247,11 @@ def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
                     continue
                 if len(upcoming) < len(ev["sessions"]):
                     ev = {**ev, "sessions": upcoming, "droppedPastSessions": len(ev["sessions"]) - len(upcoming)}
+            # 判讀員引的原文仍必須真的在貼文裡（防編造）；通過才用整篇貼文放寬比對
+            said = [ev.get("quote", "")] + [e.get("quote", "") for e in ev.get("evidence") or []]
+            direct = social and action == "add" and normalize_text(said[0]) != "" and all(normalize_text(q) in corpus for q in said)
+            if direct:
+                ev = relax_social(ev, it, corpus)
             quote = normalize_text(ev.get("quote", ""))
             reasons = []
             if not quote or quote not in corpus:
@@ -238,7 +268,9 @@ def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
             if action in ("update", "change", "cancel", "confirm"):
                 if ev.get("targetCardId") not in cards:
                     reasons.append("target-card-not-found")
-            if action != "cancel" or ev.get("sessions"):
+            if direct and ev.get("sessions"):
+                reasons.extend(check_social(ev, it, corpus, today, now_hm))
+            elif action != "cancel" or ev.get("sessions"):
                 reasons.extend(check_sessions(ev, quote, today, action, now_hm))
             if set(reasons) == {"date-too-far"}:
                 # 遠期場次：只差在太遠，先存著，進入 120 天內再用同一份原文重驗

@@ -155,6 +155,9 @@ def match_time_in_quote(time_str: str, quote: str) -> bool:
 
     # 原文常見「下午 3:30」中間有空白；候選字串都不含空白，比對前一律去掉空白
     norm_quote = re.sub(r"[\s\u3000]+", "", quote.replace("：", ":"))
+    # 「晚間八點」「下午兩點半」的中文數字換成阿拉伯數字
+    cn = {"一": 1, "二": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "十一": 11, "十二": 12}
+    norm_quote = re.sub(r"(十[一二]?|[一二兩三四五六七八九])(?=[點点])", lambda m: str(cn[m.group(1)]), norm_quote)
     times = re.findall(r"\b\d{1,2}:\d{2}\b", time_str.replace("：", ":"))
     if not times:
         # 如果不是具體 H:MM 格式，檢查整個字串是否在 quote 內
@@ -225,6 +228,30 @@ def match_location_in_quote(location: str, quote: str) -> bool:
     """location 去掉括號內文字後，主體字串必須是 quote 的子字串"""
     main_loc = re.sub(r"（[^）]*）|\([^)]*\)", "", location).strip()
     return main_loc in quote
+
+
+SOCIAL_PREFIXES = ("threads:", "facebook:")
+PAGER = re.compile(r"(?<![\d/])(?<!/ )(\d{1,2})\s+/\s+(\d{1,2})(?![\d/])(?!\s*/)")
+
+
+def strip_pager(text):
+    """Threads 圖片輪播的「1 / 2」「2 / 2」不是日期（頁碼一定是前數 ≤ 後數 ≤ 20）"""
+    return PAGER.sub(lambda m: " " if int(m.group(1)) <= int(m.group(2)) <= 20 else m.group(0), text)
+
+
+def social_date_ok(target: date, corpus: str, post_datetime=None) -> bool:
+    """社群貼文：日期寫在整篇任何一處即可；「今晚／明天」依發文時間推算"""
+    corpus = strip_pager(corpus)
+    if match_date_in_quote(target, corpus):
+        return True
+    try:
+        posted = parse_date(str(post_datetime)[:10])
+    except Exception:
+        return False
+    offset = (target - posted).days
+    if offset == 0:
+        return bool(re.search(r"今天|今日|今晚|今夜", corpus))
+    return offset == 1 and bool(re.search(r"明天|明日|明晚", corpus))
 
 
 def load_post_from_evidence(evidence_dir: Path, source: str = "", post_key: str = "", post_url: str = ""):
@@ -436,9 +463,19 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
     if not norm_quote or norm_quote not in norm_text:
         reasons.append("quote-not-in-post")
 
+    # 社群直接收（2026-12-13 Eric 決定）：有日期和地點就收，比對範圍是整篇貼文，不要求引文含全部欄位
+    social = bool(proposal.get("social")) and str(proposal.get("postKey", "")).startswith(SOCIAL_PREFIXES)
+    if social:
+        norm_quote = strip_pager(norm_text)
+        reasons = [] if norm_text else ["quote-not-in-post"]
+
     # 1a. 多場次（sessions）：逐筆檢查日期、時間、種類與無演出日
     if "sessions" in proposal:
-        reasons.extend(validate_sessions(proposal["sessions"], proposal.get("noShowDates"), norm_quote))
+        session_reasons = validate_sessions(proposal["sessions"], proposal.get("noShowDates"), norm_quote)
+        if social and "date-not-in-quote" in session_reasons:
+            if all(social_date_ok(parse_date(s["date"]), norm_text, post.get("datetime")) for s in proposal["sessions"]):
+                session_reasons.remove("date-not-in-quote")
+        reasons.extend(session_reasons)
 
     # 2. 日期檢查
     date_str = proposal.get("date", "")
@@ -452,7 +489,10 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
         target_end_date = None
 
     if target_date:
-        if not match_date_in_quote(target_date, norm_quote, target_end_date):
+        found = match_date_in_quote(target_date, norm_quote, target_end_date)
+        if social:
+            found = all(social_date_ok(d, norm_text, post.get("datetime")) for d in (target_date, target_end_date) if d)
+        if not found:
             if re.search(r"農曆|陰曆", norm_quote):
                 reasons.append("lunar-only")
             else:
@@ -475,7 +515,7 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
     # 6. 劇團檢查
     troupe = proposal.get("troupe", "")
     fb_names = {acc.get("name") for acc in fb_accounts if isinstance(acc, dict) and acc.get("name")}
-    if not (troupe in norm_quote or troupe in fb_names):
+    if not (social or troupe in norm_quote or troupe in fb_names):
         reasons.append("troupe-not-in-quote")
 
     # 7. 劇名檢查
@@ -519,6 +559,17 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
             except Exception:
                 continue
             # 區間重疊
+            if social:
+                # 社群直接收：同日＋同地＋同團才算重複（同團同天不同地點是兩場）
+                days = {s["date"] for s in proposal.get("sessions") or []} or {prop_start.isoformat()}
+                card_days = {s["date"] for s in card.get("sessions") or []}
+                if not card_days:
+                    card_days = {date.fromordinal(n).isoformat() for n in range(card_start.toordinal(), card_end.toordinal() + 1)}
+                loc_other = re.sub(r"（[^）]*）|\([^)]*\)", "", card.get("location", "")).strip()
+                if days & card_days and card.get("troupe") == troupe and main_loc and loc_other and (main_loc in loc_other or loc_other in main_loc):
+                    reasons.append("duplicate")
+                    break
+                continue
             if not (card_end < prop_start or card_start > prop_end):
                 card_loc = card.get("location", "")
                 card_main_loc = re.sub(r"（[^）]*）|\([^)]*\)", "", card_loc).strip()
@@ -712,6 +763,11 @@ def handle_update(args, today: date):
     if "sessions" in proposal:
         apply_sessions_to_proposal(proposal)
         reasons.extend(validate_sessions(proposal["sessions"], proposal.get("noShowDates"), norm_quote))
+        # 貼文只剩未演場次時，把卡上已演完的日期補回來，不當成改期
+        past = [s for s in target_card.get("sessions") or [] if s["date"] < today.isoformat()]
+        if past and proposal["sessions"] and min(s["date"] for s in proposal["sessions"]) >= today.isoformat():
+            proposal["sessions"] = past + proposal["sessions"]
+            apply_sessions_to_proposal(proposal)
         for field in ("date", "endDate"):
             if proposal.get(field) and proposal[field] != target_card.get(field, target_card["date"] if field == "endDate" else None):
                 reasons.append("sessions-change-dates")

@@ -18,12 +18,39 @@ class PublishError(Exception):
     pass
 
 
+TRANSIENT = ("could not resolve host", "unable to access", "connection", "timed out", "ssl", "error connecting",
+             "nodename nor servname", "urlopen error", "network", "http 502", "http 503", "http 504",
+             "公開網站巡檢狀態與本輪不符", "公開三檔與本機不一致")
+WAITS = (30, 90, 180)
+
+
+def is_transient(error):
+    text = str(error).lower()
+    return isinstance(error, (OSError, subprocess.TimeoutExpired)) or any(k in text for k in TRANSIENT)
+
+
+def retry(fn, sleep=None, waits=WAITS):
+    """暫時性錯誤（斷網、CDN 還沒更新）等一下再試；其他錯誤直接丟出"""
+    for wait in (*waits, None):
+        try:
+            return fn()
+        except (PublishError, ValueError, OSError, subprocess.TimeoutExpired) as error:
+            if wait is None or not is_transient(error):
+                raise
+            (sleep or time.sleep)(wait)
+
+
 def git(args, cwd=ROOT, check=True, strip=True):
     lowered = set(args)
     for bad in FORBIDDEN:
         if bad <= lowered:
             raise PublishError(f"禁用的 git 指令：{' '.join(args)}")
-    res = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    for wait in (*WAITS, None):
+        res = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+        remote = args[0] in ("push", "fetch") and res.returncode != 0 and is_transient(res.stderr)
+        if not (remote and wait is not None):
+            break
+        time.sleep(wait)
     if check and res.returncode != 0:
         raise PublishError(f"git {' '.join(args)} 失敗：{(res.stderr or res.stdout).strip()}")
     return res.stdout.strip() if strip else res.stdout
@@ -73,6 +100,10 @@ def commit_and_push(paths, message, cwd=ROOT, runner=git):
 
 
 def gh_api(path):
+    return retry(lambda: _gh_api(path))
+
+
+def _gh_api(path):
     res = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
     if res.returncode != 0:
         raise PublishError(res.stderr.strip() or "gh api 失敗")
@@ -88,15 +119,19 @@ def find_actions_run(sha, api=gh_api):
 def wait_for_actions(sha, api=gh_api, timeout=1200, interval=30, sleep=time.sleep):
     """只接受 head_sha＝本次 SHA 的 run；其他 SHA 的成功一律不算"""
     waited = 0
+    last = None
     while waited <= timeout:
-        run = find_actions_run(sha, api)
+        try:
+            run = find_actions_run(sha, api)
+        except (PublishError, ValueError, OSError, subprocess.TimeoutExpired) as error:
+            run, last = None, error  # 查詢失敗不代表部署失敗，繼續等
         if run and run.get("status") == "completed":
             if run.get("conclusion") != "success":
                 raise PublishError(f"Actions {run.get('id')} 結論 {run.get('conclusion')}")
             return run
         sleep(interval)
         waited += interval
-    raise PublishError(f"等待 {timeout} 秒仍沒有 SHA {sha[:12]} 的完成紀錄")
+    raise PublishError(f"等待 {timeout} 秒仍沒有 SHA {sha[:12]} 的完成紀錄" + (f"（最後錯誤：{last}）" if last else ""))
 
 
 def dispatch_deploy():
@@ -112,7 +147,7 @@ def redeploy(sha, cwd=ROOT, runner=git, api=gh_api, dispatch=dispatch_deploy,
     不 rerun 舊 run：舊 run 部署的是舊提交，會蓋掉之後已上線的新資料（2026-10-29 踩過）。
     回傳 (run, head)：main 若已前進，本機快轉到 head，公開比對才會一致。"""
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(clock() - 5))
-    dispatch()
+    retry(dispatch, sleep=sleep)
     waited = 0
     while True:
         sleep(interval)
