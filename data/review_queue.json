@@ -1425,5 +1425,117 @@
       "sessions-change-dates"
     ],
     "rejectedAt": "2026-12-13T09:31:49+08:00"
+  },
+  {
+    "postKey": "facebook:100063868113954:pfbid02csnfyU6ZNe6GNiLJkLre2Y9YH8jVPhmDXE15SyxmBiVe5a8tdYbKVTWnTKdXszpcl",
+    "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02csnfyU6ZNe6GNiLJkLre2Y9YH8jVPhmDXE15SyxmBiVe5a8tdYbKVTWnTKdXszpcl&id=100063868113954",
+    "proposal": {
+      "source": "facebook:100063868113954",
+      "postKey": "facebook:100063868113954:pfbid02csnfyU6ZNe6GNiLJkLre2Y9YH8jVPhmDXE15SyxmBiVe5a8tdYbKVTWnTKdXszpcl",
+      "postUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02csnfyU6ZNe6GNiLJkLre2Y9YH8jVPhmDXE15SyxmBiVe5a8tdYbKVTWnTKdXszpcl&id=100063868113954",
+      "quote": "明華園天字戲劇團 2026年農曆11月戲路表。第1列 國曆12/8-12/10 農曆10/30-11/2 高雄市鳳山區林森路60巷49號(五甲東隆宮)；同列第2行 澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第2列 12/11 農曆11/3 澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第3列 12/12-12/13 農曆11/4-11/5 台南市南區金華路一段358號(天后宮普渡場)；澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第4列",
+      "troupe": "明華園天字戲劇團",
+      "title": "尖山顯濟殿外台演出",
+      "location": "澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-13",
+          "kind": "正戲",
+          "time": "未公布"
+        }
+      ],
+      "date": "2026-12-13",
+      "time": "12/13 時間未公布 正戲",
+      "dateFormatted": "2026/12/13"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-13T15:00:24+08:00"
+  },
+  {
+    "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+    "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+    "proposal": {
+      "source": "facebook:MingHuaYuanTianTaiwaneseOpera",
+      "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+      "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+      "quote": "明華園天字戲劇團115年農曆11月【國曆12月~116/1月】戲路表。欄位：農曆／國曆／星期／演出地點。11/01 12/09（三）高雄市鳳山區林森路60巷49號【東隆宮】農10/30-11/02；澎湖縣湖西鄉尖山村29-6號【尖山顯濟殿】農10/23-11/05。11/02 12/10（四）東隆宮；尖山顯濟殿。11/03 12/11（五）尖山顯濟殿。11/04 12/12（六）尖山顯濟殿；台南市南區金華路一段358號《天后宮普渡場》。11/05 12/13（日）尖山顯濟殿；天后宮普渡場。11/06 12/14（一）天后宮普渡場；澎湖縣湖西鄉南寮村15-2號【南寮保安宮】。11/07 12/15（二）天后宮普渡場；南寮保安宮。11/08 12/16（三）同。11/09 12/17（四）同。11/10 12/18（五）同。",
+      "troupe": "明華園天字戲劇團",
+      "title": "南寮保安宮外台演出",
+      "location": "澎湖縣湖西鄉南寮村15-2號【南寮保安宮】",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2026-12-14",
+          "kind": "正戲",
+          "time": "未公布"
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "正戲",
+          "time": "未公布"
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "正戲",
+          "time": "未公布"
+        },
+        {
+          "date": "2026-12-17",
+          "kind": "正戲",
+          "time": "未公布"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "正戲",
+          "time": "未公布"
+        }
+      ],
+      "date": "2026-12-14",
+      "endDate": "2026-12-18",
+      "time": "12/14 時間未公布 正戲、12/15 時間未公布 正戲、12/16 時間未公布 正戲、12/17 時間未公布 正戲、12/18 時間未公布 正戲",
+      "dateFormatted": "2026/12/14–2026/12/18"
+    },
+    "reasons": [
+      "duplicate"
+    ],
+    "rejectedAt": "2026-12-13T15:00:24+08:00"
+  },
+  {
+    "postKey": "opentix:2127365738163011585",
+    "postUrl": "https://www.opentix.life/event/2127365738163011585",
+    "proposal": {
+      "source": "opentix:2127365738163011585",
+      "postKey": "opentix:2127365738163011585",
+      "postUrl": "https://www.opentix.life/event/2127365738163011585",
+      "quote": "場次：2027-01-23 19:30｜地點：恆春文化中心劇場館表演廳（屏東縣 恆春鎮東門路1巷18號1樓）\n簡介：劇情簡介：一隻草鞋，峰迴路轉；三支飛鏢，平定天下。&nbsp;平凡少年如何踏入江湖，走出屬於自己的英雄之路？&nbsp;取材自大武山民間故事，融合驚心動魄的武打對決、意想不到的江湖奇遇、詼諧逗趣的歡樂時刻，以及感人至深的真摯情義。這是一段少年與江湖交織的全新武俠傳奇，老少親子皆宜的布袋戲盛宴",
+      "troupe": "未公布",
+      "title": "武俠新篇章《俠虎征途》",
+      "location": "恆春文化中心劇場館表演廳（屏東縣 恆春鎮東門路1巷18號1樓）",
+      "genre": "布袋戲",
+      "artist": "未公布",
+      "badgeType": "ticket",
+      "sessions": [
+        {
+          "date": "2027-01-23",
+          "kind": "正戲",
+          "time": "19:30"
+        }
+      ],
+      "date": "2027-01-23",
+      "time": "1/23 19:30 正戲",
+      "dateFormatted": "2027/01/23"
+    },
+    "reasons": [
+      "troupe-not-in-quote",
+      "title-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-13T15:00:24+08:00"
   }
 ]

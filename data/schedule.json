@@ -508,7 +508,7 @@
     "date": "2026-12-12",
     "dateFormatted": "2026/12/12–2026/12/18",
     "daysAway": 0,
-    "time": "12/12 時間未公布 正戲、12/13 時間未公布 正戲、12/14 時間未公布 正戲、12/15 時間未公布 正戲、12/16 時間未公布 正戲、12/17 時間未公布 正戲、12/18 時間未公布 正戲",
+    "time": "12/12 時間未公布 正戲、12/13 15:00、12/13 19:00、12/14 15:00、12/14 19:00、12/15 15:00、12/15 19:00、12/16 15:00、12/16 19:00、12/17 15:00、12/17 19:00、12/18 15:00、12/18 19:00",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
     "artist": "未公布",
@@ -522,7 +522,7 @@
     "status": "依社群公告；未列事項請洽劇團或廟方",
     "description": "依 100063868113954 2026-12-06 公告：「標題：明華園天字戲劇團 2026年農曆11月戲路表。欄位：國曆／農曆／演出行程。第1列 12/8-12/10（農曆10/30-11/2）高雄市鳳山區林森路60巷49號(五甲東隆宮)；同列 澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第2列 12/11（11/3）澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第3列 12/12-12/13（11/4-11/5）台南市南區金華路一段358號(天后宮普渡場)；」",
     "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02chdfgKppZ2cbQs9ayy4ofvp7yNp8kroYxvfcRRwgZy72HNAaMKNmGfpGiTEuPUvql&id=100063868113954",
-    "sourceUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02chdfgKppZ2cbQs9ayy4ofvp7yNp8kroYxvfcRRwgZy72HNAaMKNmGfpGiTEuPUvql&id=100063868113954",
+    "sourceUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid02Y8RazHrXYM8VEDQrGM3U4oiCMaLXFAwQyyuHcecMoN2RjjmdRu5Twyq4Y3Ku64Yl",
     "tags": [
       "明華園天字戲劇團"
     ],
@@ -535,34 +535,67 @@
       },
       {
         "date": "2026-12-13",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-13",
+        "kind": "其他",
+        "time": "19:00"
       },
       {
         "date": "2026-12-14",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "其他",
+        "time": "19:00"
       },
       {
         "date": "2026-12-15",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "其他",
+        "time": "19:00"
       },
       {
         "date": "2026-12-16",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-16",
+        "kind": "其他",
+        "time": "19:00"
       },
       {
         "date": "2026-12-17",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "其他",
+        "time": "19:00"
       },
       {
         "date": "2026-12-18",
-        "kind": "正戲",
-        "time": "未公布"
+        "kind": "其他",
+        "time": "15:00"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "其他",
+        "time": "19:00"
       }
+    ],
+    "relatedSourceUrls": [
+      "https://www.facebook.com/permalink.php?story_fbid=pfbid02chdfgKppZ2cbQs9ayy4ofvp7yNp8kroYxvfcRRwgZy72HNAaMKNmGfpGiTEuPUvql&id=100063868113954"
     ]
   },
   {
@@ -1272,6 +1305,168 @@
         "date": "2027-01-31",
         "kind": "其他",
         "time": "10:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261222-b2916293",
+    "date": "2026-12-22",
+    "dateFormatted": "2026/12/22",
+    "daysAway": 9,
+    "time": "12/22 時間未公布 正戲",
+    "troupe": "明華園天字戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "後壁泰安宮外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "台南市後壁區下茄苳4號【後壁泰安宮】",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 MingHuaYuanTianTaiwaneseOpera 2026-12-06 公告：「#明華園天字戲劇團 #農曆十一 戲路行程… 展开 （海報判讀）標題：明華園天字戲劇團115年農曆11月【國曆12月~116/1月】戲路表。欄位：農曆／國曆／星期／演出地點。11/01 12/09（三）高雄市鳳山區林森路60巷49號【東隆宮】農10/30-11/02；澎湖縣湖西鄉尖山村29-6號【尖山顯濟殿】農10/23-11/05。11/02 12/10（四）東隆宮；尖山顯濟殿。11/03 12/」",
+    "link": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+    "sourceUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid0SxUGGGh5zfsuLR1eJwKStRyictLVQu6BQR2L5ekJAKTLPPRHK4zDMB3aRGx9B2g1l",
+    "tags": [
+      "明華園天字戲劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-22",
+        "kind": "正戲",
+        "time": "未公布"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270320-00598726",
+    "date": "2027-03-20",
+    "dateFormatted": "2027/03/20–2027/03/21",
+    "daysAway": 97,
+    "time": "3/20 14:30 正戲、3/21 14:30 正戲",
+    "troupe": "燕玲戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "《韓信設窖安軍心》",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "verified",
+    "verifyLabel": "🎫 OPENTIX 售票頁（程式比對頁面資料）",
+    "location": "高雄中山堂劇場（高雄市 左營區實踐路71號）",
+    "region": "南部",
+    "status": "依售票頁資料；未列事項請查售票頁",
+    "description": "依 OPENTIX 售票頁：「節目：【2027戲曲新秀專場舞臺】燕玲戲劇團《韓信設窖安軍心》\n主辦：國立傳統藝術中心.\n售票：OPENTIX 售票頁\n票價：300元～1000元\n場次：2027-03-20 14:30｜地點：高雄中山堂劇場（高雄市 左營區實踐路71號）\n場次：2027-03-21 14:30｜地點：高雄中山堂劇場（高雄市 左營區實踐路71號）」",
+    "link": "https://www.opentix.life/event/2112491789982539777",
+    "sourceUrl": "https://www.opentix.life/event/2112491789982539777",
+    "tags": [
+      "燕玲戲劇團"
+    ],
+    "endDate": "2027-03-21",
+    "sessions": [
+      {
+        "date": "2027-03-20",
+        "kind": "正戲",
+        "time": "14:30"
+      },
+      {
+        "date": "2027-03-21",
+        "kind": "正戲",
+        "time": "14:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261216-bbef585c",
+    "date": "2026-12-16",
+    "dateFormatted": "2026/12/16、2026/12/18–2026/12/19、2026/12/23、2026/12/25–2026/12/26",
+    "daysAway": 3,
+    "time": "12/16 20:00 正戲、12/18 20:00 正戲、12/19 20:00 正戲、12/23 20:00 正戲、12/25 20:00 正戲、12/26 20:00 正戲",
+    "troupe": "舞樂藝劇表演藝術團、鴻明歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "魚美人",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "community",
+    "verifyLabel": "🏛️ 官方網站／售票頁公告（程式比對頁面文字）",
+    "location": "臺北戲棚",
+    "region": "北部",
+    "status": "依官方頁面資料；未列事項請查原頁面",
+    "description": "依官方網站／售票頁：「官方網站／售票頁：臺北戲棚 頁面標題：臺北戲棚 - 場館：臺北戲棚 現正上映 戲劇主題秀 魚美人 2026/12/09～2026/12/26 每週三、五、六晚間八點 劇情介紹 修煉千年的鯉魚精對於張珍心生愛慕，變化成與張珍有婚約的金家千金樣貌並與張珍巧遇，兩人情定終生。不料，金家員外得知張珍家道中落，意欲不認婚約。而後在後花園，張珍遇見真正的金牡丹時，因真牡丹不識張珍，兩人因此衝突不已。此時鯉魚精」",
+    "link": "https://www.taipeieye.com/tw/program/nowshowing/",
+    "sourceUrl": "https://www.taipeieye.com/tw/program/nowshowing/",
+    "tags": [
+      "舞樂藝劇表演藝術團、鴻明歌劇團"
+    ],
+    "endDate": "2026-12-26",
+    "sessions": [
+      {
+        "date": "2026-12-16",
+        "kind": "正戲",
+        "time": "20:00"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "正戲",
+        "time": "20:00"
+      },
+      {
+        "date": "2026-12-19",
+        "kind": "正戲",
+        "time": "20:00"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "正戲",
+        "time": "20:00"
+      },
+      {
+        "date": "2026-12-25",
+        "kind": "正戲",
+        "time": "20:00"
+      },
+      {
+        "date": "2026-12-26",
+        "kind": "正戲",
+        "time": "20:00"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270410-410dc03c",
+    "date": "2027-04-10",
+    "dateFormatted": "2027/04/10–2027/04/11",
+    "daysAway": 118,
+    "time": "4/10 19:30 正戲、4/11 19:30 正戲",
+    "troupe": "烏貓戲出",
+    "genre": "歌仔戲",
+    "artist": "王金櫻、林芸丞、張閔鈞、朱亮晞、林祉淩等",
+    "title": "櫻蓮小姊妹－有阿姊的地方，就是家",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "臺北市中山堂光復廳",
+    "region": "北部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 verify 近期 公告：「歌仔戲：櫻蓮小姊妹－有阿姊的地方，就是家 GeAhi: Sisters Ying and Lian Home Is Wherever My Sister Is 2027/04/10（六）19:30 2027/04/11（日）19:30 臺北市中山堂光復廳 票價：800 購票去 「櫻蓮小姊妹」以歌仔戲名伶王金蓮、王金櫻姊妹的真實人生為靈感，描繪兩人從貧困、離散到相互扶持的一生。以歌仔戲四句聯串起生命」",
+    "link": "https://www.tco.gov.taipei/News_Content.aspx?n=0D9B6F778A90E631&sms=778856C209BCE527&s=F470C82322452651",
+    "sourceUrl": "https://www.tco.gov.taipei/News_Content.aspx?n=0D9B6F778A90E631&sms=778856C209BCE527&s=F470C82322452651",
+    "tags": [
+      "烏貓戲出"
+    ],
+    "endDate": "2027-04-11",
+    "sessions": [
+      {
+        "date": "2027-04-10",
+        "kind": "正戲",
+        "time": "19:30"
+      },
+      {
+        "date": "2027-04-11",
+        "kind": "正戲",
+        "time": "19:30"
       }
     ]
   }
