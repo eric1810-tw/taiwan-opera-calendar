@@ -454,9 +454,11 @@ class RetryAndRequeue(unittest.TestCase):
 
         class Store:
             images = {}
+            def __init__(self, *a): pass
             def image_done(self, sha): return True
             def remember_image(self, *a): pass
             def remember_judgment(self, *a): pass
+            def remember_retry(self, *a): return 1
             def save(self): pass
         patrol.ev_mod.EvidenceStore = Store
         patrol.FAR_FUTURE = Path(self.tmp.name) / "far.json"

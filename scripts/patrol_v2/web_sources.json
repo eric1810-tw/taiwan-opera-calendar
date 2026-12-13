@@ -1,0 +1,87 @@
+[
+ {
+  "name": "tttc",
+  "label": "臺灣戲曲中心",
+  "venue": "臺灣戲曲中心（臺北市士林區文林路751號）",
+  "link": "/home/zh-tw/activities/\\d+",
+  "lists": [
+   "https://tttc.ncfta.gov.tw/home/zh-tw/activities?offset=0&limit=60&query=%7B%22startDate%22:{now}%7D&sort=startDate&order=asc"
+  ],
+  "waitMs": 7000,
+  "max": 60
+ },
+ {
+  "name": "khp",
+  "label": "傳藝高雄園區",
+  "venue": "傳藝高雄園區（高雄市左營區軍校路51號）",
+  "link": "What(?:'|%27)sOn/\\d+",
+  "lists": [
+   "https://khp.ncfta.gov.tw/home/zh-tw/What'sOn"
+  ],
+  "waitMs": 7000,
+  "max": 60
+ },
+ {
+  "name": "ncfta",
+  "label": "傳藝中心當期活動",
+  "venue": "",
+  "link": "News_Content\\w*\\.aspx\\?n=2802|News_Actives\\w*_Content\\w*\\.aspx",
+  "lists": [
+   "https://www.ncfta.gov.tw/News_Actives_photo_ncfta.aspx?n=2802&sms=11892"
+  ],
+  "max": 60
+ },
+ {
+  "name": "tapo",
+  "label": "大稻埕戲苑",
+  "venue": "大稻埕戲苑（臺北市大同區）",
+  "link": "News_Content\\.aspx\\?n=34C47A41C78AB210",
+  "lists": [
+   "https://www.tapo.gov.taipei/News.aspx?n=34C47A41C78AB210&sms=9A0025CA3D7482D6"
+  ],
+  "max": 60
+ },
+ {
+  "name": "taipeieye",
+  "label": "臺北戲棚",
+  "venue": "臺北戲棚",
+  "link": "",
+  "lists": [
+   "https://www.taipeieye.com/tw/program/nowshowing/"
+  ],
+  "max": 60
+ },
+ {
+  "name": "udn",
+  "label": "udn 售票",
+  "venue": "",
+  "link": "UTK0201_\\.aspx\\?PRODUCT_ID=",
+  "lists": [
+   "https://tickets.udnfunlife.com/application/UTK01/UTK0101_03.aspx?Category=116"
+  ],
+  "waitMs": 3000,
+  "max": 60
+ },
+ {
+  "name": "era",
+  "label": "年代售票",
+  "venue": "",
+  "link": "UTK0201_\\.aspx\\?PRODUCT_ID=",
+  "lists": [
+   "https://ticket.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=116"
+  ],
+  "waitMs": 3000,
+  "max": 60
+ },
+ {
+  "name": "kham",
+  "label": "寬宏售票",
+  "venue": "",
+  "link": "UTK0201_\\.aspx\\?PRODUCT_ID=",
+  "max": 40,
+  "lists": [
+   "https://kham.com.tw/application/UTK01/UTK0101_06.aspx?TYPE=1&CATEGORY=116"
+  ],
+  "waitMs": 3000
+ }
+]

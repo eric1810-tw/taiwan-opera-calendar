@@ -246,6 +246,8 @@ def match_location_in_quote(location: str, quote: str) -> bool:
 
 
 SOCIAL_PREFIXES = ("threads:", "facebook:")
+PAGE_PREFIXES = ("web:", "kktix:")  # 官網與售票頁
+DIRECT_PREFIXES = SOCIAL_PREFIXES + PAGE_PREFIXES  # 有日期和地點就收
 PAGER = re.compile(r"(?<![\d/])(?<!/ )(\d{1,2})\s+/\s+(\d{1,2})(?![\d/])(?!\s*/)")
 
 
@@ -551,16 +553,14 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
     if not (artist in norm_quote or artist == troupe or any(k in artist for k in UNSPECIFIED_KEYWORDS)):
         reasons.append("artist-not-in-quote")
 
-    # 7b. 類型檢查
+    # 7b. 類型：整篇原文寫得出才用 free／ticket，否則降成 plan；不因類型退件
     badge_type = proposal.get("badgeType", "temple")
-    if badge_type == "free":
-        if "免費" not in norm_quote:
-            reasons.append("badgeType-not-free")
-    elif badge_type == "ticket":
-        if not any(k in norm_quote for k in ("售票", "購票", "票價", "元")):
-            reasons.append("badgeType-not-ticket")
-    elif badge_type not in ("temple", "plan", "outdoor", "broadcast", "lecture"):
-        reasons.append("badgeType-invalid")
+    if badge_type == "free" and "免費" not in norm_text:
+        proposal["badgeType"] = "plan"
+    elif badge_type == "ticket" and not any(k in norm_text for k in ("售票", "購票", "票價", "元", "OPENTIX", "KKTIX")):
+        proposal["badgeType"] = "plan"
+    elif badge_type not in ("free", "ticket", "temple", "plan", "outdoor", "broadcast", "lecture"):
+        proposal["badgeType"] = "plan"
 
     # 8. 重複檢查
     if check_duplicate and target_date:
@@ -715,6 +715,11 @@ def handle_proposal(args, today: date):
         card["verifyLabel"] = "🎫 OPENTIX 售票頁（程式比對頁面資料）"
         card["description"] = f"依 OPENTIX 售票頁：「{quote_clip}」"
         card["status"] = "依售票頁資料；未列事項請查售票頁"
+    if source_id.startswith(PAGE_PREFIXES):
+        card["verifyStatus"] = "community"
+        card["verifyLabel"] = "🏛️ 官方網站／售票頁公告（程式比對頁面文字）"
+        card["description"] = f"依官方網站／售票頁：「{quote_clip}」"
+        card["status"] = "依官方頁面資料；未列事項請查原頁面"
     if proposal.get("sessions"):
         card["sessions"] = proposal["sessions"]
         if proposal.get("noShowDates"):
@@ -1096,8 +1101,10 @@ def handle_from_moc(args, today: date):
 
     created_ids = []
     # 推導劇種
-    troupe = next((target_record[k].strip() for k in ("masterUnit", "otherUnit", "showUnit")
-                   if isinstance(target_record.get(k), str) and target_record[k].strip()), "文化部演出團隊")
+    def unit(value):
+        return "、".join(str(v).strip() for v in value if str(v).strip()) if isinstance(value, list) else str(value or "").strip()
+    troupe = next((unit(target_record.get(k)) for k in ("showUnit", "masterUnit", "otherUnit") if unit(target_record.get(k))),
+                  "文化部演出團隊")
     desc_full = f"{record_title} {troupe} {target_record.get('descriptionFilterHtml', '')}"
     if any(w in desc_full for w in ("布袋", "掌中", "偶戲", "偶劇", "傀儡")):
         genre = "布袋戲"
@@ -1141,7 +1148,9 @@ def handle_from_moc(args, today: date):
             card_time = unique_times[0]
         elif len(vshows) > 1 and all(s.get("time") for s in vshows):
             # 若每場都有完整時間，列出場次時間
-            card_time = "、".join(str(s.get("time")) for s in vshows)
+            card_time = "、".join(re.sub(r"^\d{4}[/-](\d{1,2})[/-](\d{1,2})\s+(\d{1,2}:\d{2})(?::\d{2})?$",
+                                         lambda m: f"{int(m[1])}/{int(m[2])} {m[3]}", str(s.get("time")).strip())
+                                  for s in vshows)
         else:
             card_time = "、".join(unique_times) if unique_times else "時間請查官方公告"
 
@@ -1247,7 +1256,7 @@ def main():
     parser.add_argument("--cancel", help="取消既有卡片 ID")
     parser.add_argument("--from-moc", help="依文化部活動標題建卡")
     parser.add_argument("--culture-records", help="測試或離線用文化部紀錄 JSON 檔案")
-    parser.add_argument("--schedule", default=str(DEFAULT_SCHEDULE_PATH), help="schedule.json 路徑")
+    parser.add_argument("--schedule", required=True, help="schedule.json 路徑（必填，不預設正式檔）")
     parser.add_argument("--review-queue", default=str(DEFAULT_REVIEW_QUEUE_PATH), help="review_queue.json 路徑")
     parser.add_argument("--cancelled", default=str(DEFAULT_CANCELLED_PATH), help="cancelled_cards.jsonl 路徑")
     parser.add_argument("--facebook-accounts", default=str(DEFAULT_FB_ACCOUNTS_PATH), help="facebook_accounts.json 路徑")

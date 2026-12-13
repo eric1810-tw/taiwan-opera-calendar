@@ -166,7 +166,7 @@ async function releaseOrphanEdge(profileDir) {
   return pid;
 }
 
-async function launchEdge(profileDir) {
+export async function launchEdge(profileDir) {
   await releaseOrphanEdge(profileDir);
   checkEdgeLock(profileDir);
   const port = await getFreePort();
@@ -416,6 +416,10 @@ async function capture(cdp, source, opts) {
     stopReason = decideStop({ round, maxScrolls: opts.maxScrolls, noNewRounds, lowestVisibleAt: lowest?.datetime, windowStartMs });
   }
 
+  // Threads 未登入時頁底會出現「登入即可查看…更多內容」，再捲也不會載入
+  const loginLimited = kind === 'threads' && Boolean(await cdp.evaluate(
+    `/登[录錄入]即可查看|Log in to see more/i.test((document.body || {}).innerText || '')`));
+
   // 3. 回頂部重讀首屏，做為獨立對照
   await cdp.evaluate('window.scrollTo(0, 0)');
   await sleep(2000);
@@ -440,7 +444,7 @@ async function capture(cdp, source, opts) {
   if (invariants.headNew.length) invariants.warnings.push('head-recheck-found-new');
   const { oldestPostAt, newestPostAt } = calculateMinMaxTimes(posts);
   return {
-    source: source.key, url, kind, handle, fetchedAt, ready, loginWall,
+    source: source.key, url, kind, handle, fetchedAt, ready, loginWall, loginLimited,
     firstScreen: { postKeys: firstScreenKeys, count: firstScreenKeys.length },
     headRecheck: { postKeys: headRecheckKeys },
     scrolls: round, stopReason, invariants,
@@ -512,7 +516,7 @@ export async function run({ sources, outDir, mediaDir, testProfile, opts = {}, e
       if (mediaDir && result.posts.length) await downloadImages(result.posts, mediaDir, cdp);
       const jsonPath = path.join(outDir, `${base}.json`);
       writeFileSync(jsonPath, JSON.stringify(result, null, 2));
-      emit({ type: 'source', source: source.key, path: jsonPath, attempt: result.attempt, posts: result.posts.length, loginWall: !!result.loginWall, error: result.error || null, stopReason: result.stopReason, problems: result.invariants.problems, newestPostAt: result.newestPostAt || null, oldestPostAt: result.oldestPostAt || null, firstScreen: result.firstScreen?.count ?? 0, scrolls: result.scrolls ?? 0, images: result.posts.reduce((n, p) => n + (p.media || []).filter(m => m.status === 'downloaded').length, 0) });
+      emit({ type: 'source', source: source.key, path: jsonPath, attempt: result.attempt, posts: result.posts.length, loginWall: !!result.loginWall, error: result.error || null, stopReason: result.stopReason, problems: result.invariants.problems, loginLimited: !!result.loginLimited, newestPostAt: result.newestPostAt || null, oldestPostAt: result.oldestPostAt || null, firstScreen: result.firstScreen?.count ?? 0, scrolls: result.scrolls ?? 0, images: result.posts.reduce((n, p) => n + (p.media || []).filter(m => m.status === 'downloaded').length, 0) });
     }
   } finally {
     await cdp.close();

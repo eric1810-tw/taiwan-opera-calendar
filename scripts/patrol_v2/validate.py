@@ -20,6 +20,20 @@ from add_card import strip_pager  # noqa: E402
 DECISIONS = {"new", "update", "change", "cancel", "already-listed", "out-of-scope", "not-event", "needs-check", "needs-images", "expired"}
 ACTIONS = {"add", "update", "change", "cancel", "confirm"}
 FAR_DAYS = 120
+BLOCKED_PATH = ROOT / "scripts" / "patrol_v2" / "blocked_sources.json"
+
+
+def load_blocked(path=BLOCKED_PATH):
+    """審核下架的來源（非收錄劇種等），之後不再新增"""
+    import json
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rows = []
+    return {"postKeys": {r.get("postKey") for r in rows if r.get("postKey")}, "urls": {r.get("url") for r in rows if r.get("url")}}
+
+
+BLOCKED = load_blocked()
 GENRES = {"歌仔戲", "布袋戲"}
 EVENT_TYPES = {"演出", "講座", "體驗"}
 KINDS = {"扮仙", "正戲", "其他"}
@@ -168,7 +182,7 @@ def relax_social(event, item, corpus):
     titles = re.findall(r"《(.*?)》", ev.get("title") or "")
     title = ev.get("title") or ""
     if not title or any(t not in corpus for t in titles) or not (title in corpus or "演出" in title or "公演" in title):
-        ev["title"] = "外台演出"
+        ev["title"] = "外台演出" if item["postKey"].startswith(add_card.SOCIAL_PREFIXES) else "演出（劇目見原頁）"
     artist = ev.get("artist") or "未公布"
     if artist not in corpus and artist != ev.get("troupe"):
         ev["artist"] = "未公布"
@@ -176,6 +190,55 @@ def relax_social(event, item, corpus):
     if (badge == "free" and "免費" not in corpus) or (badge == "ticket" and not any(k in corpus for k in ("售票", "購票", "票價", "元"))):
         ev["badgeType"] = "plan"
     return ev
+
+
+DATE_TOKEN = re.compile(
+    r"(?<!\d)(?:\d{2,4}\s*[/／.\-年]\s*)?\d{1,2}\s*[/／月]\s*\d{1,2}\s*日?(?:\s*[（(][^）)]{0,4}[）)])?"
+    r"(?:\s*[~～\-–—至到、,，]\s*(?:\d{1,2}\s*[/／月]\s*)?\d{1,2}\s*日?(?:\s*[（(][^）)]{0,4}[）)])?)*")
+
+
+def page_venue(item):
+    """官網項目頁首由程式加的「場館：…」：整頁通用的地點"""
+    m = re.search(r"^場館：(.+)$", item.get("text") or "", re.M)
+    return m.group(1).strip() if m else ""
+
+
+def same_snippet(event, quote, item):
+    """引用片段裡有每一場的日期，也有地點；引用好幾列（好幾個日期）時，地點要最靠近該場日期那一列"""
+    q = strip_pager(quote)
+    days = []
+    for s in event.get("sessions") or []:
+        try:
+            days.append(add_card.parse_date(s["date"]))
+        except Exception:
+            return False
+        if not add_card.social_date_ok(days[-1], q, item.get("datetime")):
+            return False
+    raw = event.get("location") or ""
+    loc = norm_place(main_location(raw))
+    if not loc or any(k in raw for k in add_card.UNSPECIFIED_KEYWORDS):
+        return True
+    venue = page_venue(item)
+    if venue and subseq_coverage(loc, norm_place(venue)) >= 0.8:
+        return True  # 官網：地點是整頁通用的場館
+    if subseq_coverage(loc, norm_place(q)) < 0.8:
+        return False
+    tokens = [(m.start(), m.end(), m.group(0)) for m in DATE_TOKEN.finditer(q)]
+    if len(tokens) <= 1 or all(any(add_card.match_date_in_quote(d, t) for d in days) for _, _, t in tokens):
+        return True  # 引用裡只有這一場的日期，不會配錯
+    spots = [m.start() for m in re.finditer(re.escape(main_location(raw)), q)]
+    if not spots:
+        return False  # 地點寫法和原文不同又有多個日期，無法確定對應哪一列，交給嚴格比對
+    for d in days:
+        ok = False
+        for p in spots:
+            nearest = min(tokens, key=lambda t: 0 if t[0] <= p < t[1] else min(abs(p - t[0]), abs(p - t[1])))
+            if add_card.match_date_in_quote(d, nearest[2]):
+                ok = True
+                break
+        if not ok:
+            return False
+    return True
 
 
 def check_social(event, item, corpus, today, now_hm):
@@ -249,7 +312,8 @@ def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
                     ev = {**ev, "sessions": upcoming, "droppedPastSessions": len(ev["sessions"]) - len(upcoming)}
             # 判讀員引的原文仍必須真的在貼文裡（防編造）；通過才用整篇貼文放寬比對
             said = [ev.get("quote", "")] + [e.get("quote", "") for e in ev.get("evidence") or []]
-            direct = social and action == "add" and normalize_text(said[0]) != "" and all(normalize_text(q) in corpus for q in said)
+            direct = key.startswith(add_card.DIRECT_PREFIXES) and action == "add" and normalize_text(said[0]) != "" \
+                and all(normalize_text(q) in corpus for q in said) and same_snippet(ev, normalize_text(said[0]), it)
             if direct:
                 ev = relax_social(ev, it, corpus)
             quote = normalize_text(ev.get("quote", ""))
@@ -272,6 +336,10 @@ def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
                 reasons.extend(check_social(ev, it, corpus, today, now_hm))
             elif action != "cancel" or ev.get("sessions"):
                 reasons.extend(check_sessions(ev, quote, today, action, now_hm))
+                loc = norm_place(main_location(ev.get("location")))
+                if action == "add" and loc and not any(k in (ev.get("location") or "") for k in add_card.UNSPECIFIED_KEYWORDS) \
+                        and subseq_coverage(loc, norm_place(quote)) < 0.8:
+                    reasons.append("location-not-in-quote")  # 地點要在引用的那段原文裡（add_card 也會擋，提早攔）
             if set(reasons) == {"date-too-far"}:
                 # 遠期場次：只差在太遠，先存著，進入 120 天內再用同一份原文重驗
                 used = {img["sha256"]: readings[img["sha256"]] for img in it.get("images") or [] if img["sha256"] in readings}
@@ -296,6 +364,9 @@ def validate_batch(pack, proposals, schedule, today=None, now_hm=None):
                     result["accepted"].append({**ref, "action": new_action, "event": ev, "diffs": diffs, "convertedFrom": "confirm"})
                 else:
                     result["confirmed"].append({**ref, "targetCardId": ev["targetCardId"]})
+                continue
+            if action == "add" and (key in BLOCKED["postKeys"] or (it.get("url") or "") in BLOCKED["urls"]):
+                result["rejected"].append({**ref, "reason": "blocked-source", "proposed": ev})
                 continue
             if action == "add":
                 dup = find_duplicate(ev, schedule)

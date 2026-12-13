@@ -100,12 +100,32 @@ OURS_WINS = ("data/patrol_status.json",)
 def merge_cards(base, ours, theirs):
     """schedule.json 三方合併（以卡片 id）：任一邊刪掉的就刪；同一張卡，本機有改就取本機，否則取遠端。"""
     b, o, t = ({c["id"]: c for c in cards} for cards in (base, ours, theirs))
+    for side, cards in (("本機", o), ("遠端", t)):
+        lost = len(set(b) - set(cards))
+        if len(b) >= 10 and lost > len(b) / 3:
+            raise ValueError(f"{side}版本刪掉 {lost}／{len(b)} 張卡，疑似被清空，不自動合併")
     merged = []
     for cid in {**o, **t}:
         if cid in b and (cid not in o or cid not in t):
             continue
         merged.append(o[cid] if cid in o and o[cid] != b.get(cid) else t.get(cid, o.get(cid)))
     return sorted(merged, key=lambda c: (str(c.get("date", "")), c["id"]))
+
+
+def check_merged_schedule(root, runner):
+    """合併後卡片表必須讀得懂，而且不能比合併前本機少一半以上；不行就退回合併前"""
+    path = Path(root) / "data/schedule.json"
+    if not path.exists():
+        return
+    try:
+        after = len(json.loads(path.read_text(encoding="utf-8")))
+        before = len(json.loads(runner(["show", "HEAD~1:data/schedule.json"], cwd=root)))
+    except (PreflightError, ValueError) as error:
+        runner(["reset", "--keep", "HEAD~1"], cwd=root)
+        raise PreflightError(f"合併後卡片表讀不懂，已退回合併前：{error}")
+    if before >= 10 and after < before / 2:
+        runner(["reset", "--keep", "HEAD~1"], cwd=root)
+        raise PreflightError(f"合併後卡片表從 {before} 張剩 {after} 張，已退回合併前")
 
 
 def merge_unique(root, runner, unique, today=None):
@@ -117,6 +137,7 @@ def merge_unique(root, runner, unique, today=None):
     note = f"本機有 {len(unique)} 筆沒推出去的 commit，已和 origin/main 合併（合併前備份在分支 {backup}）"
     try:
         runner(["merge", "--no-edit", "origin/main"], cwd=root)
+        check_merged_schedule(root, runner)
         return note
     except PreflightError as error:
         conflicted = runner(["diff", "--name-only", "--diff-filter=U"], cwd=root, check=False).splitlines()
@@ -134,6 +155,7 @@ def merge_unique(root, runner, unique, today=None):
                 runner(["checkout", "--ours" if rel in OURS_WINS else "--theirs", "--", rel], cwd=root)
             runner(["add", "--", rel], cwd=root)
         runner(["commit", "--no-edit"], cwd=root)
+        check_merged_schedule(root, runner)
     except (PreflightError, ValueError, KeyError) as error:
         runner(["merge", "--abort"], cwd=root, check=False)
         raise PreflightError(f"資料檔自動合併失敗：{error}")

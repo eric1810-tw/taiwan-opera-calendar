@@ -301,8 +301,8 @@ class TestAddCard(unittest.TestCase):
         self.assertEqual(out.get("result"), "rejected")
         self.assertTrue(any("artist" in r for r in out.get("reasons", [])))
 
-    def test_10_badge_type_free_without_keyword_rejected(self):
-        """10. badgeType 為 free，但 quote 沒有「免費」→ 拒絕"""
+    def test_10_badge_type_free_without_keyword_downgraded(self):
+        """10. badgeType 為 free，但原文沒有「免費」→ 照收，類型降為 plan（2026-12-13 起不因類型退件）"""
         post_url = "https://www.threads.com/@someone/post/1"
         self.evidence_dir.joinpath("threads_someone.json").write_text(json.dumps({
             "posts": [{"permalink": post_url, "datetime": "2026-10-19T10:00:00+08:00", "text": "10月25日 歸仁文化中心 明華園天字戲劇團 歡迎來看戲"}]
@@ -322,9 +322,10 @@ class TestAddCard(unittest.TestCase):
         }, ensure_ascii=False), encoding="utf-8")
 
         code, out = self.run_cmd(["--proposal", str(prop_file), "--evidence-dir", str(self.evidence_dir)])
-        self.assertNotEqual(code, 0)
-        self.assertEqual(out.get("result"), "rejected")
-        self.assertTrue(any("badgeType" in r for r in out.get("reasons", [])))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.get("result"), "added")
+        card = next(c for c in json.loads(self.schedule_path.read_text(encoding="utf-8")) if c["id"] == out["id"])
+        self.assertEqual(card["badgeType"], "plan")
 
     def test_11_from_moc_multiple_venues(self):
         """11. --from-moc mock 一筆有 3 個場館的紀錄（唐美雲《南都幽靈夜譚》的型態）→ 產出 3 張卡，各自的場館與日期正確"""

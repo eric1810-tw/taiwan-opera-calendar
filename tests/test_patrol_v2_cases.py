@@ -450,9 +450,9 @@ class CaseTriage(unittest.TestCase):
         res = validate_batch(pack_of(it), {"dispositions": [disp(it, "new", [far])]}, [], date(2026, 11, 3))
         self.assertEqual((len(res["farFuture"]), res["needsCheck"]), (1, []))
         with tempfile.TemporaryDirectory() as tmp:
-            st = mock.Mock(mode="production", dir=Path(tmp))
+            st = mock.Mock(mode="production", dir=Path(tmp), run_id="r1")
             path = Path(tmp) / "far_future.json"
-            with mock.patch.object(patrol, "FAR_FUTURE", path):
+            with mock.patch.object(patrol, "FAR_FUTURE", path), mock.patch.object(patrol, "EVIDENCE_DIR", Path(tmp) / "ev"):
                 merged = {"accepted": [], "confirmed": [], "needsCheck": [], "rejected": [], "expired": [], "farFuture": res["farFuture"]}
                 patrol.far_future_pass(st, merged, [], date(2026, 11, 3))
                 self.assertEqual(len(json.loads(path.read_text())), 1)
@@ -462,6 +462,14 @@ class CaseTriage(unittest.TestCase):
                 patrol.far_future_pass(st, merged, [], date(2027, 2, 10))
                 self.assertEqual(len(merged["accepted"]), 1)
                 self.assertTrue(merged["accepted"][0]["fromFarFuture"])
+                # 寫入前：暫存保留，原文併進本輪（審查包、add_card 才找得到）
+                kept = json.loads(path.read_text())
+                self.assertEqual((len(kept), kept[0]["returned"]), (1, True))
+                self.assertEqual([i["postKey"] for i in json.loads((Path(tmp) / "items.json").read_text())], ["threads:x:2"])
+                self.assertTrue((Path(tmp) / "ev" / "r1" / "threads_x.json").exists())
+                # 寫入成功才移出
+                change = {**merged["accepted"][0], "changeId": "chg-001"}
+                patrol.settle_far_future(st, {"accepted": [change]}, [{"changeId": "chg-001", "exit": 0}], {})
                 self.assertEqual(json.loads(path.read_text()), [])
 
     def test_far_but_quote_missing_date_stays_needs_check(self):

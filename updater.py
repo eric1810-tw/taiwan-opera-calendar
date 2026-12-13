@@ -262,7 +262,7 @@ def update_days_away(events, base_date=None):
     removed_ids = []
     for ev in events:
         event_d = datetime.strptime(ev["date"][:10], "%Y-%m-%d").date()
-        end_d = datetime.strptime(ev.get("endDate", ev["date"])[:10], "%Y-%m-%d").date()
+        end_d = datetime.strptime((ev.get("endDate") or ev["date"])[:10], "%Y-%m-%d").date()
         if end_d < base_date:
             removed_ids.append(ev["id"])
             continue
@@ -312,6 +312,18 @@ def infer_region(location):
     }
     matches = [region for region, place_names in regions.items()
                if any(place in text for place in place_names)]
+    if len(matches) == 1:
+        return matches[0]
+    # 只寫場館或行政區、沒寫縣市
+    venues = {
+        "北部": ("大稻埕", "臺灣戲曲中心", "台灣戲曲中心", "城市舞台", "大龍峒", "士林", "萬華", "艋舺", "羅東",
+                 "板橋", "三重", "蘆洲", "中壢", "米倉劇場", "臺北戲棚", "台北戲棚"),
+        "中部": ("臺中國家歌劇院", "台中國家歌劇院", "員林", "鹿港", "豐原", "斗六"),
+        "南部": ("衛武營", "傳藝高雄", "高雄中山堂", "南化", "灣裡", "安平", "鹽埕", "塩埕", "鳳山", "左營",
+                 "林園", "仁德", "永康", "新營", "麻豆", "佳里", "東港", "恆春", "潮州", "民雄", "朴子"),
+        "東部": ("玉里", "成功鎮"),
+    }
+    matches = [region for region, names in venues.items() if any(n in text for n in names)]
     return matches[0] if len(matches) == 1 else "未分類"
 
 
@@ -485,7 +497,8 @@ def fetch_latest_updates():
             atomic_write_json(MOC_CANDIDATES_PATH, candidates)
             print(f"文化部資料源取得 {len(candidates)} 筆未發布、待核實候選")
     except RuntimeError as error:
-        raise RuntimeError(f"文化部資料源巡檢失敗，停止發布以免誤更新時間：{error}") from error
+        # 文化部偶爾 502：保留舊檔，照常下架過期卡與部署（12/10 曾因此整天沒部署）
+        print(f"警告：文化部資料源讀取失敗，保留既有候選與紀錄檔：{error}", file=sys.stderr)
     schedule = update_days_away(schedule)
     save_schedule(schedule)
     save_metadata()

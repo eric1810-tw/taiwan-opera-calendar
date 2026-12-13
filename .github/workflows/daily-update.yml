@@ -143,17 +143,18 @@ jobs:
               print('錯誤：patrol_status.json 內無 startedAt', file=sys.stderr)
               sys.exit(1)
 
-          # 每天 03:00 巡檢、07:00 檢查：今天（台北）沒有開始過的巡檢就算漏跑
+          # GitHub 排程常延遲數小時，不用日曆日比對：最近 26 小時內有開始過巡檢就算正常
           taipei = timezone(timedelta(hours=8))
-          started_day = datetime.fromisoformat(time_str).astimezone(taipei).date()
+          started = datetime.fromisoformat(time_str)
+          age_hours = (datetime.now(taipei) - started).total_seconds() / 3600
           today = datetime.now(taipei).date()
 
           counts = status.get('counts', {})
           failed_count = counts.get('failed', 0)
 
           errors = []
-          if started_day != today:
-              errors.append(f'今天（台北 {today}）沒有巡檢紀錄：最後一次開始於 {time_str}')
+          if age_hours > 26:
+              errors.append(f'超過 26 小時沒有巡檢：最後一次開始於 {time_str}')
           if failed_count >= 5:
               errors.append(f'巡檢失敗來源過多：failed = {failed_count}（>= 5）')
 

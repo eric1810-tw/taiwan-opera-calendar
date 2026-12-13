@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .common import RULES_VERSION, STATE_DIR, now, read_json, text_revision, write_json
 
+MAX_TRIES = 3  # 被擋的貼文最多重送幾輪，之後列「卡關」不再自動重送
 POSTS_INDEX = "posts_index.json"
 JUDGMENTS = "judgments.json"
 IMAGE_READINGS = "image_readings.json"
@@ -47,8 +48,22 @@ class EvidenceStore:
         return "unchanged"
 
     def judged(self, revision):
+        """判讀過且定案；「retry」（上輪被擋、還沒寫進網站）要試滿 MAX_TRIES 次才算"""
         j = self.judgments.get(revision)
-        return bool(j and j.get("rulesVersion") == RULES_VERSION)
+        if not (j and j.get("rulesVersion") == RULES_VERSION):
+            return False
+        return j.get("decision") != "retry" or j.get("attempts", 0) >= MAX_TRIES
+
+    def remember_retry(self, revision, post_key, reason, run_id):
+        """這版本這輪沒定案（待查、退回、審查擋、寫入失敗）：記一次嘗試，回傳累計次數。同一輪只算一次"""
+        j = self.judgments.get(revision) or {}
+        same = j.get("decision") == "retry" and j.get("rulesVersion") == RULES_VERSION
+        attempts = j.get("attempts", 0) if same else 0
+        if not (same and j.get("runId") == run_id):
+            attempts += 1
+        self.judgments[revision] = {"postKey": post_key, "decision": "retry", "reason": reason, "attempts": attempts,
+                                    "runId": run_id, "judgedAt": now(), "rulesVersion": RULES_VERSION}
+        return attempts
 
     def image_done(self, sha):
         r = self.images.get(sha)
@@ -92,7 +107,7 @@ def select_for_judgment(items, store, now_dt, run_id, force_keys=()):
         if item["postKey"] in force_keys:
             selected.append(item)
             continue
-        if not item["postKey"].startswith(("issues:", "opentix:", "culture:")) and not in_window(item, now_dt):
+        if not item["postKey"].startswith(("issues:", "opentix:", "culture:", "web:", "kktix:")) and not in_window(item, now_dt):
             skipped["out-of-window"] += 1
             continue
         if store.judged(item["revision"]) and not pending_images and not item.get("changedThisRun"):

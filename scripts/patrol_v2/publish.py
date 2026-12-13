@@ -63,16 +63,29 @@ def changed_paths(paths, cwd=ROOT, runner=git):
     return [p for p in paths if p in found]
 
 
+def recent_card_counts(root=ROOT, runner=git, n=8):
+    """最近 n 個改到卡片表的提交，各有幾張卡：[(sha, 張數)]。清空的版本被提交或推上去之後，HEAD 也會是空的，所以要看好幾版"""
+    shas = runner(["log", f"-{n}", "--format=%H", "--", "data/schedule.json"], cwd=root).split()
+    out = []
+    for sha in shas:
+        try:
+            out.append((sha, len(json.loads(runner(["show", f"{sha}:data/schedule.json"], cwd=root)))))
+        except (PublishError, ValueError):
+            continue
+    return out
+
+
 def check_not_wiped(root=ROOT, runner=git):
-    """卡片表比上一版少一半以上就不發布（正常的過期下架一天只有幾張）"""
+    """卡片表比最近幾版的最多張數少一半以上就不發布（正常的過期下架一天只有幾張）"""
     path = Path(root) / "data/schedule.json"
     try:
-        before = len(json.loads(runner(["show", "HEAD:data/schedule.json"], cwd=root)))
+        counts = recent_card_counts(root, runner)
         after = len(json.loads(path.read_text(encoding="utf-8")))
     except (PublishError, ValueError, OSError) as error:
         raise PublishError(f"無法核對卡片表，不發布：{error}")
-    if before >= 10 and after < before / 2:
-        raise PublishError(f"卡片表從 {before} 張剩 {after} 張，疑似被清空，不發布")
+    best = max((c for _, c in counts), default=0)
+    if best >= 10 and after < best / 2:
+        raise PublishError(f"卡片表剩 {after} 張，最近幾版最多有 {best} 張，疑似被清空，不發布")
 
 
 def stage_exact(paths, cwd=ROOT, runner=git):

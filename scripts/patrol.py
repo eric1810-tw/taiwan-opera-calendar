@@ -44,6 +44,7 @@ FAR_FUTURE = STATE_DIR / "far_future.json"
 CAPTURE = ROOT / "scripts" / "patrol_v2" / "social_capture.mjs"
 WATCH = ROOT / "scripts" / "patrol_v2" / "watch.json"
 REQUEUE = ROOT / "scripts" / "patrol_v2" / "requeue.json"
+WEB_SOURCES = ROOT / "scripts" / "patrol_v2" / "web_sources.json"
 JUDGE_PROMPT = "docs/patrol-v2/JUDGE_PROMPT.md"
 REVIEW_PROMPT = "docs/patrol-v2/REVIEW_PROMPT.md"
 VERIFY_PROMPT = "docs/patrol-v2/VERIFY_PROMPT.md"
@@ -189,6 +190,9 @@ def read_capture(st, proc, social_sources):
         scope = (f"首屏 {event['firstScreen']} 篇、累積 {event['posts']} 篇；最新 {event.get('newestPostAt') or '無'}、最舊 {event.get('oldestPostAt') or '無'}；"
                  f"捲動 {event['scrolls']} 次、停止原因 {event.get('stopReason')}；圖片下載 {event.get('images', 0)} 張")
         detail = "不變式通過" if not event.get("problems") else "問題：" + "、".join(event["problems"])
+        if event.get("loginLimited") and event.get("stopReason", "").startswith("no-new"):
+            detail = "未登入 Threads，只看得到最新幾篇（較舊的讀不到）；" + detail
+            st.data.setdefault("needsLogin", []).append(key)
         record(st, key, state, "social-capture-v2", url, scope, "unread", f"{detail}；證據 {event['path']}")
         heartbeat(st.run_id)
     proc.wait()
@@ -264,6 +268,31 @@ def step_collect(st):
         stats["opentix"] = {"error": str(error)}
         st.ask_eric(f"OPENTIX 讀取失敗：{error}")
 
+    # 2b. KKTIX 與官網、其他售票網站
+    try:
+        kk_items, stats["kktix"] = sources.collect_kktix()
+        if kk_items:
+            write_items_evidence(edir, "kktix_feed", kk_items)
+        items.extend(kk_items)
+    except Exception as error:
+        stats["kktix"] = {"error": str(error)}
+        st.will_retry(f"KKTIX 讀取失敗，下一輪再讀：{error}")
+    try:
+        web_items, stats["web"] = sources.collect_web(read_json(WEB_SOURCES, []), STATE_DIR / "web_cache.json",
+                                                      st.dir / "web", today(st))
+        for it in web_items:
+            path = edir / f"{it['source'].replace(':', '_')}.json"
+            data = read_json(path, {}) or {}
+            data.setdefault("posts", []).append(it)
+            write_json(path, data)
+        items.extend(web_items)
+        for name, s in stats["web"].items():
+            if not s["links"]:
+                st.will_retry(f"官網／售票「{s['label']}」這輪沒抓到任何節目連結（{'；'.join(s['errors']) or '清單是空的或版面改了'}）")
+    except Exception as error:
+        stats["web"] = {"error": str(error)}
+        st.will_retry(f"官網與售票網站讀取失敗，下一輪再讀：{error}")
+
     # 3. 文化部
     import updater
     moc_items, moc_stats = sources.collect_moc(root / "data/moc_records.json", now_dt(), updater.is_culture_record_keyword_matched)
@@ -297,9 +326,33 @@ def step_collect(st):
     return None
 
 
+def guard_schedule(st):
+    """正式模式：卡片表不存在、壞掉，或比上一版少一半以上，就用上一版還原再判讀（12/13 空表事故）"""
+    if st.mode != "production":
+        return
+    path = ROOT / "data/schedule.json"
+    try:
+        counts = publish.recent_card_counts(ROOT, lambda a, cwd=None: preflight.git(a, cwd=cwd))
+    except preflight.PreflightError:
+        return
+    if not counts:
+        return
+    sha, best = max(counts, key=lambda x: x[1])
+    try:
+        cur = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cur = None
+    if cur is None or (best >= 10 and len(cur) < best / 2):
+        # 用最近卡片最多的那一版還原（清空的版本可能已被提交）；過期的卡寫入步驟會再下架
+        preflight.git(["checkout", sha, "--", "data/schedule.json"])
+        st.self_handled(f"卡片表異常（{'讀不到' if cur is None else f'{len(cur)} 張'}，最近幾版最多 {best} 張），"
+                        f"已用 {sha[:7]} 版還原後再處理")
+
+
 def step_pack(st):
+    guard_schedule(st)
     items = read_json(st.dir / "items.json", [])
-    store = ev_mod.EvidenceStore()
+    store = store_for(st)
     schedule = read_json(work_root(st) / "data/schedule.json", [])
     force = set()
     for key, posts in (read_json(WATCH, {}) or {}).items():
@@ -338,7 +391,7 @@ def step_judge(st):
 
 def step_check(st):
     schedule = read_json(work_root(st) / "data/schedule.json", [])
-    store = ev_mod.EvidenceStore()
+    store = store_for(st)
     merged = {"accepted": [], "confirmed": [], "needsCheck": [], "rejected": [], "missing": [], "expired": [], "farFuture": []}
     disposed = set()
     from datetime import date as _date
@@ -359,13 +412,28 @@ def step_check(st):
         items = {i["postKey"]: i for i in pack["items"]}
         for sha, reading in res["imageReadings"].items():
             store.remember_image(sha, reading, st.run_id)
-        # 有被拒或待查事件的貼文不記為「已判讀」，下輪（仍在窗口內）會再送
-        unsettled = {m["postKey"] for m in res["missing"] + res["rejected"] + res["needsCheck"]}
+        # 有被拒或待查事件的貼文：記一次嘗試，下輪重送（最多 MAX_TRIES 輪）
+        # 有卡片變更的貼文：等寫入結果（step_apply）才決定算不算判讀完
+        unsettled = {m["postKey"]: m.get("reason") for m in res["missing"] + res["rejected"] + res["needsCheck"]}
+        changing = {c["postKey"] for c in res["accepted"]}
+        pending = st.data.setdefault("pendingJudgments", {})
+        counts = st.data.setdefault("unsettledKeys", {})
+        for m in res["rejected"] + res["needsCheck"]:
+            counts[m["postKey"]] = counts.get(m["postKey"], 0) + 1
+        for m in res["missing"]:
+            # 判讀員沒處置的貼文也要計次，不然官網、售票這類不受 7 天限制的來源會無限重送
+            if m["postKey"] in items:
+                note_retry(st, store, items[m["postKey"]]["revision"], m["postKey"], items[m["postKey"]].get("url"), "判讀員沒有處置")
         for d in res["dispositions"]:
-            if d["postKey"] in unsettled:
-                continue
-            store.remember_judgment(items[d["postKey"]]["revision"], d["postKey"], d, st.run_id)
-            disposed.add(d["postKey"])
+            key = d["postKey"]
+            rev = items[key]["revision"]
+            if key in unsettled:
+                note_retry(st, store, rev, key, items[key].get("url"), f"判讀後未定案：{unsettled[key]}")
+            elif key in changing:
+                pending[key] = {"revision": rev, "disposition": d, "url": items[key].get("url")}
+            else:
+                store.remember_judgment(rev, key, d, st.run_id)
+            disposed.add(key)
         for k in merged:
             merged[k].extend(res.get(k, []))
     store.save()
@@ -425,6 +493,62 @@ def step_check(st):
     return None
 
 
+def store_for(st):
+    """正式模式用正式快取；試跑、影子模式複製一份到本輪資料夾，不動正式的判讀紀錄與重試次數"""
+    if st.mode == "production":
+        return ev_mod.EvidenceStore()
+    local = st.dir / "store"
+    if not local.exists():
+        local.mkdir(parents=True)
+        for name in (ev_mod.POSTS_INDEX, ev_mod.JUDGMENTS, ev_mod.IMAGE_READINGS):
+            src = STATE_DIR / name
+            if src.exists():
+                (local / name).write_bytes(src.read_bytes())
+    return ev_mod.EvidenceStore(local)
+
+
+def note_retry(st, store, revision, key, url, reason):
+    attempts = store.remember_retry(revision, key, reason, st.run_id)
+    if attempts >= ev_mod.MAX_TRIES:
+        stuck = st.data.setdefault("stuck", [])
+        if key not in {s["postKey"] for s in stuck}:
+            stuck.append({"postKey": key, "url": url, "reason": reason, "attempts": attempts})
+
+
+def settle_judgments(st, check, results, verdicts):
+    """寫入結果回填判讀快取：寫進網站（或網站本來就有）才算定案；被擋的下輪重送"""
+    store = store_for(st)
+    items = {i["postKey"]: i for i in read_json(st.dir / "items.json", [])}
+    changes = {c["changeId"]: c for c in check.get("accepted", [])}
+    unsettled = st.data.get("unsettledKeys", {})
+    outcome = {}
+    for r in results:
+        c = changes.get(r["changeId"]) or {}
+        done = r.get("exit") == 0 or "duplicate" in (r.get("reasons") or []) or r.get("verdict") == "reject"
+        why = r.get("reason") or "、".join(r.get("reasons") or []) or r.get("verdict") or r.get("result")
+        if c.get("postKey"):
+            outcome.setdefault(c["postKey"], []).append((done, why, False))
+        if (c.get("verifiedFrom") or {}).get("postKey"):
+            outcome.setdefault(c["verifiedFrom"]["postKey"], []).append((done, why, True))
+    pending = st.data.get("pendingJudgments", {})
+    for key, outs in outcome.items():
+        p = pending.get(key) or ({"revision": items[key].get("revision") or ev_mod.EvidenceStore.revision_of(items[key]),
+                                  "url": items[key].get("url"), "disposition": {"decision": "verified"}} if key in items else None)
+        if not p:
+            continue
+        # 同一篇還有事件沒定案（待查、退回）：查證寫入的場次數要補滿才算這篇處理完
+        verified_done = sum(1 for done, _, via_verify in outs if done and via_verify)
+        if key in unsettled and verified_done < unsettled[key]:
+            note_retry(st, store, p["revision"], key, p.get("url"), "同一篇還有場次沒定案")
+            continue
+        if all(done for done, _, _ in outs):
+            store.remember_judgment(p["revision"], key, p["disposition"], st.run_id)
+        else:
+            note_retry(st, store, p["revision"], key, p.get("url"),
+                       "寫入未完成：" + "；".join(str(w) for done, w, _ in outs if not done))
+    store.save()
+
+
 def step_verify(st):
     """判讀後仍不能確定的項目交給質疑者找第二來源；程式重抓佐證頁面再驗，過了才成為變更提案"""
     check = read_json(st.dir / "check.json", {})
@@ -436,7 +560,7 @@ def step_verify(st):
     if batches is None:
         items = {i["postKey"]: i for i in read_json(st.dir / "items.json", [])}
         cards = {c["id"]: c for c in read_json(work_root(st) / "data/schedule.json", [])}
-        store = ev_mod.EvidenceStore()
+        store = store_for(st)
         packs = verify_mod.build_batches(check["needsCheck"], items, cards, lambda sha: (store.images.get(sha) or {}).get("reading"))
         batches = []
         for n, rows in enumerate(packs, 1):
@@ -482,26 +606,84 @@ def step_verify(st):
     return None
 
 
+def far_future_path(st):
+    return FAR_FUTURE if st.mode == "production" else st.dir / "far_future.json"
+
+
+def far_key(e):
+    return json.dumps([e["postKey"], e["proposed"].get("sessions"), e["proposed"].get("title")], ensure_ascii=False, sort_keys=True)
+
+
+def add_items_to_run(st, extra):
+    """把本輪沒讀到、但要處理的貼文（遠期回歸）併進 items.json 與證據檔"""
+    if not extra:
+        return
+    items = read_json(st.dir / "items.json", [])
+    have = {i["postKey"] for i in items}
+    for it in extra:
+        if it["postKey"] in have:
+            continue
+        have.add(it["postKey"])
+        item = {k: it.get(k) for k in ("source", "postKey", "url", "datetime", "text", "revision")}
+        item["images"] = []
+        item["source"] = item["source"] or it["postKey"].rsplit(":", 1)[0]
+        items.append(item)
+        path = evidence_dir(st) / f"{item['source'].replace(':', '_')}.json"
+        data = read_json(path, {}) or {}
+        posts = data.setdefault("posts", [])
+        if item["postKey"] not in {p.get("postKey") for p in posts}:
+            posts.append({**item, "imageReadings": [{"sha256": r["sha256"], "reading": r["reading"]}
+                                                     for r in it.get("knownImageReadings") or [] if r.get("reading")]})
+            write_json(path, data)
+    write_json(st.dir / "items.json", items)
+
+
+def settle_far_future(st, check, results, verdicts):
+    """遠期回歸的場次：寫進網站、網站已有、或審查明確退回，就從暫存移出；其他留著下輪再送"""
+    by_change = {c["changeId"]: c for c in check.get("accepted", [])}
+    done = set()
+    for r in results:
+        c = by_change.get(r["changeId"]) or {}
+        if not c.get("farKey"):
+            continue
+        if r.get("exit") == 0 or "duplicate" in (r.get("reasons") or []) or r.get("verdict") == "reject":
+            done.add(c["farKey"])
+    if done:
+        path = far_future_path(st)
+        write_json(path, [e for e in read_json(path, []) or [] if far_key(e) not in done])
+
+
 def far_future_pass(st, merged, schedule, day):
     """遠期場次（超過 120 天）存在 far_future.json；先前存的進入 120 天內，就用當時的原文重驗並併入本輪。
     非正式模式只讀正式檔、寫到本輪資料夾，不動正式檔。"""
-    stored = read_json(FAR_FUTURE, []) or []
-    keep, seen = [], set()
+    stored = read_json(far_future_path(st), []) or []
+    keep, seen, returned = [], set(), []
     for e in stored:
         res = validate_batch({"items": [e["item"]]}, {"dispositions": [e["disposition"]], "imageReadings": e.get("imageReadings") or []},
                              schedule, day)
         if res["farFuture"]:
             keep.append(e)
             continue
+        if res["accepted"] and e.get("tries", 0) >= ev_mod.MAX_TRIES:
+            st.data.setdefault("stuck", []).append({"postKey": e["postKey"], "url": e["item"].get("url"),
+                                                    "reason": "遠期場次回到 120 天內，試 3 輪仍沒寫進網站", "attempts": e["tries"]})
+            continue
+        if res["accepted"]:
+            # 進入 120 天內、待寫入：原文帶進本輪（審查包和 add_card 才找得到），寫入成功才移出
+            fk = far_key(e)
+            keep.append({**e, "returned": True, "tries": e.get("tries", 0) + 1})
+            returned.append(e["item"])
+            res["accepted"] = [{**x, "farKey": fk} for x in res["accepted"]]
         for k in ("accepted", "confirmed", "needsCheck", "rejected", "expired"):
             merged[k].extend({**x, "fromFarFuture": True} for x in res[k])
     held = []
     for e in keep + merged["farFuture"]:
-        key = (e["postKey"], json.dumps(e["proposed"].get("sessions"), sort_keys=True), e["proposed"].get("title"))
+        key = far_key(e)
         if key not in seen:
             seen.add(key)
             held.append(e)
-    write_json(FAR_FUTURE if st.mode == "production" else st.dir / "far_future.json", held)
+    write_json(far_future_path(st), held)
+    add_items_to_run(st, returned)
     merged["farFuture"] = [{k: v for k, v in e.items() if k not in ("item", "disposition", "imageReadings")} for e in held]
 
 
@@ -547,8 +729,8 @@ def step_review(st):
         return None
     items = {i["postKey"]: i for i in read_json(st.dir / "items.json", [])}
     cards = {c["id"]: c for c in read_json(work_root(st) / "data/schedule.json", [])}
-    store = ev_mod.EvidenceStore()
-    pack = {"runId": st.run_id, "changes": []}
+    store = store_for(st)
+    pack = {"runId": st.run_id, "cards": [ev_mod.compact_card(c) for c in cards.values()], "changes": []}
     for c in check["accepted"]:
         it = items.get(c["postKey"], {})
         pack["changes"].append({
@@ -587,15 +769,18 @@ def step_apply(st):
             st.set_step("apply", "failed", str(error))
             st.ask_eric(f"寫入前重新同步失敗，本輪不寫入：{error}")
             return stop(st, "apply-sync-failed", str(error))
+    guard_schedule(st)
     check = read_json(st.dir / "check.json", {})
     review = read_json(st.dir / "review.json", {}) or {}
     verdicts = {v["changeId"]: v for v in review.get("verdicts", [])}
-    store = ev_mod.EvidenceStore()
+    store = store_for(st)
     apply_mod.attach_image_readings(evidence_dir(st), store)
     items = read_json(st.dir / "items.json", [])
     sources_by_key = {i["postKey"]: i.get("source", "") for i in items}
     results = apply_mod.apply_changes(check.get("accepted", []), verdicts, root, evidence_dir(st), today(st), sources_by_key)
     write_json(st.dir / "apply.json", results)
+    settle_judgments(st, check, results, verdicts)
+    settle_far_future(st, check, results, verdicts)
     prune_expired(st, root)
     st.data["stats"]["apply"] = {"written": sum(1 for r in results if r.get("exit") == 0),
                                  "rejectedByAddCard": sum(1 for r in results if r.get("exit") not in (0, None)),

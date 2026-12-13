@@ -284,7 +284,7 @@ function validateEvent(event) {
   if (!event || typeof event !== 'object' || Array.isArray(event)) return '不是物件';
   if (requiredText.some(key => typeof event[key] !== 'string')) return '必要文字欄位缺漏或型態錯誤';
   if (!isISODate(event.date)) return 'date 不是有效 YYYY-MM-DD 日期';
-  if (event.endDate !== undefined && (!isISODate(event.endDate) || event.endDate < event.date)) return 'endDate 無效或早於 date';
+  if (event.endDate != null && (!isISODate(event.endDate) || event.endDate < event.date)) return 'endDate 無效或早於 date';
   if (!validGenres.has(event.genre) || !validStatuses.has(event.verifyStatus)
     || !validBadges.has(event.badgeType) || !validRegions.has(event.region)) return '劇種、來源狀態、類型或地區無效';
   if (!Number.isInteger(event.daysAway) || event.daysAway < 0) return 'daysAway 無效';

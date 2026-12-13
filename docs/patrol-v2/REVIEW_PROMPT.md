@@ -15,6 +15,12 @@
 
 `event.socialDirect` 為 true 的新增提案：貼文或海報看得出這個劇團在這個日期、這個地點演出，就 `approve`。時間、劇目、主演寫「未公布」不是退回理由，引文不必同時含全部欄位。日期或地點套錯場次、劇種不符、和既有卡重複，仍照常 `reject` 或 `needs-check`。
 
+## 重複與連鎖退回
+
+- `pack.cards` 是網站目前所有卡片。判斷「已有卡」要以這份清單為準，不要自己去找備份檔。
+- 兩筆提案講同一場：只 reject 比較差的那筆，reason 寫「與 chg-XXX 同一場，保留 chg-XXX」。被保留的那筆你若判 needs-check，被比下去的那筆也只能判 needs-check，不可 reject（否則兩筆都沒了）。
+- `needs-check` 不是丟棄：程式會在下一輪重送。真的確定錯才用 reject。
+
 ## 輸入
 
 `pack` 路徑（`review_pack.json`）與 `output` 路徑。

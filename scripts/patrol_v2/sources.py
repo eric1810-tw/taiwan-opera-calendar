@@ -3,20 +3,23 @@
 都不開瀏覽器、不需登入。回傳的 item 會寫成與社群相同格式的證據檔（posts[]），
 讓 add_card 能用同一套「原文必須在證據內」的規則驗證。
 """
+import hashlib
 import html
 import json
 import re
 import subprocess
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from .common import ROOT, normalize_text, read_json, sha256_bytes, write_json
 
 UA = "TaiwanOperaCalendar-patrol/2.0 (+https://eric1810-tw.github.io/taiwan-opera-calendar/)"
 OPENTIX_SITEMAP = "https://www.opentix.life/otWebSitemap.xml"
-OPERA_KEYWORDS = ("歌仔戲", "歌仔", "布袋戲", "掌中戲", "掌中劇", "金光", "野台戲", "外台戲", "薪傳獎", "戲曲")
+OPERA_KEYWORDS = ("歌仔戲", "歌仔", "歌劇團", "布袋戲", "布袋", "掌中", "金光", "野台戲", "外台戲", "薪傳獎", "戲曲")
+OPENTIX_RULES = 2  # 關鍵字或解析規則改了就加一，舊快取整批重抓
 REPO = "eric1810-tw/taiwan-opera-calendar"
 
 
@@ -102,20 +105,26 @@ def is_opera_related(info):
     return any(k in text for k in OPERA_KEYWORDS)
 
 
-def collect_opentix(cache_path, fetch=http_get, max_pages=250, delay=0.4, today=None):
+def collect_opentix(cache_path, fetch=http_get, max_pages=800, delay=0.4, today=None):
     """只抓 lastmod 有變的活動頁；回傳 (items, stats)。cache：{eventId: {lastmod, related, info}}"""
     cache = read_json(cache_path, {}) or {}
     sitemap = parse_sitemap(fetch(OPENTIX_SITEMAP))
-    changed = [eid for eid, lastmod in sitemap.items() if cache.get(eid, {}).get("lastmod") != lastmod]
+    changed = [eid for eid, lastmod in sitemap.items()
+               if cache.get(eid, {}).get("lastmod") != lastmod or cache[eid].get("rules") != OPENTIX_RULES]
+    # 沒抓過的先抓，其次抓最久沒更新的；照 sitemap 順序取會讓排在後面的永遠輪不到（2026-12-13 有 184 個從沒抓過）
+    changed.sort(key=lambda e: (e in cache, cache.get(e, {}).get("fetchedAt", "")))
     stats = {"sitemapEvents": len(sitemap), "changed": len(changed), "fetched": 0, "errors": 0, "related": 0, "deferred": 0}
+    fetched_now, before = set(), {e: opentix_text(c["info"]) if c.get("info") else None for e, c in cache.items()}
     for eid in changed[:max_pages]:
         try:
             info = parse_event_page(fetch(f"https://www.opentix.life/event/{eid}").decode("utf-8", "replace"))
             stats["fetched"] += 1
+            fetched_now.add(eid)
         except Exception:
             stats["errors"] += 1
             continue
-        cache[eid] = {"lastmod": sitemap[eid], "related": bool(info and is_opera_related(info)), "info": info if info and is_opera_related(info) else None}
+        cache[eid] = {"lastmod": sitemap[eid], "related": bool(info and is_opera_related(info)), "info": info if info and is_opera_related(info) else None,
+                      "rules": OPENTIX_RULES, "fetchedAt": datetime.now().isoformat(timespec="seconds")}
         if stats["fetched"] % 50 == 0:
             write_json(cache_path, cache)  # 中途存檔，中斷後不必重抓
         time.sleep(delay)
@@ -138,8 +147,111 @@ def collect_opentix(cache_path, fetch=http_get, max_pages=250, delay=0.4, today=
             "datetime": entry.get("lastmod"),
             "text": text,
             "images": [],
-            "changedThisRun": eid in changed,
+            "changedThisRun": eid in fetched_now and before.get(eid) != text,
         })
+    return items, stats
+
+
+# --- KKTIX（公開 Atom 訂閱；JSON 介面會擋自動讀取） ---
+
+KKTIX_FEED = "https://kktix.com/events.atom"
+ATOM = {"a": "http://www.w3.org/2005/Atom"}
+
+
+def collect_kktix(fetch=http_get):
+    """KKTIX 最新上架的 100 個活動；本機篩出歌仔戲／布袋戲相關的"""
+    root = ET.fromstring(fetch(KKTIX_FEED))
+    entries = root.findall("a:entry", ATOM)
+    items = []
+    for e in entries:
+        link = e.find("a:link", ATOM)
+        url = link.get("href") if link is not None else ""
+        title = e.findtext("a:title", "", ATOM)
+        body = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", e.findtext("a:content", "", ATOM) or "")))
+        summary = normalize_text(e.findtext("a:summary", "", ATOM))
+        text = "\n".join(["售票：KKTIX 活動頁", f"活動：{title}", f"主辦：{e.findtext('a:author/a:name', '未列', ATOM)}", body, summary])
+        if not url or not any(k in text for k in WEB_KEYWORDS):
+            continue
+        items.append({"source": "kktix:feed", "postKey": "kktix:" + hashlib.sha1(url.encode()).hexdigest()[:10],
+                      "url": url, "datetime": e.findtext("a:published", None, ATOM), "text": text, "images": []})
+    return items, {"found": len(items), "feedEntries": len(entries)}
+
+
+# --- 官網與售票網站（瀏覽器讀取） ---
+
+WEB_COUNTERS = re.compile(r"(到訪人數|瀏覽人次|點閱數|瀏覽次數|觀看次數|資料更新|資料檢視|更新日期|發布日期|發佈日期|公告日期|上稿日期|"
+                          r"刊登日期|發布時間|發佈時間|上架日期)[：:]?\s*[\d\-/:. ]+")
+FULL_DATE = re.compile(r"(?<!\d)(20\d\d|1[12]\d)\s*[年/.\-]\s*(\d{1,2})\s*[月/.\-]\s*(\d{1,2})")
+WEB_KEEP_DAYS = 3  # 節目頁幾天內不重讀
+# 官網選單常有「戲曲」二字，不能拿來判斷；要有劇種或劇團字樣
+WEB_KEYWORDS = ("歌仔", "布袋", "掌中", "金光", "歌劇團", "戲劇團", "戲劇總團", "偶戲", "木偶")
+
+
+def all_past(text, today):
+    """頁面上寫得出完整日期、而且全部早於今天才算過期；讀不出日期交給判讀員"""
+    found = []
+    for y, m, d in FULL_DATE.findall(text):
+        year = int(y) + (1911 if len(y) == 3 else 0)
+        try:
+            found.append(date(year, int(m), int(d)).isoformat())
+        except ValueError:
+            continue
+    return bool(found) and max(found) < today
+
+
+def web_text(site, page):
+    body = WEB_COUNTERS.sub("", page.get("text") or "")
+    body = re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", body)).strip()
+    head = [f"官方網站／售票頁：{site['label']}", f"頁面標題：{page.get('title', '')}"]
+    if site.get("venue"):
+        head.append(f"場館：{site['venue']}")
+    return "\n".join(head + [body[:4000]])
+
+
+WEB_BUDGET_MS = 20 * 60 * 1000  # 讀取器自己的時間上限；超過就停、交出已讀的部分
+WEB_MAX_PAGES = 80  # 每輪最多讀幾個節目頁（3 天內讀過的不算），其餘下一輪接著讀
+
+
+def run_web_capture(config, work_dir, timeout=1500):
+    work_dir.mkdir(parents=True, exist_ok=True)
+    cfg, out = work_dir / "web_config.json", work_dir / "web_pages.json"
+    write_json(cfg, {"budgetMs": WEB_BUDGET_MS, "maxPages": WEB_MAX_PAGES, **config})
+    out.unlink(missing_ok=True)
+    script = ROOT / "scripts" / "patrol_v2" / "web_capture.mjs"
+    try:
+        res = subprocess.run(["node", str(script), "--config", str(cfg), "--out", str(out)],
+                             capture_output=True, text=True, timeout=timeout)
+        code, err = res.returncode, res.stderr
+    except subprocess.TimeoutExpired as error:
+        code, err = "逾時", str(error.stderr or "")
+    partial = read_json(out, None) if out.exists() else None
+    if partial is None:
+        raise RuntimeError(f"官網讀取器失敗（結束碼 {code}）：{str(err).strip()[-300:]}")
+    return partial
+
+
+def collect_web(sites, cache_path, work_dir, today, capture=run_web_capture):
+    cache = read_json(cache_path, {}) or {}
+    fresh_after = (date.fromisoformat(today) - timedelta(days=WEB_KEEP_DAYS)).isoformat()
+    skip = [url for url, e in cache.items() if e.get("fetched", "") > fresh_after]
+    results = {r["name"]: r for r in capture({"sites": sites, "skip": skip}, work_dir)}
+    items, stats = [], {}
+    for site in sites:
+        r = results.get(site["name"]) or {"links": [], "pages": [], "errors": ["讀取器沒有回報"]}
+        for page in r["pages"]:
+            if len(page.get("text") or "") > 100:
+                cache[page["url"]] = {"fetched": today, "text": web_text(site, page)}
+        related = []
+        for url in r["links"]:
+            entry = cache.get(url)
+            if not entry or not any(k in entry["text"] for k in WEB_KEYWORDS) or all_past(entry["text"], today):
+                continue
+            related.append(url)
+            items.append({"source": f"web:{site['name']}", "postKey": f"web:{site['name']}:{hashlib.sha1(url.encode()).hexdigest()[:10]}",
+                          "url": url, "datetime": None, "text": entry["text"], "images": []})
+        stats[site["name"]] = {"label": site["label"], "links": len(r["links"]), "read": len(r["pages"]),
+                               "related": len(related), "errors": r["errors"][:3]}
+    write_json(cache_path, cache)
     return items, stats
 
 

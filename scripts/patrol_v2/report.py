@@ -33,6 +33,12 @@ def write_report(st, work_root, progress_run):
     lines = [f"# 巡檢報告 {st.run_id}（patrol-v2，{ {'production': '正式', 'dry-run': '試跑（不推送）', 'shadow': '影子（只出提案）'}[st.mode] }）", ""]
     if d.get("forEric"):
         lines += ["## 需要 Eric 決定", ""] + [f"- {x}" for x in d["forEric"]] + [""]
+    if d.get("stuck"):
+        lines += ["## 卡關（已試 3 輪仍沒上網站，不再自動重送）", ""] + [
+            f"- {x['url'] or x['postKey']}：{x['reason']}" for x in d["stuck"]] + [""]
+    if d.get("needsLogin"):
+        lines += ["## 讀取受限（需要在巡檢瀏覽器登入 Threads 一次，見工作說明書）", "",
+                  "- " + "、".join(sorted(set(d["needsLogin"]))), ""]
     if d.get("willRetry"):
         lines += ["## 下一輪自動處理（不用決定）", ""] + [f"- {x}" for x in d["willRetry"]] + [""]
     if d.get("autoRecovered"):
@@ -64,6 +70,10 @@ def write_report(st, work_root, progress_run):
     ot = stats.get("opentix", {})
     lines += [f"- OPENTIX：sitemap {ot.get('sitemapEvents', '?')} 個活動、本輪有變 {ot.get('changed', '?')}、抓取 {ot.get('fetched', '?')}、"
               f"戲曲相關且未過期 {ot.get('related', '?')}、延後 {ot.get('deferred', 0)}、錯誤 {ot.get('errors', ot.get('error', 0))}", ""]
+    web = stats.get("web") or {}
+    if isinstance(web, dict) and web and "error" not in web:
+        lines += ["## 官網與售票網站", ""] + [f"- {v['label']}：節目連結 {v['links']}、本輪讀取 {v['read']}、戲曲相關且未過期 {v['related']}" for v in web.values()]
+        lines += [f"- KKTIX：最新 {(stats.get('kktix') or {}).get('feedEntries', '?')} 個活動中戲曲相關 {(stats.get('kktix') or {}).get('found', '?')} 筆", ""]
     if check.get("accepted"):
         lines += ["## 卡片變更", "", _rows([["編號", "動作", "來源", "內容", "差異", "審查", "寫入"], ["---"] * 7] + [
             [c["changeId"], c["action"] + ("（由「一致」轉）" if c.get("convertedFrom") else "") + ("（查證成立）" if c.get("verifiedFrom") else ""),
