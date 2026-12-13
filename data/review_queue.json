@@ -1345,5 +1345,85 @@
       "duplicate"
     ],
     "rejectedAt": "2026-12-11T03:26:43+08:00"
+  },
+  {
+    "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid02Y8RazHrXYM8VEDQrGM3U4oiCMaLXFAwQyyuHcecMoN2RjjmdRu5Twyq4Y3Ku64Yl",
+    "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid02Y8RazHrXYM8VEDQrGM3U4oiCMaLXFAwQyyuHcecMoN2RjjmdRu5Twyq4Y3Ku64Yl",
+    "proposal": {
+      "source": "facebook:MingHuaYuanTianTaiwaneseOpera",
+      "postKey": "facebook:MingHuaYuanTianTaiwaneseOpera:pfbid02Y8RazHrXYM8VEDQrGM3U4oiCMaLXFAwQyyuHcecMoN2RjjmdRu5Twyq4Y3Ku64Yl",
+      "postUrl": "https://www.facebook.com/MingHuaYuanTianTaiwaneseOpera/posts/pfbid02Y8RazHrXYM8VEDQrGM3U4oiCMaLXFAwQyyuHcecMoN2RjjmdRu5Twyq4Y3Ku64Yl",
+      "quote": "明華園天字戲劇團 【台南塩埕天后宮普渡場】 下午3:00晚上7:00 演出時間： 國曆 115/12/12~12/18 農曆 115/11/04~11/10 演出地點：台南市南區金華路一段358號",
+      "sessions": [
+        {
+          "date": "2026-12-13",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-13",
+          "kind": "正戲",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "正戲",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "正戲",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "正戲",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-17",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-17",
+          "kind": "正戲",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "正戲",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "正戲",
+          "time": "19:00"
+        }
+      ],
+      "date": "2026-12-13",
+      "endDate": "2026-12-18",
+      "time": "12/13 15:00 正戲、12/13 19:00 正戲、12/14 15:00 正戲、12/14 19:00 正戲、12/15 15:00 正戲、12/15 19:00 正戲、12/16 15:00 正戲、12/16 19:00 正戲、12/17 15:00 正戲、12/17 19:00 正戲、12/18 15:00 正戲、12/18 19:00 正戲",
+      "dateFormatted": "2026/12/13–2026/12/18"
+    },
+    "reasons": [
+      "sessions-change-dates"
+    ],
+    "rejectedAt": "2026-12-13T09:31:49+08:00"
   }
 ]

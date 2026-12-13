@@ -1044,5 +1044,109 @@
         "time": "18:00"
       }
     ]
+  },
+  {
+    "id": "auto-20261218-ab0782d2",
+    "date": "2026-12-18",
+    "dateFormatted": "2026/12/18",
+    "daysAway": 5,
+    "time": "12/18 時間未公布 正戲",
+    "troupe": "羅裕誴歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "預定演出",
+    "badgeType": "plan",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "南化區",
+    "region": "未分類",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @yuzhongluo 2026-12-13 公告：「農曆11月10日 國曆12月18日 #南化區 #羅裕誴歌劇團」",
+    "link": "https://www.threads.com/@yuzhongluo/post/Dg2vds8E0fD",
+    "sourceUrl": "https://www.threads.com/@yuzhongluo/post/Dg2vds8E0fD",
+    "tags": [
+      "羅裕誴歌劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-18",
+        "kind": "正戲",
+        "time": "未公布"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261227-4b87c596",
+    "date": "2026-12-27",
+    "dateFormatted": "2026/12/27–2026/12/29",
+    "daysAway": 14,
+    "time": "12/27 時間未公布 正戲、12/28 時間未公布 正戲、12/29 時間未公布 正戲",
+    "troupe": "鶯藝歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "灣裡五行代天宮",
+    "region": "未分類",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @yuzhongluo 2026-12-13 公告：「農曆11月19、20、21日 國曆12月27、28、29日 #灣裡五行代天宮 #鶯藝歌劇團」",
+    "link": "https://www.threads.com/@yuzhongluo/post/Dg2vds8E0fD",
+    "sourceUrl": "https://www.threads.com/@yuzhongluo/post/Dg2vds8E0fD",
+    "tags": [
+      "鶯藝歌劇團"
+    ],
+    "endDate": "2026-12-29",
+    "sessions": [
+      {
+        "date": "2026-12-27",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2026-12-29",
+        "kind": "正戲",
+        "time": "未公布"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270116-e44d26f1",
+    "date": "2027-01-16",
+    "dateFormatted": "2027/01/16",
+    "daysAway": 34,
+    "time": "1/16 14:30 正戲",
+    "troupe": "繡花園戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "陷空山 西遊記",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "恆春文化中心 屏東縣恆春鎮東門路一巷18號",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 61574134933376 近期 公告：「繡花園戲劇團 SIOU HUA YUAN TAIWANESE OPERA TROUPE 陷空山 西遊記 2027 1月16日(星期六)14:30 恆春文化中心 屏東縣恆春鎮東門路一巷18號 OPENTIX 立即掃碼購票」",
+    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02tcgPBvKg1YkCY2dPTKfwJE2CST5ZbktAYDNHXf28PJk82cLkqaFNae1fCHztVq3hl&id=61574134933376",
+    "sourceUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02tcgPBvKg1YkCY2dPTKfwJE2CST5ZbktAYDNHXf28PJk82cLkqaFNae1fCHztVq3hl&id=61574134933376",
+    "tags": [
+      "繡花園戲劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2027-01-16",
+        "kind": "正戲",
+        "time": "14:30"
+      }
+    ]
   }
 ]
