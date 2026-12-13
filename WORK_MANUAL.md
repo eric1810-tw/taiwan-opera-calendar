@@ -135,13 +135,13 @@ Claude 要自己處理的（排程工作階段或任何接手的工作階段都�
 - 在當輪報告「需要 Eric」與最後回覆的最上方寫一次，附具體步驟（點哪裡、輸入什麼），推播開頭加「【要處理】」。
 - 同一件事已經通知過、Eric 還沒處理，之後只在報告列出，不再推播。
 
-目前唯一待 Eric 處理：**在巡檢瀏覽器登入 Threads**。Threads 未登入只給看每個帳號最新幾篇，發文多的帳號（jing__1017、taiwaneseopera168、yuzhongluo 等）較舊的貼文讀不到。做法：在終端機執行 `open -na "Microsoft Edge" --args --user-data-dir="$HOME/.patrol-edge" https://www.threads.com/login`，用 Instagram 帳號登入後關閉視窗即可；之後每天巡檢自動沿用登入。請避開凌晨 02:30–05:00（巡檢會用同一個瀏覽器設定檔）。
+Threads 登入：2026-12-13 Eric 已在巡檢瀏覽器（`~/.patrol-edge`）登入一次，之後每天沿用，不必再做。若報告出現「讀取受限（需要登入 Threads）」，代表登入失效，才需要請 Eric 重新登入：終端機執行 `open -na "Microsoft Edge" --args --user-data-dir="$HOME/.patrol-edge" https://www.threads.com/login`，登入後**結束這個 Edge**（關視窗不夠，程式會留在背景占著設定檔；可執行 `pkill -f "user-data-dir=$HOME/.patrol-edge"`）。請避開凌晨 02:30–05:00。
 
 ## 10. 已知限制與待辦
 
 | 項目 | 狀況 |
 | --- | --- |
-| Threads 未登入只看得到最新幾篇 | 需 Eric 登入一次（第 9 節） |
+| Threads 登入 | 2026-12-13 已完成；失效時見第 9 節 |
 | 推送被拒時，當輪合併不用卡片三方合併 | 資料最多晚一天上線（隔天前置同步會自動解）；待改 |
 | 文化部讀取失敗時，網站「最後更新」仍顯示新時間 | 只影響顯示；待改 |
 | 「期間＋每週幾」比對不看原文寫的休館日 | 靠審查攔；待改 |
