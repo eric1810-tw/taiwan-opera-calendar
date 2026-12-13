@@ -446,6 +446,9 @@ class RetryAndRequeue(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.st = RunState.create("dry-run", state_dir=self.tmp.name)
+        # 沒設 workRoot 時 patrol 會寫到正式資料夾（2026-12-13 把 schedule.json 寫成空表並部署出去）
+        self.st.data["workRoot"] = str(Path(self.tmp.name) / "work")
+        self.assertNotEqual(patrol.work_root(self.st), patrol.ROOT)
         self.saved = (patrol.ev_mod.EvidenceStore, patrol.FAR_FUTURE, patrol.REQUEUE, patrol.upgrade_coverage)
         patrol.upgrade_coverage = lambda *a: None
 
@@ -492,6 +495,19 @@ class RetryAndRequeue(unittest.TestCase):
         added = patrol.load_requeue(self.st, edir, set())
         self.assertEqual([i["postKey"] for i in added], ["threads:x:9"])
         self.assertEqual([p["postKey"] for p in read_json(edir / "threads_x.json")["posts"]], ["threads:x:1", "threads:x:9"])
+
+class WipedScheduleGuard(unittest.TestCase):
+    def test_refuses_to_publish_an_emptied_card_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "data").mkdir()
+            old = json.dumps([{"id": str(n)} for n in range(33)])
+            path = Path(tmp) / "data/schedule.json"
+            path.write_text("[]")
+            with self.assertRaises(publish.PublishError):
+                publish.check_not_wiped(tmp, lambda args, cwd=None: old)
+            path.write_text(json.dumps([{"id": str(n)} for n in range(30)]))
+            publish.check_not_wiped(tmp, lambda args, cwd=None: old)
+
 
 if __name__ == "__main__":
     unittest.main()

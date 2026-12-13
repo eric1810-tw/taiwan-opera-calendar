@@ -613,6 +613,8 @@ def step_publish(st):
              "data/review_queue.json", "docs/patrols/cancelled_cards.jsonl"]
     to_stage = publish.changed_paths(paths)
     try:
+        if "data/schedule.json" in to_stage:
+            publish.check_not_wiped()
         sha = None if not to_stage else publish.commit_and_push(to_stage, f"chore(patrol): {st.run_id} 巡檢紀錄與場次更新（patrol-v2）")
         if not sha and st.data.get("publication", {}).get("sha"):
             sha = st.data["publication"]["sha"]  # 先前已提交推送：沿用該 SHA 續驗證

@@ -63,6 +63,18 @@ def changed_paths(paths, cwd=ROOT, runner=git):
     return [p for p in paths if p in found]
 
 
+def check_not_wiped(root=ROOT, runner=git):
+    """卡片表比上一版少一半以上就不發布（正常的過期下架一天只有幾張）"""
+    path = Path(root) / "data/schedule.json"
+    try:
+        before = len(json.loads(runner(["show", "HEAD:data/schedule.json"], cwd=root)))
+        after = len(json.loads(path.read_text(encoding="utf-8")))
+    except (PublishError, ValueError, OSError) as error:
+        raise PublishError(f"無法核對卡片表，不發布：{error}")
+    if before >= 10 and after < before / 2:
+        raise PublishError(f"卡片表從 {before} 張剩 {after} 張，疑似被清空，不發布")
+
+
 def stage_exact(paths, cwd=ROOT, runner=git):
     for rel in paths:
         if rel in PROTECTED_FILES:

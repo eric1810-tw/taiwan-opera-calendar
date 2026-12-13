@@ -57,7 +57,10 @@ jobs:
 
       - name: 執行更新器單元測試
         if: steps.scope.outputs.code == 'true'
-        run: python -m unittest -v
+        # 測試不得改到要上線的資料檔；改到就讓部署失敗（2026-12-13 測試把卡片表清空並部署出去）
+        run: |
+          python -m unittest -v
+          git diff --exit-code -- data/
 
       - name: 執行每日排程更新腳本
         if: github.event_name != 'push' && !inputs.deploy_only
