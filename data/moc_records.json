@@ -1,75 +1,7 @@
 {
-  "fetchedAt": "2026-12-12T20:04:45+08:00",
-  "total": 1144,
+  "fetchedAt": "2026-12-13T17:53:11+08:00",
+  "total": 1102,
   "records": [
-    {
-      "version": "1.4",
-      "UID": "6ae8c3f926b3245efc753771",
-      "title": "2026偶樂迴響布袋戲音樂劇音樂會",
-      "category": "2",
-      "showInfo": [
-        {
-          "time": "2026/12/13 14:00:00",
-          "location": "嘉義縣民雄鄉建國路二段265號",
-          "locationName": "嘉義縣表演藝術中心實驗劇場",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "23.5441881",
-          "longitude": "120.4320497",
-          "endTime": "2026/12/13 15:40:00"
-        }
-      ],
-      "showUnit": "",
-      "discountInfo": "",
-      "descriptionFilterHtml": "",
-      "imageUrl": "",
-      "masterUnit": [],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [],
-      "webSales": "https://www.opentix.life/program/2110252942473105409",
-      "sourceWebPromote": "https://www.opentix.life/program/2110252942473105409",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "OPENTIX兩廳院文化生活",
-      "startDate": "2026/12/13",
-      "endDate": "2026/12/13",
-      "hitRate": 4
-    },
-    {
-      "version": "1.4",
-      "UID": "6a7761f926b32427d0604390",
-      "title": "2026唐美雲歌仔戲團《南都幽靈夜譚》高雄場",
-      "category": "2",
-      "showInfo": [
-        {
-          "time": "2026/12/13 14:30:00",
-          "location": "高雄市鳳山區三多一路1號",
-          "locationName": "衛武營國家藝術文化中心歌劇院",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "22.6230179238508",
-          "longitude": "120.342434118507",
-          "endTime": "2026/12/13 17:20:00"
-        }
-      ],
-      "showUnit": "",
-      "discountInfo": "",
-      "descriptionFilterHtml": "",
-      "imageUrl": "",
-      "masterUnit": [],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [],
-      "webSales": "https://www.opentix.life/program/2085264572835840001",
-      "sourceWebPromote": "https://www.opentix.life/program/2085264572835840001",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "OPENTIX兩廳院文化生活",
-      "startDate": "2026/12/13",
-      "endDate": "2026/12/13",
-      "hitRate": 1
-    },
     {
       "version": "1.4",
       "UID": "69fa478a26b3243414ccc5c1",
@@ -106,7 +38,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/03/10",
       "endDate": "2026/12/15",
-      "hitRate": 113
+      "hitRate": 115
     },
     {
       "version": "1.4",
@@ -214,7 +146,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 84
+      "hitRate": 86
     },
     {
       "version": "1.4",
@@ -351,7 +283,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 73
+      "hitRate": 75
     },
     {
       "version": "1.4",
@@ -423,7 +355,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 163
+      "hitRate": 167
     },
     {
       "version": "1.4",
@@ -459,7 +391,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 22
+      "hitRate": 23
     },
     {
       "version": "1.4",
