@@ -509,5 +509,16 @@ class WipedScheduleGuard(unittest.TestCase):
             publish.check_not_wiped(tmp, lambda args, cwd=None: old)
 
 
+class WeeklyRange(unittest.TestCase):
+    def test_weekday_inside_range(self):
+        quote = "魚美人 2026/12/09～2026/12/26 每週三、五、六晚間八點"
+        match = patrol.add_card.match_date_in_quote
+        from datetime import date
+        self.assertTrue(match(date(2026, 12, 16), quote))   # 週三
+        self.assertTrue(match(date(2026, 12, 26), quote))   # 週六
+        self.assertFalse(match(date(2026, 12, 17), quote))  # 週四
+        self.assertFalse(match(date(2026, 12, 30), quote))  # 期間外
+
+
 if __name__ == "__main__":
     unittest.main()

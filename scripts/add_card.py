@@ -125,6 +125,21 @@ def match_date_in_quote(target_date: date, quote: str, end_date: date = None) ->
                 return True
         return False
 
+    def in_weekly_range(d: date) -> bool:
+        """「2026/12/09～2026/12/26 每週三、五、六」：在期間內且星期幾相符"""
+        full = r"(\d{4})[/.\-](\d{1,2})[/.\-](\d{1,2})"
+        for m in re.finditer(full + r"\s*[～~\-–—至到]\s*" + full, q):
+            try:
+                start, end = date(*map(int, m.groups()[:3])), date(*map(int, m.groups()[3:]))
+            except ValueError:
+                continue
+            days = re.match(r"\s*每(?:週|周|星期)\s*([一二三四五六日天](?:\s*[、,，及和]\s*[一二三四五六日天])*)", q[m.end():])
+            if days and start <= d <= end:
+                wanted = {"一二三四五六日".index("日" if c == "天" else c) for c in re.findall(r"[一二三四五六日天]", days.group(1))}
+                if d.weekday() in wanted:
+                    return True
+        return False
+
     def iso_or_roc(d: date) -> bool:
         """2026-10-25、2026/10/25、115/11/7（民國年）"""
         roc = d.year - 1911
@@ -133,7 +148,7 @@ def match_date_in_quote(target_date: date, quote: str, end_date: date = None) ->
         return any(re.search(pat, q) for pat in pats)
 
     def found(d: date) -> bool:
-        return has_single_date(d) or iso_or_roc(d) or in_range(d)
+        return has_single_date(d) or iso_or_roc(d) or in_range(d) or in_weekly_range(d)
 
     if not found(target_date):
         return False
