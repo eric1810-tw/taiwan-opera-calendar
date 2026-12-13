@@ -36,3 +36,7 @@
 - 每個 changeId 都要有一筆。
 - 只有證據充分才 `approve`；有疑點用 `needs-check`，明確錯誤用 `reject`。
 - 寫完回覆一句「已寫入 <output>，approve X、needs-check Y、reject Z」。
+
+## 混合匯演
+
+京劇、豫劇為主、歌仔戲只是個人唱段或其中一段的聯合演出（例如「京、豫、歌仔戲公益匯演」），**不收**：查證判 unconfirmed、審查判 reject，不要判 needs-check 留給人決定（工作說明書第 5 節）。

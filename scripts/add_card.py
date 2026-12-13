@@ -562,38 +562,35 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
     elif badge_type not in ("free", "ticket", "temple", "plan", "outdoor", "broadcast", "lecture"):
         proposal["badgeType"] = "plan"
 
-    # 8. 重複檢查
+    # 8. 重複檢查：場次日期重疊、地點相同，而且劇團或劇目也相同才算同一場
+    #    （同團同一天在不同地點是兩場：2026-12-13 明華園天字澎湖場次曾因此被當成重複擋掉）
     if check_duplicate and target_date:
-        main_loc = re.sub(r"（[^）]*）|\([^)]*\)", "", location).strip()
-        prop_start = target_date
-        prop_end = target_end_date or target_date
+        def norm(text):
+            text = re.sub(r"（[^）]*）|\([^)]*\)", "", str(text or "")).replace("臺", "台")
+            return re.sub(r"[\s　、，,・·\-–—:：。【】\[\]]", "", text)
+
+        def days_of(card_like, start, end):
+            days = {x["date"] for x in card_like.get("sessions") or [] if isinstance(x, dict) and x.get("date")}
+            return days or {date.fromordinal(n).isoformat() for n in range(start.toordinal(), end.toordinal() + 1)}
+
+        loc_n, troupe_n = norm(location), norm(troupe)
+        titles = set(re.findall(r"《(.*?)》", title))
+        prop_days = days_of(proposal, target_date, target_end_date or target_date)
         for card in schedule:
             try:
                 card_start = parse_date(card["date"])
-                card_end = parse_date(card.get("endDate", card["date"]))
+                card_end = parse_date(card.get("endDate") or card["date"])
             except Exception:
                 continue
-            # 區間重疊
-            if social:
-                # 社群直接收：同日＋同地＋同團才算重複（同團同天不同地點是兩場）
-                days = {s["date"] for s in proposal.get("sessions") or []} or {prop_start.isoformat()}
-                card_days = {s["date"] for s in card.get("sessions") or []}
-                if not card_days:
-                    card_days = {date.fromordinal(n).isoformat() for n in range(card_start.toordinal(), card_end.toordinal() + 1)}
-                loc_other = re.sub(r"（[^）]*）|\([^)]*\)", "", card.get("location", "")).strip()
-                if days & card_days and card.get("troupe") == troupe and main_loc and loc_other and (main_loc in loc_other or loc_other in main_loc):
-                    reasons.append("duplicate")
-                    break
+            if not (prop_days & days_of(card, card_start, card_end)):
                 continue
-            if not (card_end < prop_start or card_start > prop_end):
-                card_loc = card.get("location", "")
-                card_main_loc = re.sub(r"（[^）]*）|\([^)]*\)", "", card_loc).strip()
-                if (card.get("troupe") == troupe or
-                    card_loc == location or
-                    (main_loc and main_loc in card_loc) or
-                    (card_main_loc and card_main_loc in location)):
-                    reasons.append("duplicate")
-                    break
+            card_loc, card_troupe = norm(card.get("location")), norm(card.get("troupe"))
+            same_place = bool(loc_n and card_loc and (loc_n in card_loc or card_loc in loc_n))
+            same_troupe = bool(troupe_n and card_troupe and (troupe_n in card_troupe or card_troupe in troupe_n))
+            same_title = bool(titles & set(re.findall(r"《(.*?)》", card.get("title", ""))))
+            if same_place and (same_troupe or same_title):
+                reasons.append("duplicate")
+                break
 
     return reasons
 

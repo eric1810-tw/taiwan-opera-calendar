@@ -249,5 +249,25 @@ class SecondReviewFixes(unittest.TestCase):
         self.assertEqual([i["changedThisRun"] for i in items], [False])
 
 
+class DuplicateRule(unittest.TestCase):
+    """同團同一天不同地點是兩場；同地點同團才是重複"""
+
+    def check(self, location):
+        import add_card
+        card = {"id": "c", "date": "2026-12-12", "endDate": "2026-12-18", "troupe": "明華園天字戲劇團",
+                "title": "塩埕天后宮普渡場外台演出", "location": "台南市南區金華路一段358號(天后宮普渡場)"}
+        prop = {"quote": "x", "date": "2026-12-14", "troupe": "明華園天字戲劇團", "title": "外台演出", "location": location,
+                "time": "未公布", "badgeType": "temple", "artist": "未公布",
+                "sessions": [{"date": "2026-12-14", "kind": "正戲", "time": "未公布"}]}
+        reasons = add_card.validate_proposal_common(prop, {"text": "x"}, [card], date(2026, 12, 13), [])
+        return "duplicate" in reasons
+
+    def test_same_troupe_other_place_is_not_duplicate(self):
+        self.assertFalse(self.check("澎湖縣湖西鄉南寮村15-2號【南寮保安宮】"))
+
+    def test_same_troupe_same_place_is_duplicate(self):
+        self.assertTrue(self.check("臺南市南區金華路一段358號"))
+
+
 if __name__ == "__main__":
     unittest.main()
