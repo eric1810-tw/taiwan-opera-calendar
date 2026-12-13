@@ -1,30 +1,5 @@
 [
   {
-    "id": "moc-20261212-dff909a239",
-    "date": "2026-12-12",
-    "dateFormatted": "2026/12/12",
-    "daysAway": 0,
-    "time": "2026/12/12 14:30:00",
-    "troupe": "唐美雲歌仔戲團",
-    "genre": "歌仔戲",
-    "artist": "待查官方公告",
-    "title": "2026唐美雲歌仔戲團《南都幽靈夜譚》高雄場",
-    "category": "官方售票演出／文化部場次交叉核對",
-    "badgeType": "plan",
-    "verifyStatus": "verified",
-    "verifyLabel": "🛡️ OPENTIX 官方節目頁＋文化部逐場次資料核對",
-    "location": "衛武營國家藝術文化中心歌劇院",
-    "region": "南部",
-    "status": "演出資料已核實；售票狀態依 OPENTIX",
-    "description": "已核對 OPENTIX 官方節目頁的節目名稱與場館，並以文化部 Open Data 場次記錄核對日期；時間依官方場次資料。",
-    "link": "https://www.opentix.life/event/2085264572835840001",
-    "linkLabel": "OPENTIX 官方活動頁",
-    "sourceUrl": "https://www.opentix.life/event/2085264572835840001",
-    "tags": [
-      "歌仔戲"
-    ]
-  },
-  {
     "id": "sh-2026-12-12-madexinshi-1",
     "date": "2026-12-12",
     "dateFormatted": "2026/12/12（六）–12/13（日）",
@@ -55,7 +30,7 @@
     "id": "moc-20261213-2bbd4d9c21",
     "date": "2026-12-13",
     "dateFormatted": "2026/12/13",
-    "daysAway": 1,
+    "daysAway": 0,
     "time": "2026/12/13 14:30:00",
     "troupe": "唐美雲歌仔戲團",
     "genre": "歌仔戲",
@@ -80,7 +55,7 @@
     "id": "mhy-oolong-wv-2026-12-19",
     "date": "2026-12-19",
     "dateFormatted": "2026/12/19–2026/12/20",
-    "daysAway": 7,
+    "daysAway": 6,
     "time": "12/19 14:30 正戲、12/20 14:30 正戲",
     "troupe": "明華園戲劇總團",
     "genre": "歌仔戲",
@@ -125,7 +100,7 @@
     "id": "moc-20261219-1d14d3c2af",
     "date": "2026-12-19",
     "dateFormatted": "2026/12/19",
-    "daysAway": 7,
+    "daysAway": 6,
     "time": "10:00、14:00",
     "troupe": "山宛然劇團",
     "genre": "布袋戲",
@@ -150,7 +125,7 @@
     "id": "sh-2026-12-19-madexinshi-2",
     "date": "2026-12-19",
     "dateFormatted": "2026/12/19（六）–12/20（日）",
-    "daysAway": 7,
+    "daysAway": 6,
     "time": "兩日均 13:30、16:30",
     "troupe": "尚和歌仔戲劇團",
     "genre": "歌仔戲",
@@ -177,7 +152,7 @@
     "id": "yxg-2026-12-19-douhuagong-shulin",
     "date": "2026-12-19",
     "dateFormatted": "2026/12/19（六）",
-    "daysAway": 7,
+    "daysAway": 6,
     "time": "10:30、14:30",
     "troupe": "義興閣掌中劇團",
     "genre": "布袋戲",
@@ -203,7 +178,7 @@
     "id": "moc-20261220-0d4f7fc76e",
     "date": "2026-12-20",
     "dateFormatted": "2026/12/20",
-    "daysAway": 8,
+    "daysAway": 7,
     "time": "10:00、14:00",
     "troupe": "山宛然劇團",
     "genre": "布袋戲",
@@ -228,7 +203,7 @@
     "id": "tmy-tc-2026-12-26",
     "date": "2026-12-26",
     "dateFormatted": "2026/12/26 (六) ~ 12/27 (日)",
-    "daysAway": 14,
+    "daysAway": 13,
     "time": "12/26、12/27 均 14:30",
     "troupe": "唐美雲歌仔戲團",
     "genre": "歌仔戲",
@@ -251,36 +226,10 @@
     "endDate": "2026-12-27"
   },
   {
-    "id": "moc-2109890724705943553-033c8f",
-    "date": "2026-12-11",
-    "dateFormatted": "2026/12/11–2026/12/12",
-    "daysAway": 0,
-    "time": "2026/12/11 19:00:00、2026/12/12 14:00:00",
-    "troupe": "文化部演出團隊",
-    "genre": "布袋戲",
-    "artist": "文化部演出團隊",
-    "title": "「戲來就演！」－布袋戲演師們的大挑戰",
-    "category": "售票演出",
-    "badgeType": "ticket",
-    "verifyStatus": "verified",
-    "verifyLabel": "🛡️ 文化部開放資料",
-    "location": "輔仁大學外語學院華觀劇場（新北市新莊區營盤里中正路510號 舒德樓1樓）",
-    "region": "北部",
-    "status": "文化部開放資料",
-    "description": "文化部開放資料：「戲來就演！」－布袋戲演師們的大挑戰；輔仁大學外語學院華觀劇場；2026/12/11 19:00:00、2026/12/12 14:00:00",
-    "link": "https://www.opentix.life/program/2109890724705943553",
-    "sourceUrl": "https://www.opentix.life/program/2109890724705943553",
-    "tags": [
-      "文化部演出團隊",
-      "布袋戲"
-    ],
-    "endDate": "2026-12-12"
-  },
-  {
     "id": "moc-2110369335028596737-8ddf63",
     "date": "2026-12-18",
     "dateFormatted": "2026/12/18–2026/12/20",
-    "daysAway": 6,
+    "daysAway": 5,
     "time": "2026/12/18 19:30:00、2026/12/19 14:30:00、2026/12/20 14:30:00",
     "troupe": "文化部演出團隊",
     "genre": "其他歌仔戲",
@@ -301,37 +250,6 @@
       "其他歌仔戲"
     ],
     "endDate": "2026-12-20"
-  },
-  {
-    "id": "auto-20261212-3d54eb22",
-    "date": "2026-12-12",
-    "dateFormatted": "2026/12/12",
-    "daysAway": 0,
-    "time": "12/12 14:30 正戲",
-    "troupe": "五洲勝義閣掌中劇團",
-    "genre": "布袋戲",
-    "artist": "未公布",
-    "title": "《原來你佇咧》",
-    "category": "售票演出",
-    "badgeType": "ticket",
-    "verifyStatus": "verified",
-    "verifyLabel": "🎫 OPENTIX 售票頁（程式比對頁面資料）",
-    "location": "米倉劇場",
-    "region": "未分類",
-    "status": "依售票頁資料；未列事項請查售票頁",
-    "description": "依 OPENTIX 售票頁：「節目：《原來你佇咧》\n主辦：五洲勝義閣掌中劇團\n售票：OPENTIX 售票頁\n票價：200元\n場次：2026-12-12 14:30｜地點：米倉劇場（桃園市 桃園區新生路169號）」",
-    "link": "https://www.opentix.life/event/2041775304994054145",
-    "sourceUrl": "https://www.opentix.life/event/2041775304994054145",
-    "tags": [
-      "五洲勝義閣掌中劇團"
-    ],
-    "sessions": [
-      {
-        "date": "2026-12-12",
-        "kind": "正戲",
-        "time": "14:30"
-      }
-    ]
   },
   {
     "id": "auto-20261128-91dc9b16",
@@ -404,7 +322,7 @@
     "id": "auto-20270306-b7a67ab6",
     "date": "2027-03-06",
     "dateFormatted": "2027/03/06–2027/03/07",
-    "daysAway": 84,
+    "daysAway": 83,
     "time": "3/6 14:30 正戲、3/7 14:30 正戲",
     "troupe": "後場作戲",
     "genre": "歌仔戲",
@@ -441,7 +359,7 @@
     "id": "auto-20261213-8a80266b",
     "date": "2026-12-13",
     "dateFormatted": "2026/12/13",
-    "daysAway": 1,
+    "daysAway": 0,
     "time": "12/13 14:00 正戲",
     "troupe": "三昧堂創意木偶團隊",
     "genre": "布袋戲",
@@ -472,7 +390,7 @@
     "id": "auto-20261213-60317695",
     "date": "2026-12-13",
     "dateFormatted": "2026/12/13",
-    "daysAway": 1,
+    "daysAway": 0,
     "time": "12/13 14:30 正戲",
     "troupe": "蘭陽戲劇團",
     "genre": "歌仔戲",
@@ -503,7 +421,7 @@
     "id": "moc-2117448495120871425-d932ca",
     "date": "2027-01-10",
     "dateFormatted": "2027/01/10",
-    "daysAway": 29,
+    "daysAway": 28,
     "time": "14:00",
     "troupe": "文化部演出團隊",
     "genre": "布袋戲",
@@ -528,7 +446,7 @@
     "id": "moc-2122158147577700353-f0388a",
     "date": "2027-01-16",
     "dateFormatted": "2027/01/16",
-    "daysAway": 35,
+    "daysAway": 34,
     "time": "14:00",
     "troupe": "文化部演出團隊",
     "genre": "布袋戲",
@@ -553,7 +471,7 @@
     "id": "auto-20261223-fa722620",
     "date": "2026-12-23",
     "dateFormatted": "2026/12/23",
-    "daysAway": 11,
+    "daysAway": 10,
     "time": "12/23 19:00 扮仙、12/23 時間未公布 正戲",
     "troupe": "大地華園劇團",
     "genre": "歌仔戲",
@@ -651,7 +569,7 @@
     "id": "auto-20261222-accd57f3",
     "date": "2026-12-22",
     "dateFormatted": "2026/12/22–2026/12/24",
-    "daysAway": 10,
+    "daysAway": 9,
     "time": "12/22 時間未公布 正戲、12/23 時間未公布 正戲、12/24 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -693,7 +611,7 @@
     "id": "auto-20261225-f60950ee",
     "date": "2026-12-25",
     "dateFormatted": "2026/12/25",
-    "daysAway": 13,
+    "daysAway": 12,
     "time": "12/25 19:00 正戲",
     "troupe": "明華園戲劇總團",
     "genre": "歌仔戲",
@@ -724,7 +642,7 @@
     "id": "auto-20261226-6b9d90b7",
     "date": "2026-12-26",
     "dateFormatted": "2026/12/26",
-    "daysAway": 14,
+    "daysAway": 13,
     "time": "12/26 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -755,7 +673,7 @@
     "id": "auto-20261231-4dc15d98",
     "date": "2026-12-31",
     "dateFormatted": "2026/12/31",
-    "daysAway": 19,
+    "daysAway": 18,
     "time": "12/31 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -786,7 +704,7 @@
     "id": "auto-20270101-8bc5fa1c",
     "date": "2027-01-01",
     "dateFormatted": "2027/01/01–2027/01/03",
-    "daysAway": 20,
+    "daysAway": 19,
     "time": "1/1 時間未公布 正戲、1/2 時間未公布 正戲、1/3 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -828,7 +746,7 @@
     "id": "auto-20270105-b2c9731e",
     "date": "2027-01-05",
     "dateFormatted": "2027/01/05–2027/01/13、2027/01/16–2027/01/18（1/14、1/15 無演出）",
-    "daysAway": 24,
+    "daysAway": 23,
     "time": "1/5 時間未公布 正戲、1/6 時間未公布 正戲、1/7 時間未公布 正戲、1/8 時間未公布 正戲、1/9 時間未公布 正戲、1/10 時間未公布 正戲、1/11 時間未公布 正戲、1/12 時間未公布 正戲、1/13 時間未公布 正戲、1/16 時間未公布 正戲、1/17 時間未公布 正戲、1/18 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -919,7 +837,7 @@
     "id": "moc-2127728757512794112-faa483",
     "date": "2027-01-09",
     "dateFormatted": "2027/01/09",
-    "daysAway": 28,
+    "daysAway": 27,
     "time": "14:30",
     "troupe": "文化部演出團隊",
     "genre": "布袋戲",
@@ -981,7 +899,7 @@
     "id": "auto-20261219-027f85d1",
     "date": "2026-12-19",
     "dateFormatted": "2026/12/19",
-    "daysAway": 7,
+    "daysAway": 6,
     "time": "12/19 時間未公布 正戲",
     "troupe": "秀琴歌劇團",
     "genre": "歌仔戲",
@@ -1146,6 +1064,214 @@
         "date": "2027-01-16",
         "kind": "正戲",
         "time": "14:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261213-5600c577",
+    "date": "2026-12-13",
+    "dateFormatted": "2026/12/13",
+    "daysAway": 0,
+    "time": "12/13 19:00 正戲",
+    "troupe": "明華園星字戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "《斷案青天－陰錯陽差》",
+    "category": "免費索票/戶外演出",
+    "badgeType": "free",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "高雄中山堂劇場戶外陽光草坪",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 61574134933376 近期 公告：「【外臺歌仔戲2.0｜10團接力，好戲開演！】 外臺好戲，一齣接一齣！ 今年「外臺歌仔戲2.0交流匯演」將於11月27日正式登場，集結10組歌仔戲團隊，連續三週在高雄中山堂劇場戶外陽光草坪輪番演出。 從經典好戲重新整編，到不同世代演員同臺展現功底；從演員表現、劇情鋪陳、音樂文武場，到整體舞臺呈現，每一團都有自己的看家本領，也有不同的戲味與亮點。 10場演出、10種風味，全部免費入場！ 歡迎揪親朋好友」",
+    "link": "https://www.facebook.com/photo/?fbid=122315789156250015",
+    "sourceUrl": "https://www.facebook.com/photo/?fbid=122315789156250015",
+    "tags": [
+      "明華園星字戲劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-13",
+        "kind": "正戲",
+        "time": "19:00"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261219-62ced4b2",
+    "date": "2026-12-19",
+    "dateFormatted": "2026/12/19",
+    "daysAway": 6,
+    "time": "12/19 14:30",
+    "troupe": "烏貓戲出",
+    "genre": "歌仔戲",
+    "artist": "張閔鈞",
+    "title": "《白賊七》粉絲見面會",
+    "category": "講座／體驗",
+    "badgeType": "lecture",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "浸劇場（高雄市鼓山區裕豐里慶豐街 18 號 2 樓）",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-11-19 公告：「jing__1017 張閔鈞 1天 《白賊七》粉絲見面會 來啦！ 特別邀請到主演 張閔鈞 親臨現場 無論你是已經買好票準備進劇場的鐵粉 還是對這齣經典喜劇充滿好奇的新朋友 歡迎報名參加，一起共度美好的午後時光 ✨ ▍見面會亮點 🎤 主演深度訪談 🎭 精華搶先曝光 🎶 現場唱段演出 ▍活動資訊 名稱：《白賊七》粉絲見面會 日期：2026 年 12 月 19 日（六） 時間：14:30 – 16:30」",
+    "link": "https://www.threads.com/@jing__1017/post/Df7IaxPCXZ6",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/Df7IaxPCXZ6",
+    "tags": [
+      "烏貓戲出"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-19",
+        "kind": "其他",
+        "time": "14:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261224-f5259af8",
+    "date": "2026-12-24",
+    "dateFormatted": "2026/12/24",
+    "daysAway": 11,
+    "time": "12/24 18:00 扮仙",
+    "troupe": "秀琴歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "崑崙宮 台南市仁德區上崙里德崙路456號",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-11-23 公告：「jing__1017 秀琴歌劇團 3小时 農曆十一月戲路表 11 1 （海報判讀）115年農曆十一月戲路表 秀琴歌劇團農曆十一月戲路表 第1列 農曆11/4~11/5 國曆12/12~12/13 鳳聖宮 高雄市林園區漁港路100號旁邊 ＊11/4 晚上7:00 扮仙 ＊11/5 晚上6:00 扮仙 第2列 農曆11/11 國曆12/19 《范蠡獻西施》 鹽埕天后宮 (臺南市南區鹽埕路291巷15號」",
+    "link": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "tags": [
+      "秀琴歌劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-24",
+        "kind": "扮仙",
+        "time": "18:00"
+      }
+    ]
+  },
+  {
+    "id": "auto-20261226-c4189e37",
+    "date": "2026-12-26",
+    "dateFormatted": "2026/12/26",
+    "daysAway": 13,
+    "time": "12/26 17:30 扮仙",
+    "troupe": "秀琴歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "雙良宮 台南公園停車場",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-11-23 公告：「jing__1017 秀琴歌劇團 3小时 農曆十一月戲路表 11 1 （海報判讀）115年農曆十一月戲路表 秀琴歌劇團農曆十一月戲路表 第1列 農曆11/4~11/5 國曆12/12~12/13 鳳聖宮 高雄市林園區漁港路100號旁邊 ＊11/4 晚上7:00 扮仙 ＊11/5 晚上6:00 扮仙 第2列 農曆11/11 國曆12/19 《范蠡獻西施》 鹽埕天后宮 (臺南市南區鹽埕路291巷15號」",
+    "link": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "tags": [
+      "秀琴歌劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2026-12-26",
+        "kind": "扮仙",
+        "time": "17:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270101-87f47587",
+    "date": "2027-01-01",
+    "dateFormatted": "2027/01/01–2027/01/03",
+    "daysAway": 19,
+    "time": "1/1 17:30 扮仙、1/2 17:30 扮仙、1/3 17:30 扮仙",
+    "troupe": "秀琴歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "忠興宮 高雄市湖內區中正路二段602號",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-11-23 公告：「jing__1017 秀琴歌劇團 3小时 農曆十一月戲路表 11 1 （海報判讀）115年農曆十一月戲路表 秀琴歌劇團農曆十一月戲路表 第1列 農曆11/4~11/5 國曆12/12~12/13 鳳聖宮 高雄市林園區漁港路100號旁邊 ＊11/4 晚上7:00 扮仙 ＊11/5 晚上6:00 扮仙 第2列 農曆11/11 國曆12/19 《范蠡獻西施》 鹽埕天后宮 (臺南市南區鹽埕路291巷15號」",
+    "link": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/DgFuantExzL",
+    "tags": [
+      "秀琴歌劇團"
+    ],
+    "endDate": "2027-01-03",
+    "sessions": [
+      {
+        "date": "2027-01-01",
+        "kind": "扮仙",
+        "time": "17:30"
+      },
+      {
+        "date": "2027-01-02",
+        "kind": "扮仙",
+        "time": "17:30"
+      },
+      {
+        "date": "2027-01-03",
+        "kind": "扮仙",
+        "time": "17:30"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270130-499c63a0",
+    "date": "2027-01-30",
+    "dateFormatted": "2027/01/30–2027/01/31",
+    "daysAway": 48,
+    "time": "1/30 10:30、1/30 14:30、1/31 10:30",
+    "troupe": "國立傳統藝術中心（臺灣戲曲中心）",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "小羊圍爐",
+    "category": "講座／體驗",
+    "badgeType": "lecture",
+    "verifyStatus": "verified",
+    "verifyLabel": "🎫 OPENTIX 售票頁（程式比對頁面資料）",
+    "location": "臺灣戲曲中心臺灣音樂館B1視聽室（臺北市 士林區文林路751號）",
+    "region": "北部",
+    "status": "依售票頁資料；未列事項請查售票頁",
+    "description": "依 OPENTIX 售票頁：「節目：小羊圍爐｜2027臺灣戲曲中心年節活動\n主辦：國立傳統藝術中心（臺灣戲曲中心）\n售票：OPENTIX 售票頁\n票價：0元～300元\n場次：2027-01-30 10:30｜地點：臺灣戲曲中心臺灣音樂館B1視聽室（臺北市 士林區文林路751號）\n場次：2027-01-30 14:30｜地點：臺灣戲曲中心臺灣音樂館B1視聽室（臺北市 士林區文林路751號）\n場次：2027-01-31 10:30」",
+    "link": "https://www.opentix.life/event/2121084985763876864",
+    "sourceUrl": "https://www.opentix.life/event/2121084985763876864",
+    "tags": [
+      "國立傳統藝術中心（臺灣戲曲中心）"
+    ],
+    "endDate": "2027-01-31",
+    "sessions": [
+      {
+        "date": "2027-01-30",
+        "kind": "其他",
+        "time": "10:30"
+      },
+      {
+        "date": "2027-01-30",
+        "kind": "其他",
+        "time": "14:30"
+      },
+      {
+        "date": "2027-01-31",
+        "kind": "其他",
+        "time": "10:30"
       }
     ]
   }
