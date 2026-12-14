@@ -79,7 +79,10 @@ def parse_event_page(page_html):
     organizers = [o.get("name") for o in (first.get("organizer") or []) if isinstance(o, dict) and o.get("name")]
     offers = first.get("offers") or {}
     prices = [offers.get(k) for k in ("lowPrice", "highPrice", "price") if isinstance(offers, dict) and offers.get(k) not in (None, "")]
+    meta = re.search(r'<meta[^>]*name="keywords"[^>]*content="([^"]*)"', page_html)
+    keywords = [k.strip() for k in html.unescape(meta.group(1)).split(",") if k.strip()] if meta else []
     return {
+        "keywords": keywords,
         "prices": prices,
         "name": html.unescape(first.get("name") or ""),
         "description": html.unescape(re.sub(r"&nbsp;|\s+", " ", first.get("description") or "")).strip(),
@@ -88,11 +91,19 @@ def parse_event_page(page_html):
     }
 
 
+TROUPE_WORDS = re.compile(r"(劇團|戲團|歌劇|掌中|劇坊|戲劇|戲班)")
+
+
 def opentix_text(info):
     """把 JSON-LD 攤平成可引用的正文（add_card 以此比對原文）"""
     lines = [f"節目：{info['name']}", f"主辦：{'、'.join(info['organizers']) or '未列'}", "售票：OPENTIX 售票頁"]
     if info.get("prices"):
         lines.append("票價：" + "～".join(f"{p}元" for p in dict.fromkeys(info["prices"])))
+    # OPENTIX 的簡介會截斷，劇團名常只留在頁面關鍵字；正文沒有才補，緊貼場次列讓引文能連續引用
+    body = " ".join([info["name"], info["description"], *info["organizers"]])
+    troupes = [k for k in info.get("keywords") or [] if TROUPE_WORDS.search(k) and k not in body]
+    if troupes:
+        lines.append(f"頁面關鍵字（演出團隊）：{'、'.join(troupes)}")
     for s in info["sessions"]:
         start = (s.get("start") or "").replace("T", " ")[:16]
         lines.append(f"場次：{start}｜地點：{s.get('place') or '未列'}（{s.get('address') or '未列'}）")
@@ -110,7 +121,9 @@ def collect_opentix(cache_path, fetch=http_get, max_pages=800, delay=0.4, today=
     cache = read_json(cache_path, {}) or {}
     sitemap = parse_sitemap(fetch(OPENTIX_SITEMAP))
     changed = [eid for eid, lastmod in sitemap.items()
-               if cache.get(eid, {}).get("lastmod") != lastmod or cache[eid].get("rules") != OPENTIX_RULES]
+               if cache.get(eid, {}).get("lastmod") != lastmod or cache[eid].get("rules") != OPENTIX_RULES
+               # 戲曲節目的舊快取沒存關鍵字的要重抓一次
+               or (cache[eid].get("info") and "keywords" not in cache[eid]["info"])]
     # 沒抓過的先抓，其次抓最久沒更新的；照 sitemap 順序取會讓排在後面的永遠輪不到（2026-12-13 有 184 個從沒抓過）
     changed.sort(key=lambda e: (e in cache, cache.get(e, {}).get("fetchedAt", "")))
     stats = {"sitemapEvents": len(sitemap), "changed": len(changed), "fetched": 0, "errors": 0, "related": 0, "deferred": 0}

@@ -20,6 +20,7 @@ import add_card  # noqa: E402
 import patrol  # noqa: E402
 import patrol_progress  # noqa: E402
 from patrol_v2 import apply as apply_mod  # noqa: E402
+from patrol_v2 import sources  # noqa: E402
 from patrol_v2 import evidence, preflight, publish, state  # noqa: E402
 from patrol_v2.common import TPE, text_revision  # noqa: E402
 from patrol_v2.validate import validate_batch  # noqa: E402
@@ -632,3 +633,20 @@ class CaseVerify(unittest.TestCase):
         res = verify_mod.process([v], self.cand(), [], date(2026, 11, 3), fetch=lambda url: page)
         self.assertEqual(len(res["accepted"]), 2, res)
         self.assertIn("1 場未過", res["unverified"][0]["detail"])
+
+
+class CaseOpentixTroupeKeyword(unittest.TestCase):
+    """2026-12-15：簡介截在「演出團」，劇團名只在頁面關鍵字，卡片因 troupe-not-in-quote 被拒"""
+
+    def test_troupe_from_keywords_added_next_to_sessions(self):
+        page = ('<meta data-n-head="ssr" data-hid="keywords" name="keywords" content="全樂閣木偶劇團,俠虎征途,布袋戲">'
+                '<script type="application/ld+json">{"@type":"Event","name":"《俠虎征途》","description":"布袋戲盛宴。演出團",'
+                '"organizer":[{"@type":"Organization","name":"屏東縣政府"}],"startDate":"2027-01-23T19:30:00",'
+                '"location":{"@type":"Place","name":"恆春文化中心","address":{"addressLocality":"屏東縣"}}}</script>')
+        lines = sources.opentix_text(sources.parse_event_page(page)).split("\n")
+        i = next(n for n, line in enumerate(lines) if line.startswith("場次："))
+        self.assertEqual(lines[i - 1], "頁面關鍵字（演出團隊）：全樂閣木偶劇團")
+
+    def test_no_extra_line_when_troupe_already_in_text(self):
+        info = {"name": "元泰劇坊《濁世金蓮》", "description": "", "organizers": [], "sessions": [], "keywords": ["元泰劇坊", "戲曲"]}
+        self.assertNotIn("頁面關鍵字", sources.opentix_text(info))
