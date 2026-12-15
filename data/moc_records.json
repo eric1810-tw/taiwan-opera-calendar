@@ -1,45 +1,7 @@
 {
-  "fetchedAt": "2026-12-14T18:24:05+08:00",
-  "total": 1093,
+  "fetchedAt": "2026-12-16T00:22:01+08:00",
+  "total": 1096,
   "records": [
-    {
-      "version": "1.4",
-      "UID": "69fa478a26b3243414ccc5c1",
-      "title": "【特展】 「請戲-布袋戲一條街」特展",
-      "category": "6",
-      "showInfo": [
-        {
-          "time": "2026/03/10 09:00:00",
-          "location": "臺北市大同區迪化街1段21號",
-          "locationName": "臺北市藝文推廣處-大稻埕戲苑",
-          "onSales": "N",
-          "price": "",
-          "latitude": null,
-          "longitude": null,
-          "endTime": "2026/12/15 17:00:00"
-        }
-      ],
-      "showUnit": "(中華民國)臺北市藝文推廣處",
-      "discountInfo": "",
-      "descriptionFilterHtml": "十九世紀末，大稻埕商業與藝文活動興盛，聚集許多戲院、劇場，也被稱為「戲窟」。北段的涼州街也因南北貨批發，又鄰近富廟與小吃，日治時期開始就吸引布袋戲團與北管軒社在這裡聚集。1950年代，布袋戲團跟涼州街周邊店家會合作設立聯絡處，讓涼州街成為「布袋戲街」，形成集結商家、軒社與民眾的文化生活圈。本次特展透過介紹當時在涼州街的布袋戲團「亦宛然」、「小西園」、「哈哈笑」等代表性劇團，伴隨民眾重溫布袋戲即日常的生活場景，也展現大稻埕戲苑推動傳統戲曲與在地文化的使命。\r\n",
-      "imageUrl": "",
-      "masterUnit": [
-        "臺北市藝文推廣處"
-      ],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [
-        "(策劃)八識文創發展工作室"
-      ],
-      "webSales": "",
-      "sourceWebPromote": "",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "全國藝文活動資訊系統",
-      "startDate": "2026/03/10",
-      "endDate": "2026/12/15",
-      "hitRate": 119
-    },
     {
       "version": "1.4",
       "UID": "6a5125ff26b32427d0604198",
@@ -146,7 +108,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 93
+      "hitRate": 95
     },
     {
       "version": "1.4",
@@ -244,7 +206,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/26",
       "endDate": "2026/12/27",
-      "hitRate": 5
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -283,7 +245,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 77
+      "hitRate": 80
     },
     {
       "version": "1.4",
@@ -319,7 +281,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 35
+      "hitRate": 37
     },
     {
       "version": "1.4",
@@ -355,7 +317,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 177
+      "hitRate": 184
     },
     {
       "version": "1.4",
@@ -391,7 +353,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 25
+      "hitRate": 26
     },
     {
       "version": "1.4",
@@ -531,7 +493,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 4
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -565,7 +527,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/10",
       "endDate": "2027/01/10",
-      "hitRate": 5
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -599,7 +561,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/16",
       "endDate": "2027/01/16",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -635,7 +597,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 29
+      "hitRate": 33
     },
     {
       "version": "1.4",
