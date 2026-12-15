@@ -1297,5 +1297,36 @@
         "time": "19:00"
       }
     ]
+  },
+  {
+    "id": "auto-20270123-d7522e19",
+    "date": "2027-01-23",
+    "dateFormatted": "2027/01/23",
+    "daysAway": 38,
+    "time": "1/23 19:30 正戲",
+    "troupe": "全樂閣木偶劇團",
+    "genre": "布袋戲",
+    "artist": "未公布",
+    "title": "《俠虎征途》",
+    "category": "售票演出",
+    "badgeType": "ticket",
+    "verifyStatus": "verified",
+    "verifyLabel": "🎫 OPENTIX 售票頁（程式比對頁面資料）",
+    "location": "恆春文化中心劇場館表演廳（屏東縣 恆春鎮東門路1巷18號1樓）",
+    "region": "南部",
+    "status": "依售票頁資料；未列事項請查售票頁",
+    "description": "依 OPENTIX 售票頁：「節目：武俠新篇章《俠虎征途》\n主辦：屏東縣政府、財團法人屏東縣文化基金會恆春文化中心\n售票：OPENTIX 售票頁\n票價：200元\n頁面關鍵字（演出團隊）：全樂閣木偶劇團\n場次：2027-01-23 19:30｜地點：恆春文化中心劇場館表演廳（屏東縣 恆春鎮東門路1巷18號1樓）」",
+    "link": "https://www.opentix.life/event/2127365738163011585",
+    "sourceUrl": "https://www.opentix.life/event/2127365738163011585",
+    "tags": [
+      "全樂閣木偶劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2027-01-23",
+        "kind": "正戲",
+        "time": "19:30"
+      }
+    ]
   }
 ]

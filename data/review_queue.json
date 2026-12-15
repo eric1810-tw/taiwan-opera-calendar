@@ -1536,5 +1536,35 @@
       "troupe-not-in-quote"
     ],
     "rejectedAt": "2026-12-15T03:34:50+08:00"
+  },
+  {
+    "postKey": "threads:yuzhongluo:DgGCMHkEl8q",
+    "postUrl": "https://www.threads.com/@yuzhongluo/post/DgGCMHkEl8q",
+    "proposal": {
+      "source": "threads:yuzhongluo",
+      "postKey": "threads:yuzhongluo:DgGCMHkEl8q",
+      "postUrl": "https://www.threads.com/@yuzhongluo/post/DgGCMHkEl8q",
+      "quote": "4/15 農曆3/9 四 秀琴歌劇團 《盤絲洞》 19:00-21:30 展演地點：保安宮庭園（台北市大同區哈密街61號）",
+      "troupe": "秀琴歌劇團",
+      "title": "《盤絲洞》",
+      "location": "保安宮庭園（台北市大同區哈密街61號）",
+      "genre": "歌仔戲",
+      "artist": "未公布",
+      "badgeType": "temple",
+      "sessions": [
+        {
+          "date": "2027-04-15",
+          "kind": "正戲",
+          "time": "19:00"
+        }
+      ],
+      "date": "2027-04-15",
+      "time": "4/15 19:00 正戲",
+      "dateFormatted": "2027/04/15"
+    },
+    "reasons": [
+      "quote-not-in-post"
+    ],
+    "rejectedAt": "2026-12-16T03:38:10+08:00"
   }
 ]
