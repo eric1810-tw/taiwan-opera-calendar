@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-16T00:22:01+08:00",
-  "total": 1096,
+  "fetchedAt": "2026-12-16T18:02:19+08:00",
+  "total": 1119,
   "records": [
     {
       "version": "1.4",
@@ -108,7 +108,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/19",
       "endDate": "2026/12/20",
-      "hitRate": 95
+      "hitRate": 98
     },
     {
       "version": "1.4",
@@ -162,7 +162,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2026/12/18",
       "endDate": "2026/12/20",
-      "hitRate": 21
+      "hitRate": 22
     },
     {
       "version": "1.4",
@@ -245,7 +245,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 80
+      "hitRate": 82
     },
     {
       "version": "1.4",
@@ -281,7 +281,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 37
+      "hitRate": 38
     },
     {
       "version": "1.4",
@@ -317,7 +317,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 184
+      "hitRate": 191
     },
     {
       "version": "1.4",
@@ -353,7 +353,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 26
+      "hitRate": 27
     },
     {
       "version": "1.4",
@@ -493,7 +493,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 5
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -561,7 +561,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/16",
       "endDate": "2027/01/16",
-      "hitRate": 3
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -597,7 +597,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 33
+      "hitRate": 36
     },
     {
       "version": "1.4",
@@ -642,6 +642,114 @@
       "startDate": "2027/04/24",
       "endDate": "2027/04/25",
       "hitRate": 4
+    },
+    {
+      "version": "1.4",
+      "UID": "6b21748326b3246558cc511a",
+      "title": "2027臺灣戲曲藝術節：義興閣掌中劇團《天機總動員》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/05/22 14:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/22 16:00:00"
+        },
+        {
+          "time": "2027/05/22 19:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/22 21:00:00"
+        },
+        {
+          "time": "2027/05/23 14:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/23 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2130207288013201409",
+      "sourceWebPromote": "https://www.opentix.life/program/2130207288013201409",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/05/22",
+      "endDate": "2027/05/23",
+      "hitRate": 0
+    },
+    {
+      "version": "1.4",
+      "UID": "6b21748326b3246558cc511c",
+      "title": "2027臺灣戲曲藝術節：真快樂掌中劇團《入戲：1935》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/05/28 19:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/28 20:40:00"
+        },
+        {
+          "time": "2027/05/29 14:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/29 15:40:00"
+        },
+        {
+          "time": "2027/05/30 14:30:00",
+          "location": "臺北市士林區文林路751號",
+          "locationName": "臺灣戲曲中心小表演廳",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.1022766",
+          "longitude": "121.5197787",
+          "endTime": "2027/05/30 15:40:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2130574457984147456",
+      "sourceWebPromote": "https://www.opentix.life/program/2130574457984147456",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/05/28",
+      "endDate": "2027/05/30",
+      "hitRate": 0
     }
   ]
 }
