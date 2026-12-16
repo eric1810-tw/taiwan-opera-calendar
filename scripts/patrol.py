@@ -626,6 +626,7 @@ def add_items_to_run(st, extra):
         have.add(it["postKey"])
         item = {k: it.get(k) for k in ("source", "postKey", "url", "datetime", "text", "revision")}
         item["images"] = []
+        item["media"] = it.get("media") or []
         item["source"] = item["source"] or it["postKey"].rsplit(":", 1)[0]
         items.append(item)
         path = evidence_dir(st) / f"{item['source'].replace(':', '_')}.json"
@@ -653,6 +654,16 @@ def settle_far_future(st, check, results, verdicts):
         write_json(path, [e for e in read_json(path, []) or [] if far_key(e) not in done])
 
 
+def with_stored_images(e):
+    """暫存的遠期場次：把當時的海報與判讀紀錄一起帶回本輪，審查包與 add_card 才看得到原文"""
+    item = dict(e["item"])
+    readings = {r["sha256"]: r for r in e.get("imageReadings") or [] if r.get("sha256") and r.get("reading")}
+    files = {m["sha256"]: m.get("file") for m in item.get("images") or []}
+    item["media"] = [{"sha256": sha, "file": files.get(sha)} for sha in readings]
+    item["knownImageReadings"] = list(readings.values())
+    return item
+
+
 def far_future_pass(st, merged, schedule, day):
     """遠期場次（超過 120 天）存在 far_future.json；先前存的進入 120 天內，就用當時的原文重驗並併入本輪。
     非正式模式只讀正式檔、寫到本輪資料夾，不動正式檔。"""
@@ -672,7 +683,7 @@ def far_future_pass(st, merged, schedule, day):
             # 進入 120 天內、待寫入：原文帶進本輪（審查包和 add_card 才找得到），寫入成功才移出
             fk = far_key(e)
             keep.append({**e, "returned": True, "tries": e.get("tries", 0) + 1})
-            returned.append(e["item"])
+            returned.append(with_stored_images(e))
             res["accepted"] = [{**x, "farKey": fk} for x in res["accepted"]]
         for k in ("accepted", "confirmed", "needsCheck", "rejected", "expired"):
             merged[k].extend({**x, "fromFarFuture": True} for x in res[k])

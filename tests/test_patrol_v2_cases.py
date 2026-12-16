@@ -473,6 +473,35 @@ class CaseTriage(unittest.TestCase):
                 patrol.settle_far_future(st, {"accepted": [change]}, [{"changeId": "chg-001", "exit": 0}], {})
                 self.assertEqual(json.loads(path.read_text()), [])
 
+    def test_far_future_returns_with_poster_reading(self):
+        sha = "a" * 64
+        e = {"item": {"postKey": "threads:x:9", "url": "u", "text": "節目表", "source": "threads:x",
+                      "images": [{"sha256": sha, "file": "/tmp/p.webp"}], "knownImageReadings": []},
+             "imageReadings": [{"sha256": sha, "legible": True, "reading": "4/15 某劇團"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            st = mock.Mock(mode="production", dir=Path(tmp), run_id="r1")
+            with mock.patch.object(patrol, "EVIDENCE_DIR", Path(tmp) / "ev"):
+                patrol.add_items_to_run(st, [patrol.with_stored_images(e)])
+            post = json.loads((Path(tmp) / "ev" / "r1" / "threads_x.json").read_text())["posts"][0]
+            self.assertEqual(post["imageReadings"], [{"sha256": sha, "reading": "4/15 某劇團"}])
+            self.assertEqual(json.loads((Path(tmp) / "items.json").read_text())[0]["media"][0]["sha256"], sha)
+
+    def test_dot_date_needs_weekday(self):
+        day = date(2026, 12, 21)
+        self.assertTrue(patrol.add_card.match_date_in_quote(day, "鴻明歌劇團 12.21 (一) 17:00"))
+        self.assertTrue(patrol.add_card.match_date_in_quote(day, "12.21 星期一"))
+        self.assertFalse(patrol.add_card.match_date_in_quote(day, "版本 12.21 更新"))
+
+    def test_afternoon_show_time(self):
+        self.assertTrue(patrol.add_card.match_time_in_quote("15:00", "午戲 3:00 開演"))
+
+    def test_poster_header_venue_covers_listed_days(self):
+        from patrol_v2.validate import same_snippet
+        quote = "12.19 星期六（農11/11）－12.26 星期六（農11/18） 歸綏戲曲公園 第1格 12.19(六) 甲團 第2格 12.20(日) 乙團"
+        for day in ("2026-12-19", "2026-12-20"):
+            self.assertTrue(same_snippet({"location": "歸綏戲曲公園", "sessions": [{"date": day}]}, quote, {}))
+        self.assertFalse(same_snippet({"location": "歸綏戲曲公園", "sessions": [{"date": "2026-12-28"}]}, quote, {}))
+
     def test_far_but_quote_missing_date_stays_needs_check(self):
         it = item("threads:x:3", "某劇團 明年大戲 臺灣戲曲中心")
         far = {**self.ev(["2027-06-05"]), "quote": "某劇團 明年大戲 臺灣戲曲中心"}

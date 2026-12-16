@@ -73,6 +73,9 @@ def parse_date(date_str: str) -> date:
     return datetime.strptime(date_str[:10], "%Y-%m-%d").date()
 
 
+DOT_WEEKDAY = r"(?=\s*(?:[（(]\s*(?:週|周|星期)?\s*[一二三四五六日]\s*[）)]|(?:星期|週|周)\s*[一二三四五六日]))"
+
+
 def match_date_in_quote(target_date: date, quote: str, end_date: date = None) -> bool:
     """
     檢查 quote 中是否有對應 target_date（與 end_date，如有）的月份與日期。
@@ -90,6 +93,8 @@ def match_date_in_quote(target_date: date, quote: str, end_date: date = None) ->
             rf"(?<!\d){m}\s*月\s*0?{day}\s*日?",
             rf"(?<!\d)0{m}\s*月\s*0?{day}\s*日?",
         ]
+        # 「12.21 (一)」「12.19 星期六」：點號寫法要緊接星期才算日期
+        patterns.append(rf"(?<![\d.])0?{m}\.0?{day}{DOT_WEEKDAY}")
         if any(re.search(pat, q) for pat in patterns):
             return True
         # 連寫形式：例如 10月23、24日 或 10/23-24 或 10/23、24
@@ -193,6 +198,8 @@ def match_time_in_quote(time_str: str, quote: str) -> bool:
                 f"下午{h12}:{m:02d}",
                 f"夜戲{h12}:{m:02d}",
                 f"夜場{h12}:{m:02d}",
+                f"午戲{h12}:{m:02d}",
+                f"午場{h12}:{m:02d}",
             ])
             if m == 0:
                 candidates.extend([

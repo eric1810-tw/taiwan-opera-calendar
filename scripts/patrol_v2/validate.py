@@ -192,9 +192,19 @@ def relax_social(event, item, corpus):
     return ev
 
 
+LUNAR_NOTE = re.compile(r"[（(]\s*(?:農曆?|農历)[^）)]*[）)]")
+DOT_DATE = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})" + add_card.DOT_WEEKDAY
+                      + r"(?:\s*(?:[（(][^）)]{0,4}[）)]|(?:星期|週|周)\s*[一二三四五六日]))")
+
+
+def plain_dates(text):
+    """去掉農曆註記、把「12.19 星期六」改成 12/19，日期區間與各列日期才認得出來"""
+    return DOT_DATE.sub(r"\1/\2", LUNAR_NOTE.sub("", text))
+
+
 DATE_TOKEN = re.compile(
     r"(?<!\d)(?:\d{2,4}\s*[/／.\-年]\s*)?\d{1,2}\s*[/／月]\s*\d{1,2}\s*日?(?:\s*[（(][^）)]{0,4}[）)])?"
-    r"(?:\s*[~～\-–—至到、,，]\s*(?:\d{1,2}\s*[/／月]\s*)?\d{1,2}\s*日?(?:\s*[（(][^）)]{0,4}[）)])?)*")
+    r"(?:\s*[~～\-–—－至到、,，]\s*(?:\d{1,2}\s*[/／月]\s*)?\d{1,2}\s*日?(?:\s*[（(][^）)]{0,4}[）)])?)*")
 
 
 def page_venue(item):
@@ -205,7 +215,7 @@ def page_venue(item):
 
 def same_snippet(event, quote, item):
     """引用片段裡有每一場的日期，也有地點；引用好幾列（好幾個日期）時，地點要最靠近該場日期那一列"""
-    q = strip_pager(quote)
+    q = plain_dates(strip_pager(quote))
     days = []
     for s in event.get("sessions") or []:
         try:
