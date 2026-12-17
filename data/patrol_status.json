@@ -1,14 +1,14 @@
 {
-  "startedAt": "2026-12-17T03:11:15+08:00",
-  "lastAttemptAt": "2026-12-17T03:29:34+08:00",
+  "startedAt": "2026-12-18T07:06:13+08:00",
+  "lastAttemptAt": "2026-12-18T07:25:39+08:00",
   "status": "partial",
   "counts": {
-    "complete": 8,
-    "partial": 13,
+    "complete": 6,
+    "partial": 15,
     "failed": 0,
     "pending": 0,
     "total": 21
   },
-  "cardsAdded": 0,
+  "cardsAdded": 13,
   "cardsRemoved": 0
 }
