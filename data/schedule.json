@@ -1440,5 +1440,36 @@
         "time": "14:30"
       }
     ]
+  },
+  {
+    "id": "auto-20270419-25ca1660",
+    "date": "2027-04-19",
+    "dateFormatted": "2027/04/19",
+    "daysAway": 120,
+    "time": "4/19 19:00 正戲",
+    "troupe": "鴻明歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "一文錢",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "保安宮庭園（台北市大同區哈密街61號）",
+    "region": "北部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @yuzhongluo 2026-11-24 公告：「4/19 農曆3/13 一 鴻明歌劇團 一文錢 19:00-21:30 展演地點：保安宮庭園（台北市大同區哈密街61號）」",
+    "link": "https://www.threads.com/@yuzhongluo/post/DgGCMHkEl8q",
+    "sourceUrl": "https://www.threads.com/@yuzhongluo/post/DgGCMHkEl8q",
+    "tags": [
+      "鴻明歌劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2027-04-19",
+        "kind": "正戲",
+        "time": "19:00"
+      }
+    ]
   }
 ]
