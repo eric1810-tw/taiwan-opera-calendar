@@ -68,8 +68,8 @@ def corroboration_item(url, text):
 
 
 def process(verdicts, candidates_by_id, schedule, today, fetch=None):
-    """回傳 {"accepted": 變更提案, "confirmed": 佐證顯示卡片本來就對, "unverified": 查無佐證, "items": 新增的佐證來源}"""
-    out = {"accepted": [], "confirmed": [], "unverified": [], "items": []}
+    """回傳 {"accepted": 變更提案, "confirmed": 佐證顯示卡片本來就對, "unverified": 查無佐證, "farFuture": 成立但超過 120 天, "items": 新增的佐證來源}"""
+    out = {"accepted": [], "confirmed": [], "unverified": [], "farFuture": [], "items": []}
     fetch = fetch or fetch_page_text
     pages = {}
     answered = set()
@@ -114,7 +114,10 @@ def process(verdicts, candidates_by_id, schedule, today, fetch=None):
             out["items"].append(item)
         for c in res["confirmed"]:
             out["confirmed"].append({**base, "targetCardId": c["targetCardId"], "detail": url})
-        failed = [x for k in ("needsCheck", "rejected", "expired", "farFuture") for x in res[k]]
+        # 超過 120 天不是查無佐證：交給呼叫端存進遠期暫存
+        out["farFuture"].extend({**x, "verifiedFrom": {"verifyId": vid, "postKey": cand["postKey"], "url": cand.get("url")}}
+                                for x in res["farFuture"])
+        failed = [x for k in ("needsCheck", "rejected", "expired") for x in res[k]]
         if failed:
             why = ",".join(dict.fromkeys(filter(None, (x.get("reason") for x in failed))))
             out["unverified"].append({**base, "reason": "corroboration-failed-check", "detail": f"{url}：{len(failed)} 場未過（{why}）"})

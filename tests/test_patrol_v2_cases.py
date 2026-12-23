@@ -553,6 +553,35 @@ class CaseVerify(unittest.TestCase):
         self.assertEqual(res["accepted"], [])
         self.assertEqual(res["unverified"][0]["reason"], "corroboration-failed-check")
 
+    def test_confirmed_but_far_future_is_held_not_counted_unverified(self):
+        """2026-12-24《放羊記》：查證成立但超過 120 天，被記成查無佐證、沒進暫存，試滿 3 輪就永遠漏收"""
+        page = "《遠期戲》秀琴歌劇團 演出日期：2027年6月5日 14:30 地點：臺灣戲曲中心"
+        verdict = {"verifyId": "v-001", "result": "confirmed", "reason": "官網公告",
+                   "corroboration": {"url": "https://example.org/far", "quote": page},
+                   "event": {"action": "add", "targetCardId": None, "genre": "歌仔戲", "eventType": "演出",
+                             "troupe": "秀琴歌劇團", "title": "《遠期戲》", "location": "臺灣戲曲中心",
+                             "sessions": [{"date": "2027-06-05", "kind": "正戲", "time": "14:30"}]}}
+        res = self.run_process([verdict], page=page)
+        self.assertEqual((res["accepted"], res["unverified"], len(res["farFuture"])), ([], [], 1), res)
+        cand = self.cand()["v-001"]
+        with tempfile.TemporaryDirectory() as tmp:
+            st = mock.Mock(mode="production", dir=Path(tmp), run_id="r1",
+                           data={"unsettledKeys": {cand["postKey"]: 1}})
+            (Path(tmp) / "items.json").write_text(json.dumps([item(cand["postKey"], "原貼文")], ensure_ascii=False), encoding="utf-8")
+            store = mock.Mock()
+            path = Path(tmp) / "far_future.json"
+            with mock.patch.object(patrol, "FAR_FUTURE", path), mock.patch.object(patrol, "store_for", return_value=store):
+                check = {"farFuture": []}
+                patrol.hold_verified_far_future(st, check, res)
+                patrol.hold_verified_far_future(st, check, res)
+            held = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual((len(held), len(check["farFuture"])), (1, 1))
+            self.assertNotIn("item", check["farFuture"][0])
+            self.assertEqual(store.remember_judgment.call_args[0][1], cand["postKey"])
+            # 進入 120 天內用佐證頁原文重驗，成為變更
+            again = validate_batch({"items": [held[0]["item"]]}, {"dispositions": [held[0]["disposition"]]}, [], date(2027, 3, 1))
+            self.assertEqual(len(again["accepted"]), 1, again)
+
     def test_fetch_error_and_no_answer(self):
         from patrol_v2 import verify as verify_mod
 

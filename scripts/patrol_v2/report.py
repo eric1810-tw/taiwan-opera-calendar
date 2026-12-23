@@ -51,7 +51,7 @@ def write_report(st, work_root, progress_run):
                      ["來源", f"{len(counts)} 個：完整 {n['complete']}、部分 {n['partial']}、失敗 {n['failed']}、未讀 {n['pending']}"],
                      ["資料", f"送判讀 {stats.get('pack', {}).get('posts', 0)} 篇／圖 {stats.get('pack', {}).get('images', 0)} 張；"
                               f"變更提案 {len(check.get('accepted', []))}、確認一致 {len(check.get('confirmed', []))}、"
-                              f"送查證 {check.get('sentToVerify', len(check.get('needsCheck', [])))}（成立 {sum(1 for c in check.get('accepted', []) if c.get('verifiedFrom'))}、與卡相同 {len(check.get('verifiedSame', []))}、查無佐證不收 {len(check.get('unverified', []))}）、退回 {len(check.get('rejected', []))}、漏處置 {len(check.get('missing', []))}；"
+                              f"送查證 {check.get('sentToVerify', len(check.get('needsCheck', [])))}（成立 {sum(1 for c in check.get('accepted', []) if c.get('verifiedFrom')) + check.get('verifiedFar', 0)}、與卡相同 {len(check.get('verifiedSame', []))}、查無佐證不收 {len(check.get('unverified', []))}）、退回 {len(check.get('rejected', []))}、漏處置 {len(check.get('missing', []))}；"
                               f"已過期不收 {len(check.get('expired', []))}、遠期暫存 {len(check.get('farFuture', []))}"],
                      ["寫入", f"寫入 {sum(1 for r in applied if r.get('exit') == 0)}、add_card 拒絕 {sum(1 for r in applied if r.get('exit') not in (0, None))}、審查未通過 {sum(1 for r in applied if r.get('result') == 'held')}"],
                      ["發布", pub.get("state", "本模式不發布" if st.mode != "production" else "未執行")

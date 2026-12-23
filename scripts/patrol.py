@@ -549,6 +549,34 @@ def settle_judgments(st, check, results, verdicts):
     store.save()
 
 
+def hold_verified_far_future(st, check, res):
+    """查證成立但超過 120 天：存進遠期暫存；原貼文只差這些場次時記為已判讀，不再重送"""
+    far = res.get("farFuture") or []
+    if not far:
+        return
+    path = far_future_path(st)
+    held = read_json(path, []) or []
+    listed = check.setdefault("farFuture", [])
+    seen = {far_key(e) for e in held}
+    for e in far:
+        if far_key(e) not in seen:
+            seen.add(far_key(e))
+            held.append(e)
+            listed.append({k: v for k, v in e.items() if k not in ("item", "disposition", "imageReadings")})
+    write_json(path, held)
+    items = {i["postKey"]: i for i in read_json(st.dir / "items.json", [])}
+    store = store_for(st)
+    busy = {c["verifiedFrom"]["postKey"] for c in res["accepted"] if c.get("verifiedFrom")}
+    busy |= {u["postKey"] for u in res["unverified"]}
+    unsettled = st.data.get("unsettledKeys", {})
+    keys = [e["verifiedFrom"]["postKey"] for e in far]
+    for key in set(keys):
+        it = items.get(key)
+        if it and key not in busy and keys.count(key) >= unsettled.get(key, 0):
+            store.remember_judgment(it.get("revision") or ev_mod.EvidenceStore.revision_of(it), key, {"decision": "far-future"}, st.run_id)
+    store.save()
+
+
 def step_verify(st):
     """判讀後仍不能確定的項目交給質疑者找第二來源；程式重抓佐證頁面再驗，過了才成為變更提案"""
     check = read_json(st.dir / "check.json", {})
@@ -592,6 +620,8 @@ def step_verify(st):
     check["verifiedSame"] = res["confirmed"]
     check["unverified"] = res["unverified"]
     check["needsCheck"] = []
+    check["verifiedFar"] = len(res["farFuture"])
+    hold_verified_far_future(st, check, res)
     write_json(st.dir / "check.json", check)
     if res["items"]:
         items = read_json(st.dir / "items.json", [])
