@@ -4,11 +4,18 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "fix_cards.py"
-CARD = {"id": "a", "date": "2026-12-20", "dateFormatted": "2026/12/20", "daysAway": 7, "time": "未公布", "troupe": "文化部演出團隊",
+sys.path.insert(0, str(ROOT))
+from updater import taiwan_today  # noqa: E402
+
+# 日期一律相對今天：寫死的日期一過，卡片會被當成過期清掉（2026-12-21 起擋住每日更新器）
+FIRST = taiwan_today() + timedelta(days=7)
+SECOND = FIRST + timedelta(days=2)
+CARD = {"id": "a", "date": FIRST.isoformat(), "dateFormatted": FIRST.strftime("%Y/%m/%d"), "daysAway": 7, "time": "未公布", "troupe": "文化部演出團隊",
         "genre": "歌仔戲", "artist": "未公布", "title": "外台演出", "category": "預定演出", "badgeType": "plan",
         "verifyStatus": "community", "verifyLabel": "x", "location": "某宮", "region": "未分類", "status": "x",
         "description": "x", "link": "https://x", "sourceUrl": "https://x", "tags": []}
@@ -44,10 +51,10 @@ class FixCards(unittest.TestCase):
 
     def test_sessions_regenerate_dates_and_time(self):
         code, out = self.run_fix([{"id": "a", "action": "fix", "evidenceUrl": "https://e", "reason": "r",
-                                   "fields": {"sessions": [{"date": "2026-12-20", "kind": "正戲", "time": "19:30"},
-                                                           {"date": "2026-12-22", "kind": "正戲", "time": "14:30"}]}}])
+                                   "fields": {"sessions": [{"date": FIRST.isoformat(), "kind": "正戲", "time": "19:30"},
+                                                           {"date": SECOND.isoformat(), "kind": "正戲", "time": "14:30"}]}}])
         card = json.loads(self.schedule.read_text())[0]
-        self.assertEqual((card["endDate"], card["time"]), ("2026-12-22", "12/20 19:30 正戲、12/22 14:30 正戲"))
+        self.assertEqual((card["endDate"], card["time"]), (SECOND.isoformat(), f"{FIRST.month}/{FIRST.day} 19:30 正戲、{SECOND.month}/{SECOND.day} 14:30 正戲"))
 
     def test_missing_evidence_or_bad_field_is_rejected_without_writing(self):
         before = self.schedule.read_text()

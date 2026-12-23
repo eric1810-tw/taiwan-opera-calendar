@@ -199,7 +199,7 @@ class UpdaterTests(unittest.TestCase):
             self.assertTrue(metadata_path.exists())
 
     def test_fetch_latest_updates_writes_moc_records_when_records_sufficient(self):
-        """當文化部回傳筆數 >= 500 門檻時，原子寫入 data/moc_records.json，含 fetchedAt、total 與符合關鍵字的 records"""
+        """當文化部回傳筆數達門檻時，原子寫入 data/moc_records.json，含 fetchedAt、total 與符合關鍵字的 records"""
         with tempfile.TemporaryDirectory() as temp_dir:
             schedule_path = Path(temp_dir) / "schedule.json"
             metadata_path = Path(temp_dir) / "metadata.json"
@@ -226,6 +226,24 @@ class UpdaterTests(unittest.TestCase):
             # 只有符合關鍵字的歌仔戲大戲進入 records
             self.assertEqual(len(written["records"]), 260)
             self.assertEqual(written["records"][0]["title"], "歌仔戲大戲")
+
+    def test_fetch_latest_updates_accepts_year_end_feed_size(self):
+        """2026-12 文化部全量資料只剩約 438 筆（逐分類加總相符），仍要更新紀錄檔"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            tmp = Path(temp_dir)
+            schedule_path = tmp / "schedule.json"
+            schedule_path.write_text(json.dumps([copy.deepcopy(self.sample)], ensure_ascii=False), encoding="utf-8")
+            records = [{"title": "歌仔戲大戲", "masterUnit": "劇團A", "showInfo": []}] * 438
+            with patch.object(updater, "DATA_PATH", str(schedule_path)), \
+                    patch.object(updater, "METADATA_PATH", str(tmp / "metadata.json")), \
+                    patch.object(updater, "MOC_CANDIDATES_PATH", str(tmp / "moc.json")), \
+                    patch.object(updater, "MOC_RECORDS_PATH", str(tmp / "moc_records.json")), \
+                    patch.object(updater, "fetch_culture_events", return_value=records), \
+                    patch.object(updater, "taiwan_today", return_value=date(2026, 10, 19)), \
+                    patch.dict("os.environ", {}, clear=True), \
+                    patch("builtins.print"), patch("sys.stderr.write"):
+                updater.fetch_latest_updates()
+            self.assertEqual(json.loads((tmp / "moc_records.json").read_text(encoding="utf-8"))["total"], 438)
 
     def test_fetch_latest_updates_excludes_candidate_matching_curated_opentix_id(self):
         with tempfile.TemporaryDirectory() as temp_dir:

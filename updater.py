@@ -33,7 +33,8 @@ KEYWORDS = (
     "歌仔戲", "歌仔", "唸歌", "布袋戲", "布袋", "掌中戲", "掌中劇團",
     "偶戲", "偶劇", "傀儡"
 )
-MIN_CULTURE_RECORDS = 500
+# 2026-12 年底全量資料從約 1100 筆降到約 440 筆（逐分類加總相符，非截斷）；門檻只擋空回應或嚴重截斷
+MIN_CULTURE_RECORDS = 200
 TIMEOUT_SECONDS = 60
 MAX_ATTEMPTS = 2
 REQUIRED_FIELDS = {
