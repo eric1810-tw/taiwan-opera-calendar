@@ -1631,5 +1631,95 @@
       "artist-not-in-quote"
     ],
     "rejectedAt": "2026-12-20T10:37:37+08:00"
+  },
+  {
+    "postKey": "opentix:2133461426070020096",
+    "postUrl": "https://www.opentix.life/event/2133461426070020096",
+    "proposal": {
+      "source": "opentix:2133461426070020096",
+      "postKey": "opentix:2133461426070020096",
+      "postUrl": "https://www.opentix.life/event/2133461426070020096",
+      "quote": "節目：【掌中戲】臺北木偶劇團 《彭公案–大破龍虎山》\n主辦：臺北市藝文推廣處\n售票：OPENTIX 售票頁\n票價：100元\n場次：2027-03-13 14:00｜地點：大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "troupe": "臺北木偶劇團",
+      "title": "《彭公案–大破龍虎山》",
+      "location": "大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "genre": "布袋戲",
+      "artist": "吳聲杰",
+      "badgeType": "ticket",
+      "sessions": [
+        {
+          "date": "2027-03-13",
+          "kind": "正戲",
+          "time": "14:00"
+        }
+      ],
+      "date": "2027-03-13",
+      "time": "3/13 14:00 正戲",
+      "dateFormatted": "2027/03/13"
+    },
+    "reasons": [
+      "artist-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-25T03:35:18+08:00"
+  },
+  {
+    "postKey": "opentix:2133463067681988609",
+    "postUrl": "https://www.opentix.life/event/2133463067681988609",
+    "proposal": {
+      "source": "opentix:2133463067681988609",
+      "postKey": "opentix:2133463067681988609",
+      "postUrl": "https://www.opentix.life/event/2133463067681988609",
+      "quote": "節目：【親子布袋戲】戲偶子劇團《把戲》\n主辦：臺北市藝文推廣處\n售票：OPENTIX 售票頁\n票價：100元\n頁面關鍵字（演出團隊）：掌中戲\n場次：2027-03-27 14:00｜地點：大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "troupe": "戲偶子劇團",
+      "title": "《把戲》",
+      "location": "大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "genre": "布袋戲",
+      "artist": "邱豐榮",
+      "badgeType": "ticket",
+      "sessions": [
+        {
+          "date": "2027-03-27",
+          "kind": "正戲",
+          "time": "14:00"
+        }
+      ],
+      "date": "2027-03-27",
+      "time": "3/27 14:00 正戲",
+      "dateFormatted": "2027/03/27"
+    },
+    "reasons": [
+      "artist-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-25T03:35:19+08:00"
+  },
+  {
+    "postKey": "opentix:2133472198595813376",
+    "postUrl": "https://www.opentix.life/event/2133472198595813376",
+    "proposal": {
+      "source": "opentix:2133472198595813376",
+      "postKey": "opentix:2133472198595813376",
+      "postUrl": "https://www.opentix.life/event/2133472198595813376",
+      "quote": "節目：【掌中戲】逸蘭軒掌中劇團《白菊花偷國寶》\n主辦：臺北市藝文推廣處\n售票：OPENTIX 售票頁\n票價：100元\n場次：2027-04-24 14:00｜地點：大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "troupe": "逸蘭軒掌中劇團",
+      "title": "《白菊花偷國寶》",
+      "location": "大稻埕戲苑曲藝場（臺北市 大同區迪化街一段21號8樓）",
+      "genre": "布袋戲",
+      "artist": "鍾逸彥",
+      "badgeType": "ticket",
+      "sessions": [
+        {
+          "date": "2027-04-24",
+          "kind": "正戲",
+          "time": "14:00"
+        }
+      ],
+      "date": "2027-04-24",
+      "time": "4/24 14:00 正戲",
+      "dateFormatted": "2027/04/24"
+    },
+    "reasons": [
+      "artist-not-in-quote"
+    ],
+    "rejectedAt": "2026-12-25T03:35:19+08:00"
   }
 ]
