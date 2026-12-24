@@ -282,8 +282,9 @@ def collect_moc(records_path, now_dt, keyword_filter=None):
     except Exception:
         problems.append("moc_records 沒有有效 fetchedAt")
     total = data.get("total") if isinstance(data, dict) else None
-    if not isinstance(total, int) or total < 500:
-        problems.append(f"文化部總筆數 {total} 低於 500 門檻")
+    # 門檻與 updater.MIN_CULTURE_RECORDS 一致：只擋空回應或嚴重截斷
+    if not isinstance(total, int) or total < 200:
+        problems.append(f"文化部總筆數 {total} 低於 200 門檻")
     items = []
     seen = set()
 

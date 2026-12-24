@@ -404,6 +404,16 @@ class CaseRevisionStable(unittest.TestCase):
             self.assertEqual(len(items), 1)
             self.assertIn("主辦：陳錫煌傳統掌中劇團", items[0]["text"])
 
+    def test_moc_threshold_matches_updater(self):
+        import updater
+        from patrol_v2 import sources
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "moc.json"
+            for total, flagged in ((updater.MIN_CULTURE_RECORDS, False), (updater.MIN_CULTURE_RECORDS - 1, True)):
+                path.write_text(json.dumps({"fetchedAt": "2026-10-25T09:00:00+08:00", "total": total, "records": []}), encoding="utf-8")
+                _, info = sources.collect_moc(path, datetime(2026, 10, 25, 10, tzinfo=TPE))
+                self.assertEqual("低於" in json.dumps(info, ensure_ascii=False), flagged, info)
+
 
 class CaseMissedRun(unittest.TestCase):
     def test_missed_previous_day_detected(self):
