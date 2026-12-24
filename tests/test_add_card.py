@@ -327,6 +327,26 @@ class TestAddCard(unittest.TestCase):
         card = next(c for c in json.loads(self.schedule_path.read_text(encoding="utf-8")) if c["id"] == out["id"])
         self.assertEqual(card["badgeType"], "plan")
 
+    def test_opentix_artist_elsewhere_on_page(self):
+        """OPENTIX 單一節目頁：主演在頁面上但不在引文 → 照收；頁面沒有的主演 → 拒絕"""
+        post_url = "https://www.opentix.life/event/1"
+        quote = "節目：臺北木偶劇團 《彭公案》 場次：2026-10-25 14:00｜地點：大稻埕戲苑"
+        self.evidence_dir.joinpath("opentix_1.json").write_text(json.dumps({
+            "posts": [{"postKey": "opentix:1", "permalink": post_url, "datetime": "2026-10-19T10:00:00+08:00", "text": quote + " 領銜主演：吳聲杰"}]
+        }, ensure_ascii=False), encoding="utf-8")
+        prop = {"source": "opentix:1", "postKey": "opentix:1", "postUrl": post_url, "quote": quote,
+                "date": "2026-10-25", "time": "14:00", "troupe": "臺北木偶劇團", "title": "《彭公案》",
+                "location": "大稻埕戲苑", "genre": "布袋戲", "badgeType": "ticket"}
+        prop_file = self.base_dir / "prop.json"
+
+        prop_file.write_text(json.dumps({**prop, "artist": "孫翠鳳"}, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cmd(["--proposal", str(prop_file), "--evidence-dir", str(self.evidence_dir)])
+        self.assertIn("artist-not-in-quote", out.get("reasons", []))
+
+        prop_file.write_text(json.dumps({**prop, "artist": "吳聲杰"}, ensure_ascii=False), encoding="utf-8")
+        code, out = self.run_cmd(["--proposal", str(prop_file), "--evidence-dir", str(self.evidence_dir)])
+        self.assertEqual(out.get("result"), "added", out)
+
     def test_11_from_moc_multiple_venues(self):
         """11. --from-moc mock 一筆有 3 個場館的紀錄（唐美雲《南都幽靈夜譚》的型態）→ 產出 3 張卡，各自的場館與日期正確"""
         mock_records = [

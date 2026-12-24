@@ -557,7 +557,9 @@ def validate_proposal_common(proposal: dict, post: dict, schedule: list, today: 
 
     # 7a. 主演檢查
     artist = proposal.get("artist", "未公布")
-    if not (artist in norm_quote or artist == troupe or any(k in artist for k in UNSPECIFIED_KEYWORDS)):
+    # OPENTIX 是單一節目頁：主演寫在頁面任何一處都算原文有（2026-12-25：引文沒含主演行就整筆被擋）
+    single_page = str(proposal.get("postKey", "")).startswith("opentix:") and artist in norm_text
+    if not (artist in norm_quote or single_page or artist == troupe or any(k in artist for k in UNSPECIFIED_KEYWORDS)):
         reasons.append("artist-not-in-quote")
 
     # 7b. 類型：整篇原文寫得出才用 free／ticket，否則降成 plan；不因類型退件
