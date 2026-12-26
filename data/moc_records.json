@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-25T10:52:03+08:00",
-  "total": 451,
+  "fetchedAt": "2026-12-26T10:42:56+08:00",
+  "total": 449,
   "records": [
     {
       "version": "1.4",
@@ -39,7 +39,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 115
+      "hitRate": 125
     },
     {
       "version": "1.4",
@@ -75,7 +75,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 55
+      "hitRate": 66
     },
     {
       "version": "1.4",
@@ -111,7 +111,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 271
+      "hitRate": 290
     },
     {
       "version": "1.4",
@@ -147,7 +147,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 40
+      "hitRate": 44
     },
     {
       "version": "1.4",
@@ -183,7 +183,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 25
+      "hitRate": 33
     },
     {
       "version": "1.4",
@@ -219,7 +219,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 28
+      "hitRate": 35
     },
     {
       "version": "1.4",
@@ -255,7 +255,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 81
+      "hitRate": 98
     }
   ]
 }
