@@ -726,6 +726,11 @@ def handle_proposal(args, today: date):
         card["verifyLabel"] = "🏛️ 官方網站／售票頁公告（程式比對頁面文字）"
         card["description"] = f"依官方網站／售票頁：「{quote_clip}」"
         card["status"] = "依官方頁面資料；未列事項請查原頁面"
+    if source_id == "verify":
+        # 查證階段重抓的佐證頁面，不是社群帳號；"verify" 是內部代號，不能寫上網站
+        card["verifyLabel"] = "🔎 查證頁面公告（程式比對原文）"
+        card["description"] = f"依查證頁面公告：「{quote_clip}」"
+        card["status"] = "依查證頁面資料；未列事項請查原頁面"
     if proposal.get("sessions"):
         card["sessions"] = proposal["sessions"]
         if proposal.get("noShowDates"):

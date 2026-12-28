@@ -161,6 +161,31 @@ class Region(unittest.TestCase):
         self.assertEqual(updater.infer_region("南化區"), "南部")
         self.assertEqual(updater.infer_region("灣裡五行代天宮"), "南部")
         self.assertEqual(updater.infer_region("某某宮"), "未分類")
+        self.assertEqual(updater.infer_region("保安宮庭園"), "北部")
+        self.assertEqual(updater.infer_region("台南市保安宮庭園"), "南部")
+
+    def test_verify_source_card_wording(self):
+        """查證頁面建的卡片，網站文字不能出現內部代號 verify"""
+        import subprocess
+        quote = "2027-04-27 3/21 二 昇平五州園 穆桂英之降龍木 19:00~21:30 保安宮庭園"
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "ev").mkdir()
+            (d / "ev" / "verify.json").write_text(json.dumps({"posts": [{"postKey": "verify:1", "url": "https://x/1", "text": quote}]}, ensure_ascii=False))
+            (d / "s.json").write_text("[]")
+            prop = {"source": "verify", "postKey": "verify:1", "postUrl": "https://x/1", "social": True, "quote": quote,
+                    "troupe": "昇平五州園", "title": "穆桂英之降龍木", "location": "保安宮庭園", "genre": "布袋戲", "artist": "未公布",
+                    "badgeType": "temple", "sessions": [{"date": "2027-04-27", "kind": "正戲", "time": "19:00"}]}
+            (d / "p.json").write_text(json.dumps(prop, ensure_ascii=False))
+            res = subprocess.run([sys.executable, str(ROOT / "scripts/add_card.py"), "--proposal", str(d / "p.json"),
+                                  "--evidence-dir", str(d / "ev"), "--schedule", str(d / "s.json"), "--review-queue", str(d / "q.json"),
+                                  "--cancelled", str(d / "c.jsonl"), "--facebook-accounts", str(d / "fb.json"), "--today", "2026-12-29"],
+                                 capture_output=True, text=True)
+            cards = json.loads((d / "s.json").read_text())
+            self.assertTrue(cards, res.stdout)
+            self.assertEqual(cards[0]["region"], "北部")
+            self.assertTrue(cards[0]["description"].startswith("依查證頁面公告："), cards[0]["description"])
+            self.assertNotIn("verify ", cards[0]["description"])
 
 
 class SecondReviewFixes(unittest.TestCase):
