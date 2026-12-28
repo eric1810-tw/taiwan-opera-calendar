@@ -1,5 +1,32 @@
 [
   {
+    "id": "moc-20270109-b97a9d9301",
+    "date": "2027-01-09",
+    "dateFormatted": "2027/01/09",
+    "daysAway": 0,
+    "time": "2027/01/09 14:00:00",
+    "troupe": "文化部開放資料候選",
+    "genre": "歌仔戲",
+    "artist": "待查官方公告",
+    "title": "三王京彩會名伶 安捷盛會-京、豫、歌仔戲之公益匯演",
+    "category": "文化部 Open Data 候選（待人工核實）",
+    "badgeType": "plan",
+    "verifyStatus": "pending",
+    "verifyLabel": "⏳ 自動發現・待人工核實",
+    "location": "大稻埕戲苑",
+    "region": "北部",
+    "status": "待人工核實",
+    "description": "由文化部公開資料關鍵字找到；發布前請人工核對劇種、主辦單位、日期與場地。",
+    "link": "https://www.opentix.life/program/2118224839110914049",
+    "linkLabel": "來源資訊（待核實）",
+    "sourceUrl": "https://www.opentix.life/program/2118224839110914049",
+    "tags": [
+      "自動發現候選",
+      "歌仔戲"
+    ],
+    "matchedIn": "title/unit"
+  },
+  {
     "id": "moc-20270101-e7a4fdae35",
     "date": "2027-01-01",
     "dateFormatted": "2027/01/01",
@@ -20,6 +47,60 @@
     "link": "https://cloud.culture.tw/",
     "linkLabel": "來源資訊（待核實）",
     "sourceUrl": "https://cloud.culture.tw/",
+    "tags": [
+      "自動發現候選",
+      "布袋戲"
+    ],
+    "matchedIn": "title/unit"
+  },
+  {
+    "id": "moc-20270312-f1b7777544",
+    "date": "2027-03-12",
+    "dateFormatted": "2027/03/12",
+    "daysAway": 0,
+    "time": "2027/03/12 19:30:00",
+    "troupe": "文化部開放資料候選",
+    "genre": "布袋戲",
+    "artist": "待查官方公告",
+    "title": "臺日志怪偶戲《蓬萊歸舟》",
+    "category": "文化部 Open Data 候選（待人工核實）",
+    "badgeType": "plan",
+    "verifyStatus": "pending",
+    "verifyLabel": "⏳ 自動發現・待人工核實",
+    "location": "牯嶺街小劇場一樓實驗劇場",
+    "region": "北部",
+    "status": "待人工核實",
+    "description": "由文化部公開資料關鍵字找到；發布前請人工核對劇種、主辦單位、日期與場地。",
+    "link": "https://www.opentix.life/program/2132750743720079361",
+    "linkLabel": "來源資訊（待核實）",
+    "sourceUrl": "https://www.opentix.life/program/2132750743720079361",
+    "tags": [
+      "自動發現候選",
+      "布袋戲"
+    ],
+    "matchedIn": "title/unit"
+  },
+  {
+    "id": "moc-20270313-9ee09354e3",
+    "date": "2027-03-13",
+    "dateFormatted": "2027/03/13",
+    "daysAway": 0,
+    "time": "2027/03/13 14:30:00",
+    "troupe": "文化部開放資料候選",
+    "genre": "布袋戲",
+    "artist": "待查官方公告",
+    "title": "臺日志怪偶戲《蓬萊歸舟》",
+    "category": "文化部 Open Data 候選（待人工核實）",
+    "badgeType": "plan",
+    "verifyStatus": "pending",
+    "verifyLabel": "⏳ 自動發現・待人工核實",
+    "location": "牯嶺街小劇場一樓實驗劇場",
+    "region": "北部",
+    "status": "待人工核實",
+    "description": "由文化部公開資料關鍵字找到；發布前請人工核對劇種、主辦單位、日期與場地。",
+    "link": "https://www.opentix.life/program/2132750743720079361",
+    "linkLabel": "來源資訊（待核實）",
+    "sourceUrl": "https://www.opentix.life/program/2132750743720079361",
     "tags": [
       "自動發現候選",
       "布袋戲"
