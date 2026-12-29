@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-28T10:36:06+08:00",
-  "total": 1033,
+  "fetchedAt": "2026-12-29T12:31:32+08:00",
+  "total": 1028,
   "records": [
     {
       "version": "1.4",
@@ -24,8 +24,8 @@
       "descriptionFilterHtml": "土地公祭祀活動及慶典科儀，除了日常性的固定祭祀，較為人熟知的有做牙、中元普渡等，本展間展示慶典科儀使用的祭祀用品、南北管演奏樂器、重要儀式中的三獻禮，道教信仰相關產業物品展示如製香、道袍，另有布袋戲及歌仔戲台提供民眾體驗、認識民間謝神文化。",
       "imageUrl": "",
       "masterUnit": [
-        "桃園市政府文化局",
-        "財團法人桃園市文化基金會"
+        "財團法人桃園市文化基金會",
+        "桃園市政府文化局"
       ],
       "subUnit": [],
       "supportUnit": [],
@@ -39,7 +39,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 132
+      "hitRate": 134
     },
     {
       "version": "1.4",
@@ -75,7 +75,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 74
+      "hitRate": 75
     },
     {
       "version": "1.4",
@@ -111,7 +111,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 321
+      "hitRate": 331
     },
     {
       "version": "1.4",
@@ -147,7 +147,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 47
+      "hitRate": 49
     },
     {
       "version": "1.4",
@@ -183,7 +183,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 39
+      "hitRate": 40
     },
     {
       "version": "1.4",
@@ -219,7 +219,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 38
+      "hitRate": 39
     },
     {
       "version": "1.4",
@@ -253,7 +253,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -287,7 +287,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 9
+      "hitRate": 10
     },
     {
       "version": "1.4",
@@ -355,7 +355,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/16",
       "endDate": "2027/01/16",
-      "hitRate": 9
+      "hitRate": 10
     },
     {
       "version": "1.4",
@@ -391,7 +391,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 118
+      "hitRate": 129
     },
     {
       "version": "1.4",
@@ -435,7 +435,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/12",
       "endDate": "2027/03/13",
-      "hitRate": 0
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -469,7 +469,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/13",
       "endDate": "2027/03/13",
-      "hitRate": 1
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -503,7 +503,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/27",
       "endDate": "2027/03/27",
-      "hitRate": 1
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -537,7 +537,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/04/24",
       "endDate": "2027/04/24",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -615,7 +615,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/08",
       "endDate": "2027/05/08",
-      "hitRate": 1
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -649,7 +649,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/22",
       "endDate": "2027/05/22",
-      "hitRate": 1
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -703,7 +703,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/22",
       "endDate": "2027/05/23",
-      "hitRate": 5
+      "hitRate": 8
     },
     {
       "version": "1.4",
@@ -757,7 +757,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/28",
       "endDate": "2027/05/30",
-      "hitRate": 0
+      "hitRate": 7
     },
     {
       "version": "1.4",
@@ -791,7 +791,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/05",
       "endDate": "2027/06/05",
-      "hitRate": 1
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -845,7 +845,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/05",
       "endDate": "2027/06/06",
-      "hitRate": 1
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -879,7 +879,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/11/13",
       "endDate": "2027/11/13",
-      "hitRate": 1
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -913,7 +913,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/19",
       "endDate": "2027/06/19",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -947,7 +947,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/03",
       "endDate": "2027/07/03",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -981,7 +981,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/10",
       "endDate": "2027/07/10",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -1015,7 +1015,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/24",
       "endDate": "2027/07/24",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -1049,7 +1049,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/08/07",
       "endDate": "2027/08/07",
-      "hitRate": 1
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1083,7 +1083,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/08/21",
       "endDate": "2027/08/21",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -1117,7 +1117,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/09/04",
       "endDate": "2027/09/04",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -1151,7 +1151,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/09/18",
       "endDate": "2027/09/18",
-      "hitRate": 1
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -1185,7 +1185,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/02",
       "endDate": "2027/10/02",
-      "hitRate": 1
+      "hitRate": 2
     },
     {
       "version": "1.4",
@@ -1219,7 +1219,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/16",
       "endDate": "2027/10/16",
-      "hitRate": 1
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1253,7 +1253,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/30",
       "endDate": "2027/10/30",
-      "hitRate": 1
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1287,7 +1287,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/11/27",
       "endDate": "2027/11/27",
-      "hitRate": 1
+      "hitRate": 2
     }
   ]
 }
