@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-29T12:31:32+08:00",
-  "total": 1028,
+  "fetchedAt": "2026-12-30T11:12:07+08:00",
+  "total": 1013,
   "records": [
     {
       "version": "1.4",
@@ -39,7 +39,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 134
+      "hitRate": 139
     },
     {
       "version": "1.4",
@@ -75,7 +75,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/01",
       "endDate": "2026/12/31",
-      "hitRate": 75
+      "hitRate": 77
     },
     {
       "version": "1.4",
@@ -111,7 +111,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/31",
       "endDate": "2026/12/31",
-      "hitRate": 331
+      "hitRate": 345
     },
     {
       "version": "1.4",
@@ -147,7 +147,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/04/23",
       "endDate": "2026/12/31",
-      "hitRate": 49
+      "hitRate": 52
     },
     {
       "version": "1.4",
@@ -183,7 +183,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 40
+      "hitRate": 43
     },
     {
       "version": "1.4",
@@ -219,7 +219,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2026/01/02",
       "endDate": "2026/12/31",
-      "hitRate": 39
+      "hitRate": 41
     },
     {
       "version": "1.4",
@@ -253,7 +253,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -287,7 +287,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/09",
       "endDate": "2027/01/09",
-      "hitRate": 10
+      "hitRate": 12
     },
     {
       "version": "1.4",
@@ -321,7 +321,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/10",
       "endDate": "2027/01/10",
-      "hitRate": 10
+      "hitRate": 11
     },
     {
       "version": "1.4",
@@ -355,7 +355,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/01/16",
       "endDate": "2027/01/16",
-      "hitRate": 10
+      "hitRate": 12
     },
     {
       "version": "1.4",
@@ -391,7 +391,7 @@
       "sourceWebName": "全國藝文活動資訊系統",
       "startDate": "2027/01/01",
       "endDate": "2027/01/31",
-      "hitRate": 129
+      "hitRate": 139
     },
     {
       "version": "1.4",
@@ -435,7 +435,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/12",
       "endDate": "2027/03/13",
-      "hitRate": 3
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -469,7 +469,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/13",
       "endDate": "2027/03/13",
-      "hitRate": 3
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -503,7 +503,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/03/27",
       "endDate": "2027/03/27",
-      "hitRate": 4
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -537,7 +537,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/04/24",
       "endDate": "2027/04/24",
-      "hitRate": 2
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -581,7 +581,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/04/24",
       "endDate": "2027/04/25",
-      "hitRate": 6
+      "hitRate": 12
     },
     {
       "version": "1.4",
@@ -615,7 +615,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/08",
       "endDate": "2027/05/08",
-      "hitRate": 3
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -649,7 +649,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/22",
       "endDate": "2027/05/22",
-      "hitRate": 4
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -703,7 +703,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/22",
       "endDate": "2027/05/23",
-      "hitRate": 8
+      "hitRate": 12
     },
     {
       "version": "1.4",
@@ -757,7 +757,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/05/28",
       "endDate": "2027/05/30",
-      "hitRate": 7
+      "hitRate": 11
     },
     {
       "version": "1.4",
@@ -791,7 +791,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/05",
       "endDate": "2027/06/05",
-      "hitRate": 4
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -845,41 +845,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/05",
       "endDate": "2027/06/06",
-      "hitRate": 5
-    },
-    {
-      "version": "1.4",
-      "UID": "6b2d4ff626b3246558cc51c0",
-      "title": "【掌中戲】大中華五洲園掌中戲團《七劍十三俠之御史判姻緣》",
-      "category": "2",
-      "showInfo": [
-        {
-          "time": "2027/11/13 14:00:00",
-          "location": "臺北市大同區迪化街一段21號8樓",
-          "locationName": "大稻埕戲苑曲藝場",
-          "onSales": "Y",
-          "price": "",
-          "latitude": "25.0552408",
-          "longitude": "121.5103053",
-          "endTime": "2027/11/13 16:00:00"
-        }
-      ],
-      "showUnit": "",
-      "discountInfo": "",
-      "descriptionFilterHtml": "",
-      "imageUrl": "",
-      "masterUnit": [],
-      "subUnit": [],
-      "supportUnit": [],
-      "otherUnit": [],
-      "webSales": "https://www.opentix.life/program/2122159624194289665",
-      "sourceWebPromote": "https://www.opentix.life/program/2122159624194289665",
-      "comment": "",
-      "editModifyDate": "",
-      "sourceWebName": "OPENTIX兩廳院文化生活",
-      "startDate": "2027/11/13",
-      "endDate": "2027/11/13",
-      "hitRate": 4
+      "hitRate": 9
     },
     {
       "version": "1.4",
@@ -913,7 +879,41 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/06/19",
       "endDate": "2027/06/19",
-      "hitRate": 2
+      "hitRate": 3
+    },
+    {
+      "version": "1.4",
+      "UID": "6b2d4ff626b3246558cc51c0",
+      "title": "【掌中戲】大中華五洲園掌中戲團《七劍十三俠之御史判姻緣》",
+      "category": "2",
+      "showInfo": [
+        {
+          "time": "2027/11/13 14:00:00",
+          "location": "臺北市大同區迪化街一段21號8樓",
+          "locationName": "大稻埕戲苑曲藝場",
+          "onSales": "Y",
+          "price": "",
+          "latitude": "25.0552408",
+          "longitude": "121.5103053",
+          "endTime": "2027/11/13 16:00:00"
+        }
+      ],
+      "showUnit": "",
+      "discountInfo": "",
+      "descriptionFilterHtml": "",
+      "imageUrl": "",
+      "masterUnit": [],
+      "subUnit": [],
+      "supportUnit": [],
+      "otherUnit": [],
+      "webSales": "https://www.opentix.life/program/2122159624194289665",
+      "sourceWebPromote": "https://www.opentix.life/program/2122159624194289665",
+      "comment": "",
+      "editModifyDate": "",
+      "sourceWebName": "OPENTIX兩廳院文化生活",
+      "startDate": "2027/11/13",
+      "endDate": "2027/11/13",
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -947,7 +947,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/03",
       "endDate": "2027/07/03",
-      "hitRate": 2
+      "hitRate": 6
     },
     {
       "version": "1.4",
@@ -981,7 +981,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/10",
       "endDate": "2027/07/10",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1015,7 +1015,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/07/24",
       "endDate": "2027/07/24",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1049,7 +1049,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/08/07",
       "endDate": "2027/08/07",
-      "hitRate": 3
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -1083,7 +1083,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/08/21",
       "endDate": "2027/08/21",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1117,7 +1117,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/09/04",
       "endDate": "2027/09/04",
-      "hitRate": 2
+      "hitRate": 3
     },
     {
       "version": "1.4",
@@ -1151,7 +1151,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/09/18",
       "endDate": "2027/09/18",
-      "hitRate": 4
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -1185,7 +1185,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/02",
       "endDate": "2027/10/02",
-      "hitRate": 2
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -1219,7 +1219,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/16",
       "endDate": "2027/10/16",
-      "hitRate": 3
+      "hitRate": 5
     },
     {
       "version": "1.4",
@@ -1253,7 +1253,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/10/30",
       "endDate": "2027/10/30",
-      "hitRate": 3
+      "hitRate": 4
     },
     {
       "version": "1.4",
@@ -1287,7 +1287,7 @@
       "sourceWebName": "OPENTIX兩廳院文化生活",
       "startDate": "2027/11/27",
       "endDate": "2027/11/27",
-      "hitRate": 2
+      "hitRate": 5
     }
   ]
 }
