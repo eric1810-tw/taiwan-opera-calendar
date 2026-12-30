@@ -294,5 +294,24 @@ class DuplicateRule(unittest.TestCase):
         self.assertTrue(self.check("臺南市南區金華路一段358號"))
 
 
+class LunarRangeWithoutParentheses(unittest.TestCase):
+    """戲路表的農曆日期沒加括號（農曆12/1 ~ 12/8）不能當成另一列日期；「晚場6:30」是 18:30"""
+
+    def test_same_snippet_ignores_bare_lunar_range(self):
+        from patrol_v2.validate import same_snippet
+        quote = "國曆1/8 ~ 1/15（116年） 農曆12/1 ~ 12/8 台北士林前港公園 只演晚場6：30辦仙"
+        event = {"location": "台北士林前港公園", "sessions": [{"date": "2027-01-08"}, {"date": "2027-01-15"}]}
+        self.assertTrue(same_snippet(event, quote, {"datetime": "2026-12-30T18:00:00+08:00", "text": quote}))
+
+    def test_bare_lunar_date_list_is_removed(self):
+        from patrol_v2.validate import plain_dates
+        self.assertNotIn("12/", plain_dates("國曆1/16 、1/17 農曆12/9 、12/10 茄萣九星壇"))
+        self.assertIn("1/17", plain_dates("國曆1/16 、1/17 農曆12/9 、12/10 茄萣九星壇"))
+
+    def test_evening_session_word(self):
+        import add_card
+        self.assertTrue(add_card.match_time_in_quote("18:30", "只演晚場6：30辦仙、7:00演出"))
+
+
 if __name__ == "__main__":
     unittest.main()

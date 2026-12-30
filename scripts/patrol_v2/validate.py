@@ -193,13 +193,17 @@ def relax_social(event, item, corpus):
 
 
 LUNAR_NOTE = re.compile(r"[（(]\s*(?:農曆?|農历)[^）)]*[）)]")
+# 沒加括號的農曆日期與區間：「農曆12/1 ~ 12/8」「農曆12/9 、12/10」
+BARE_LUNAR = re.compile(
+    r"(?:農曆|农历)\s*\d{1,2}\s*[/／月]\s*\d{1,2}\s*日?"
+    r"(?:\s*[~～\-–—－至到、,，]\s*(?:\d{1,2}\s*[/／月]\s*)?\d{1,2}\s*日?)*")
 DOT_DATE = re.compile(r"(?<![\d.])(\d{1,2})\.(\d{1,2})" + add_card.DOT_WEEKDAY
                       + r"(?:\s*(?:[（(][^）)]{0,4}[）)]|(?:星期|週|周)\s*[一二三四五六日]))")
 
 
 def plain_dates(text):
     """去掉農曆註記、把「12.19 星期六」改成 12/19，日期區間與各列日期才認得出來"""
-    return DOT_DATE.sub(r"\1/\2", LUNAR_NOTE.sub("", text))
+    return DOT_DATE.sub(r"\1/\2", BARE_LUNAR.sub("", LUNAR_NOTE.sub("", text)))
 
 
 DATE_TOKEN = re.compile(

@@ -198,6 +198,7 @@ def match_time_in_quote(time_str: str, quote: str) -> bool:
                 f"下午{h12}:{m:02d}",
                 f"夜戲{h12}:{m:02d}",
                 f"夜場{h12}:{m:02d}",
+                f"晚場{h12}:{m:02d}",
                 f"午戲{h12}:{m:02d}",
                 f"午場{h12}:{m:02d}",
             ])
