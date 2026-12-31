@@ -3,7 +3,7 @@
     "id": "auto-20270306-b7a67ab6",
     "date": "2027-03-06",
     "dateFormatted": "2027/03/06–2027/03/07",
-    "daysAway": 65,
+    "daysAway": 64,
     "time": "3/6 14:30 正戲、3/7 14:30 正戲",
     "troupe": "後場作戲",
     "genre": "歌仔戲",
@@ -40,7 +40,7 @@
     "id": "moc-2117448495120871425-d932ca",
     "date": "2027-01-10",
     "dateFormatted": "2027/01/10",
-    "daysAway": 10,
+    "daysAway": 9,
     "time": "14:00",
     "troupe": "三昧堂創意木偶團隊",
     "genre": "布袋戲",
@@ -65,7 +65,7 @@
     "id": "moc-2122158147577700353-f0388a",
     "date": "2027-01-16",
     "dateFormatted": "2027/01/16",
-    "daysAway": 16,
+    "daysAway": 15,
     "time": "14:00",
     "troupe": "臺北木偶劇團",
     "genre": "布袋戲",
@@ -87,41 +87,10 @@
     ]
   },
   {
-    "id": "auto-20261231-4dc15d98",
-    "date": "2026-12-31",
-    "dateFormatted": "2026/12/31",
-    "daysAway": 0,
-    "time": "12/31 時間未公布 正戲",
-    "troupe": "明華園天字戲劇團",
-    "genre": "歌仔戲",
-    "artist": "未公布",
-    "title": "湖內慈濟宮外台演出",
-    "category": "廟會民俗演出",
-    "badgeType": "temple",
-    "verifyStatus": "community",
-    "verifyLabel": "📣 社群公告（程式比對原文）",
-    "location": "高雄市湖內區信義路255號(慈濟宮)",
-    "region": "南部",
-    "status": "依社群公告；未列事項請洽劇團或廟方",
-    "description": "依 100063868113954 2026-12-06 公告：「標題：明華園天字戲劇團 2026年農曆11月戲路表。欄位：國曆／農曆／演出行程。第1列 12/8-12/10（農曆10/30-11/2）高雄市鳳山區林森路60巷49號(五甲東隆宮)；同列 澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第2列 12/11（11/3）澎湖縣湖西鄉尖山29-6號(尖山顯濟殿)。第3列 12/12-12/13（11/4-11/5）台南市南區金華路一段358號(天后宮普渡場)；」",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02chdfgKppZ2cbQs9ayy4ofvp7yNp8kroYxvfcRRwgZy72HNAaMKNmGfpGiTEuPUvql&id=100063868113954",
-    "sourceUrl": "https://www.facebook.com/permalink.php?story_fbid=pfbid02chdfgKppZ2cbQs9ayy4ofvp7yNp8kroYxvfcRRwgZy72HNAaMKNmGfpGiTEuPUvql&id=100063868113954",
-    "tags": [
-      "明華園天字戲劇團"
-    ],
-    "sessions": [
-      {
-        "date": "2026-12-31",
-        "kind": "正戲",
-        "time": "未公布"
-      }
-    ]
-  },
-  {
     "id": "auto-20270101-8bc5fa1c",
     "date": "2027-01-01",
     "dateFormatted": "2027/01/01–2027/01/03",
-    "daysAway": 1,
+    "daysAway": 0,
     "time": "1/1 時間未公布 正戲、1/2 時間未公布 正戲、1/3 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -163,7 +132,7 @@
     "id": "auto-20270105-b2c9731e",
     "date": "2027-01-05",
     "dateFormatted": "2027/01/05–2027/01/13、2027/01/16–2027/01/18（1/14、1/15 無演出）",
-    "daysAway": 5,
+    "daysAway": 4,
     "time": "1/5 時間未公布 正戲、1/6 時間未公布 正戲、1/7 時間未公布 正戲、1/8 時間未公布 正戲、1/9 時間未公布 正戲、1/10 時間未公布 正戲、1/11 時間未公布 正戲、1/12 時間未公布 正戲、1/13 時間未公布 正戲、1/16 時間未公布 正戲、1/17 時間未公布 正戲、1/18 時間未公布 正戲",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -254,7 +223,7 @@
     "id": "moc-2127728757512794112-faa483",
     "date": "2027-01-09",
     "dateFormatted": "2027/01/09",
-    "daysAway": 9,
+    "daysAway": 8,
     "time": "14:30",
     "troupe": "上西園掌中劇團",
     "genre": "布袋戲",
@@ -279,7 +248,7 @@
     "id": "auto-20270116-e44d26f1",
     "date": "2027-01-16",
     "dateFormatted": "2027/01/16",
-    "daysAway": 16,
+    "daysAway": 15,
     "time": "1/16 14:30 正戲",
     "troupe": "繡花園戲劇團",
     "genre": "歌仔戲",
@@ -310,7 +279,7 @@
     "id": "auto-20270101-87f47587",
     "date": "2027-01-01",
     "dateFormatted": "2027/01/01–2027/01/03",
-    "daysAway": 1,
+    "daysAway": 0,
     "time": "1/1 17:30 扮仙、1/2 17:30 扮仙、1/3 17:30 扮仙",
     "troupe": "秀琴歌劇團",
     "genre": "歌仔戲",
@@ -352,7 +321,7 @@
     "id": "auto-20270130-499c63a0",
     "date": "2027-01-30",
     "dateFormatted": "2027/01/30–2027/01/31",
-    "daysAway": 30,
+    "daysAway": 29,
     "time": "1/30 10:30、1/30 14:30、1/31 10:30",
     "troupe": "國立傳統藝術中心（臺灣戲曲中心）",
     "genre": "歌仔戲",
@@ -394,7 +363,7 @@
     "id": "auto-20270320-00598726",
     "date": "2027-03-20",
     "dateFormatted": "2027/03/20–2027/03/21",
-    "daysAway": 79,
+    "daysAway": 78,
     "time": "3/20 14:30 正戲、3/21 14:30 正戲",
     "troupe": "燕玲戲劇團",
     "genre": "歌仔戲",
@@ -431,7 +400,7 @@
     "id": "auto-20270410-410dc03c",
     "date": "2027-04-10",
     "dateFormatted": "2027/04/10–2027/04/11",
-    "daysAway": 100,
+    "daysAway": 99,
     "time": "4/10 19:30 正戲、4/11 19:30 正戲",
     "troupe": "烏貓戲出",
     "genre": "歌仔戲",
@@ -468,7 +437,7 @@
     "id": "auto-20270123-d7522e19",
     "date": "2027-01-23",
     "dateFormatted": "2027/01/23",
-    "daysAway": 23,
+    "daysAway": 22,
     "time": "1/23 19:30 正戲",
     "troupe": "全樂閣木偶劇團",
     "genre": "布袋戲",
@@ -499,7 +468,7 @@
     "id": "auto-20270411-89aec645",
     "date": "2027-04-11",
     "dateFormatted": "2027/04/11",
-    "daysAway": 101,
+    "daysAway": 100,
     "time": "4/11 19:00 正戲",
     "troupe": "薪傳歌仔戲劇團",
     "genre": "歌仔戲",
@@ -530,7 +499,7 @@
     "id": "auto-20270412-188e3e51",
     "date": "2027-04-12",
     "dateFormatted": "2027/04/12",
-    "daysAway": 102,
+    "daysAway": 101,
     "time": "4/12 19:00 正戲",
     "troupe": "春明歌劇團",
     "genre": "歌仔戲",
@@ -561,7 +530,7 @@
     "id": "auto-20270413-9cd4aa0c",
     "date": "2027-04-13",
     "dateFormatted": "2027/04/13",
-    "daysAway": 103,
+    "daysAway": 102,
     "time": "4/13 19:00 正戲",
     "troupe": "羅裕誴歌劇團",
     "genre": "歌仔戲",
@@ -592,7 +561,7 @@
     "id": "auto-20270414-68dbb37d",
     "date": "2027-04-14",
     "dateFormatted": "2027/04/14",
-    "daysAway": 104,
+    "daysAway": 103,
     "time": "4/14 19:00 正戲",
     "troupe": "秀琴歌劇團",
     "genre": "歌仔戲",
@@ -623,7 +592,7 @@
     "id": "auto-20270415-460d3b39",
     "date": "2027-04-15",
     "dateFormatted": "2027/04/15",
-    "daysAway": 105,
+    "daysAway": 104,
     "time": "4/15 19:00 正戲",
     "troupe": "秀琴歌劇團",
     "genre": "歌仔戲",
@@ -654,7 +623,7 @@
     "id": "auto-20270416-fb33a4f9",
     "date": "2027-04-16",
     "dateFormatted": "2027/04/16",
-    "daysAway": 106,
+    "daysAway": 105,
     "time": "4/16 19:00 正戲",
     "troupe": "孫凱琳歌劇團",
     "genre": "歌仔戲",
@@ -685,7 +654,7 @@
     "id": "auto-20270417-9c0d9b41",
     "date": "2027-04-17",
     "dateFormatted": "2027/04/17",
-    "daysAway": 107,
+    "daysAway": 106,
     "time": "4/17 19:00 正戲",
     "troupe": "孫凱琳歌劇團",
     "genre": "歌仔戲",
@@ -716,7 +685,7 @@
     "id": "auto-20270418-cc61ec91",
     "date": "2027-04-18",
     "dateFormatted": "2027/04/18",
-    "daysAway": 108,
+    "daysAway": 107,
     "time": "4/18 19:00 正戲",
     "troupe": "民安歌劇團",
     "genre": "歌仔戲",
@@ -747,7 +716,7 @@
     "id": "auto-20270417-ab3e1bde",
     "date": "2027-04-17",
     "dateFormatted": "2027/04/17–2027/04/18",
-    "daysAway": 107,
+    "daysAway": 106,
     "time": "4/17 14:30 正戲、4/18 14:30 正戲",
     "troupe": "烏貓戲出",
     "genre": "歌仔戲",
@@ -784,7 +753,7 @@
     "id": "auto-20270419-25ca1660",
     "date": "2027-04-19",
     "dateFormatted": "2027/04/19",
-    "daysAway": 109,
+    "daysAway": 108,
     "time": "4/19 19:00 正戲",
     "troupe": "鴻明歌劇團",
     "genre": "歌仔戲",
@@ -815,7 +784,7 @@
     "id": "auto-20270417-4e018353",
     "date": "2027-04-17",
     "dateFormatted": "2027/04/17–2027/04/18",
-    "daysAway": 107,
+    "daysAway": 106,
     "time": "4/17 14:30 正戲、4/18 14:30 正戲",
     "troupe": "明華園戲劇總團",
     "genre": "歌仔戲",
@@ -855,7 +824,7 @@
     "id": "auto-20270106-375ed096",
     "date": "2027-01-06",
     "dateFormatted": "2027/01/06",
-    "daysAway": 6,
+    "daysAway": 5,
     "time": "1/6 09:00",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -886,7 +855,7 @@
     "id": "auto-20270116-30ed67c6",
     "date": "2027-01-16",
     "dateFormatted": "2027/01/16",
-    "daysAway": 16,
+    "daysAway": 15,
     "time": "1/16 09:00",
     "troupe": "明華園天字戲劇團",
     "genre": "歌仔戲",
@@ -917,7 +886,7 @@
     "id": "auto-20270421-825cf94a",
     "date": "2027-04-21",
     "dateFormatted": "2027/04/21",
-    "daysAway": 111,
+    "daysAway": 110,
     "time": "4/21 19:00 正戲",
     "troupe": "國立臺灣戲曲學院歌仔戲學系高職部",
     "genre": "歌仔戲",
@@ -948,7 +917,7 @@
     "id": "auto-20270422-7d47bfaf",
     "date": "2027-04-22",
     "dateFormatted": "2027/04/22",
-    "daysAway": 112,
+    "daysAway": 111,
     "time": "4/22 19:00 正戲",
     "troupe": "國立臺灣戲曲學院歌仔戲學系學院部",
     "genre": "歌仔戲",
@@ -979,7 +948,7 @@
     "id": "auto-20270319-48ed6815",
     "date": "2027-03-19",
     "dateFormatted": "2027/03/19–2027/03/20",
-    "daysAway": 78,
+    "daysAway": 77,
     "time": "3/19 19:30 正戲、3/20 14:30 正戲",
     "troupe": "明華園戲劇總團",
     "genre": "歌仔戲",
@@ -1016,7 +985,7 @@
     "id": "auto-20270213-24e7bcaf",
     "date": "2027-02-13",
     "dateFormatted": "2027/02/13",
-    "daysAway": 44,
+    "daysAway": 43,
     "time": "2/13 時間未公布 正戲",
     "troupe": "李靜芳歌仔戲團",
     "genre": "歌仔戲",
@@ -1047,7 +1016,7 @@
     "id": "auto-20270423-884c4e10",
     "date": "2027-04-23",
     "dateFormatted": "2027/04/23",
-    "daysAway": 113,
+    "daysAway": 112,
     "time": "4/23 19:00 正戲",
     "troupe": "小金枝歌劇團",
     "genre": "歌仔戲",
@@ -1078,7 +1047,7 @@
     "id": "auto-20270102-eb8a6929",
     "date": "2027-01-02",
     "dateFormatted": "2027/01/02",
-    "daysAway": 2,
+    "daysAway": 1,
     "time": "1/2 19:30 正戲",
     "troupe": "明華園黃字戲劇團",
     "genre": "歌仔戲",
@@ -1109,7 +1078,7 @@
     "id": "auto-20270424-99ea6e54",
     "date": "2027-04-24",
     "dateFormatted": "2027/04/24",
-    "daysAway": 114,
+    "daysAway": 113,
     "time": "4/24 19:00 正戲",
     "troupe": "唐美雲歌仔戲團青年團",
     "genre": "歌仔戲",
@@ -1140,7 +1109,7 @@
     "id": "auto-20270313-0c752eae",
     "date": "2027-03-13",
     "dateFormatted": "2027/03/13",
-    "daysAway": 72,
+    "daysAway": 71,
     "time": "3/13 14:00 正戲",
     "troupe": "臺北木偶劇團",
     "genre": "布袋戲",
@@ -1171,7 +1140,7 @@
     "id": "auto-20270327-817b9455",
     "date": "2027-03-27",
     "dateFormatted": "2027/03/27",
-    "daysAway": 86,
+    "daysAway": 85,
     "time": "3/27 14:00 正戲",
     "troupe": "戲偶子劇團",
     "genre": "布袋戲",
@@ -1202,7 +1171,7 @@
     "id": "auto-20270424-5880d031",
     "date": "2027-04-24",
     "dateFormatted": "2027/04/24",
-    "daysAway": 114,
+    "daysAway": 113,
     "time": "4/24 14:00 正戲",
     "troupe": "逸蘭軒掌中劇團",
     "genre": "布袋戲",
@@ -1233,7 +1202,7 @@
     "id": "auto-20270424-f275a8d1",
     "date": "2027-04-24",
     "dateFormatted": "2027/04/24–2027/04/25",
-    "daysAway": 114,
+    "daysAway": 113,
     "time": "4/24 14:30 正戲、4/25 14:30 正戲",
     "troupe": "薪傳歌仔戲劇團",
     "genre": "歌仔戲",
@@ -1270,7 +1239,7 @@
     "id": "auto-20270426-07f0d36d",
     "date": "2027-04-26",
     "dateFormatted": "2027/04/26",
-    "daysAway": 116,
+    "daysAway": 115,
     "time": "4/26 19:00 正戲",
     "troupe": "明華園玄字戲劇團",
     "genre": "歌仔戲",
@@ -1301,7 +1270,7 @@
     "id": "auto-20270428-8864f350",
     "date": "2027-04-28",
     "dateFormatted": "2027/04/28",
-    "daysAway": 118,
+    "daysAway": 117,
     "time": "4/28 19:00 正戲",
     "troupe": "蘭陽戲劇團",
     "genre": "歌仔戲",
@@ -1332,7 +1301,7 @@
     "id": "auto-20270427-125f5898",
     "date": "2027-04-27",
     "dateFormatted": "2027/04/27",
-    "daysAway": 117,
+    "daysAway": 116,
     "time": "4/27 19:00 正戲",
     "troupe": "昇平五州園",
     "genre": "布袋戲",
@@ -1363,7 +1332,7 @@
     "id": "auto-20270429-c498e32d",
     "date": "2027-04-29",
     "dateFormatted": "2027/04/29",
-    "daysAway": 119,
+    "daysAway": 118,
     "time": "4/29 19:00 正戲",
     "troupe": "保安宮杏壇歌仔戲社",
     "genre": "歌仔戲",
@@ -1394,7 +1363,7 @@
     "id": "auto-20270116-210f6139",
     "date": "2027-01-16",
     "dateFormatted": "2027/01/16–2027/01/17",
-    "daysAway": 16,
+    "daysAway": 15,
     "time": "1/16 19:10 正戲、1/17 19:10 正戲",
     "troupe": "春美歌劇團",
     "genre": "歌仔戲",
@@ -1431,7 +1400,7 @@
     "id": "auto-20270126-d4b596c8",
     "date": "2027-01-26",
     "dateFormatted": "2027/01/26–2027/01/27",
-    "daysAway": 26,
+    "daysAway": 25,
     "time": "1/26 05:00 扮仙、1/26 19:10 正戲、1/27 19:10 正戲",
     "troupe": "春美歌劇團",
     "genre": "歌仔戲",
@@ -1473,7 +1442,7 @@
     "id": "auto-20270430-9f5902fb",
     "date": "2027-04-30",
     "dateFormatted": "2027/04/30",
-    "daysAway": 120,
+    "daysAway": 119,
     "time": "4/30 19:00 正戲",
     "troupe": "臺北市永樂國小歌仔戲劇團",
     "genre": "歌仔戲",
@@ -1504,7 +1473,7 @@
     "id": "auto-20270313-750621ec",
     "date": "2027-03-13",
     "dateFormatted": "2027/03/13–2027/03/14",
-    "daysAway": 72,
+    "daysAway": 71,
     "time": "3/13 14:30 正戲、3/14 14:30 正戲",
     "troupe": "薪傳歌仔戲劇團",
     "genre": "歌仔戲",
@@ -1541,7 +1510,7 @@
     "id": "auto-20270304-c9de8721",
     "date": "2027-03-04",
     "dateFormatted": "2027/03/04",
-    "daysAway": 63,
+    "daysAway": 62,
     "time": "3/4 19:00",
     "troupe": "臺北市藝文推廣處",
     "genre": "歌仔戲",
@@ -1564,6 +1533,264 @@
       {
         "date": "2027-03-04",
         "kind": "其他",
+        "time": "19:00"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270101-2e8048de",
+    "date": "2027-01-01",
+    "dateFormatted": "2027/01/01–2027/01/03",
+    "daysAway": 0,
+    "time": "1/1 時間未公布 正戲、1/2 10:00 正戲、1/2 時間未公布、1/3 10:00 正戲、1/3 時間未公布",
+    "troupe": "勝利園歌劇團",
+    "genre": "歌仔戲",
+    "artist": "裕誴，文君，文息，阿杞",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "高雄燕巢角宿天后宮",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @yuzhongluo 2026-12-31 公告：「yuzhongluo 10小時 明天起三天裕誴，文君，文息，阿杞支援場 國曆1月1、2、3日 高雄燕巢角宿天后宮 1號是正常午戲+夜戲 2、3號是演早上10點至12點半 下午再一場，晚上沒演 #支援勝利園歌劇團 有附近朋友們歡迎看戲 11」",
+    "link": "https://www.threads.com/@yuzhongluo/post/Dhm3i3sEzpb",
+    "sourceUrl": "https://www.threads.com/@yuzhongluo/post/Dhm3i3sEzpb",
+    "tags": [
+      "勝利園歌劇團"
+    ],
+    "endDate": "2027-01-03",
+    "sessions": [
+      {
+        "date": "2027-01-01",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-02",
+        "kind": "正戲",
+        "time": "10:00"
+      },
+      {
+        "date": "2027-01-02",
+        "kind": "其他",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-03",
+        "kind": "正戲",
+        "time": "10:00"
+      },
+      {
+        "date": "2027-01-03",
+        "kind": "其他",
+        "time": "未公布"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270108-59aec8a9",
+    "date": "2027-01-08",
+    "dateFormatted": "2027/01/08–2027/01/15",
+    "daysAway": 7,
+    "time": "1/8 18:30 扮仙、1/8 時間未公布 正戲、1/9 18:30 扮仙、1/9 時間未公布 正戲、1/10 18:30 扮仙、1/10 時間未公布 正戲、1/11 18:30 扮仙、1/11 時間未公布 正戲、1/12 18:30 扮仙、1/12 時間未公布 正戲、1/13 18:30 扮仙、1/13 時間未公布 正戲、1/14 18:30 扮仙、1/14 時間未公布 正戲、1/15 18:30 扮仙、1/15 時間未公布 正戲",
+    "troupe": "春美歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "台北士林前港公園 台北市士林區後港街116號對面",
+    "region": "北部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-12-30 公告：「jing__1017 春美歌劇團 1天 🎉春美歌劇團115年農曆12月演出行程 【民戲夜戲7:10開演】 國曆1/8 ~ 1/15（116年） 農曆12/1 ~ 12/8 ⛩️台北士林前港公園 台北市士林區後港街116號對面 🌟只演晚場6：30辦仙、7:00演出 國曆1/16 、1/17 （116年） 農曆12/9 、12/10 ⛩️茄萣九星壇 茄萣鄉和協村11鄰港埔2街1號 國曆1/26 、1/」",
+    "link": "https://www.threads.com/@jing__1017/post/Dhkbr0PGDZY",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/Dhkbr0PGDZY",
+    "tags": [
+      "春美歌劇團"
+    ],
+    "endDate": "2027-01-15",
+    "sessions": [
+      {
+        "date": "2027-01-08",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-08",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-09",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-09",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-10",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-10",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-11",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-11",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-13",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-13",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-14",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-14",
+        "kind": "正戲",
+        "time": "未公布"
+      },
+      {
+        "date": "2027-01-15",
+        "kind": "扮仙",
+        "time": "18:30"
+      },
+      {
+        "date": "2027-01-15",
+        "kind": "正戲",
+        "time": "未公布"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270129-8d16d2a2",
+    "date": "2027-01-29",
+    "dateFormatted": "2027/01/29–2027/01/30",
+    "daysAway": 28,
+    "time": "1/29 19:10 正戲、1/30 19:10 正戲",
+    "troupe": "孫凱琳歌劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "外台演出",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "台中水安宮 台中市南屯區溝墘里文心路一段 515 號",
+    "region": "中部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 @jing__1017 2026-12-30 公告：「jing__1017 春美歌劇團 1天 🎉春美歌劇團115年農曆12月演出行程 【民戲夜戲7:10開演】 國曆1/8 ~ 1/15（116年） 農曆12/1 ~ 12/8 ⛩️台北士林前港公園 台北市士林區後港街116號對面 🌟只演晚場6：30辦仙、7:00演出 國曆1/16 、1/17 （116年） 農曆12/9 、12/10 ⛩️茄萣九星壇 茄萣鄉和協村11鄰港埔2街1號 國曆1/26 、1/」",
+    "link": "https://www.threads.com/@jing__1017/post/Dhkbr0PGDZY",
+    "sourceUrl": "https://www.threads.com/@jing__1017/post/Dhkbr0PGDZY",
+    "tags": [
+      "孫凱琳歌劇團"
+    ],
+    "endDate": "2027-01-30",
+    "sessions": [
+      {
+        "date": "2027-01-29",
+        "kind": "正戲",
+        "time": "19:10"
+      },
+      {
+        "date": "2027-01-30",
+        "kind": "正戲",
+        "time": "19:10"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270101-c0f01a2f",
+    "date": "2027-01-01",
+    "dateFormatted": "2027/01/01",
+    "daysAway": 0,
+    "time": "1/1 12:05 正戲",
+    "troupe": "尚和",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "西遊記之火焰山",
+    "category": "預定演出",
+    "badgeType": "plan",
+    "verifyStatus": "community",
+    "verifyLabel": "📣 社群公告（程式比對原文）",
+    "location": "圓照寺（高雄市鳥松區坔埔路4巷10號）",
+    "region": "南部",
+    "status": "依社群公告；未列事項請洽劇團或廟方",
+    "description": "依 sunhope.fans 2026-12-31 公告：「親愛的和粉們 今天是2026的最後一天～～～ 明天開始要放連假啦 感謝和粉們一整年的愛與支持 2027請繼續愛尚和喲 明天是2027的第一天！！！！！ 行程安排好了嗎 跟您們元旦相約在圓照寺見哦！ 日期：1/1（日）約中午12:05左右演出 （依活動現場時間微調～） 地點：圓照寺（高雄市鳥松區坔埔路4巷10號） 主題：元旦開春版「西遊記之火焰山」 元旦來逛逛園遊會～～～～找我們拜年吧 顯示較少」",
+    "link": "https://www.facebook.com/sunhope.fans/posts/pfbid0ho4U847UFW35emiiUEGMjGUjU7hcfQVBruUFzU7AQM2DXyMh7XPkX8DAXsBEnwsSl",
+    "sourceUrl": "https://www.facebook.com/sunhope.fans/posts/pfbid0ho4U847UFW35emiiUEGMjGUjU7hcfQVBruUFzU7AQM2DXyMh7XPkX8DAXsBEnwsSl",
+    "tags": [
+      "尚和"
+    ],
+    "sessions": [
+      {
+        "date": "2027-01-01",
+        "kind": "正戲",
+        "time": "12:05"
+      }
+    ]
+  },
+  {
+    "id": "auto-20270501-8bd5a7a1",
+    "date": "2027-05-01",
+    "dateFormatted": "2027/05/01",
+    "daysAway": 120,
+    "time": "5/1 19:00 正戲",
+    "troupe": "文惜歌仔戲劇團",
+    "genre": "歌仔戲",
+    "artist": "未公布",
+    "title": "《龍鳳餅》",
+    "category": "廟會民俗演出",
+    "badgeType": "temple",
+    "verifyStatus": "community",
+    "verifyLabel": "🔎 查證頁面公告（程式比對原文）",
+    "location": "保安宮庭園",
+    "region": "北部",
+    "status": "依查證頁面資料；未列事項請查原頁面",
+    "description": "依查證頁面公告：「2027-05-01 3/25 六 文惜歌仔戲劇團 《龍鳳餅》 19:00~21:30 2027-05-02 3/26 日 陳麗香歌仔戲團 雙遊庵 19:00～21:30 2027-05-03 3/27 一 一心戲劇團 《刺客列傳魚腸劍》 19:00～21:30 2027-05-04 3/28 二 李靜芳歌仔戲團 穆桂英破洪州 (祭祀公業吳家記酬神戲) 19:00～21:30 展演地點 : 保安宮」",
+    "link": "https://www.baoan.org.tw/famliyopera.php?lang=tw",
+    "sourceUrl": "https://www.baoan.org.tw/famliyopera.php?lang=tw",
+    "tags": [
+      "文惜歌仔戲劇團"
+    ],
+    "sessions": [
+      {
+        "date": "2027-05-01",
+        "kind": "正戲",
         "time": "19:00"
       }
     ]
